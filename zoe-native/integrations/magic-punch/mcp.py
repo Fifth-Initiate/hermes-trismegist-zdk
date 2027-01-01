@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Stdio MCP transport to the resident autonomous native punch-card computer."""
-import atexit,json,os,subprocess,sys,tempfile,base64,hashlib
+import argparse,atexit,json,os,subprocess,sys,tempfile,base64,hashlib
 from pathlib import Path
 from colony import Colony
 from priority import Dialogue
@@ -10,7 +10,9 @@ COLONY=Colony()
 ROOT=Path(__file__).resolve().parent
 EXE=ROOT/'punchvm'
 BUILD=hashlib.sha256(b''.join((ROOT/p).read_bytes() for p in ('punchvm','colony.py','priority.py','checkpoint.py','mcp.py'))).hexdigest()
-STORE=CheckpointStore(os.environ.get('ZOE_PUNCH_STATE_DIR',str(Path.home()/'.local/state/zoe-magic-punch')),BUILD)
+PARSER=argparse.ArgumentParser()
+PARSER.add_argument('--state-dir',default=os.environ.get('ZOE_PUNCH_STATE_DIR',str(Path.home()/'.local/state/zoe-magic-punch')))
+STORE=CheckpointStore(PARSER.parse_args().state_dir,BUILD)
 PHASED=False
 PROC=subprocess.Popen([str(EXE),'--interactive'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,bufsize=1,cwd=ROOT)
 def close():
