@@ -2,6 +2,8 @@
 """Stdio MCP transport to the resident autonomous native punch-card computer."""
 import atexit,json,os,subprocess,sys
 from pathlib import Path
+from colony import Colony
+COLONY=Colony()
 ROOT=Path(__file__).resolve().parent
 EXE=ROOT/'punchvm'
 PROC=subprocess.Popen([str(EXE),'--interactive'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,bufsize=1,cwd=ROOT)
@@ -22,6 +24,12 @@ def integer(v,lo,hi):
  if type(v) is not int or not lo<=v<=hi:raise ValueError('Invalid integer')
  return v
 def call(name,a):
+ global COLONY
+ if name=='magic_colony_boot':
+  tape=a.get('tape',[17]);COLONY=Colony(a.get('bound',127),a.get('capacity',8),tape,a.get('budget',4))
+  return COLONY.advance(a.get('generations',5))
+ if name=='magic_colony_advance':return COLONY.advance(a.get('generations',1))
+ if name=='magic_colony_state':return COLONY.state()
  if name=='magic_punch_boot':
   tape=a.get('tape',[17])
   if not isinstance(tape,list) or not 1<=len(tape)<=4096:raise ValueError('1..4096 input symbols')
@@ -48,6 +56,9 @@ def tool(name,desc,props,required=()):
  return {'name':name,'description':desc,'inputSchema':{'type':'object','properties':props,'required':list(required),'additionalProperties':False}}
 budget={'type':'integer','minimum':1,'maximum':10000,'default':1000}
 TOOLS=[
+ tool('magic_colony_boot','Construct and run a bounded local colony of native inherited punch-card computations with prime-rail, HVC and reciprocal phase transport.',{'bound':{'type':'integer','minimum':7,'maximum':2000},'capacity':{'type':'integer','minimum':2,'maximum':16},'tape':{'type':'array','items':{'type':'integer','minimum':1,'maximum':18},'maxItems':64},'budget':{'type':'integer','minimum':1,'maximum':128},'generations':{'type':'integer','minimum':1,'maximum':8}}),
+ tool('magic_colony_advance','Continue the existing colony through successive bounded generations.',{'generations':{'type':'integer','minimum':1,'maximum':8}}),
+ tool('magic_colony_state','Read the resident colony, ancestry, native state, HVC dances, and conserved resources.',{}),
  tool('magic_punch_boot','Load a tape and execute autonomously until halt or the supplied host budget.',{'tape':{'type':'array','items':{'type':'integer','minimum':1,'maximum':18},'minItems':1,'maxItems':4096},'head':{'type':'integer','minimum':0},'bank':{'type':'integer','enum':[1,2]},'genome':{'type':'integer','minimum':0,'maximum':524287},'pairing':{'type':'integer','minimum':0,'maximum':65},'budget':budget}),
  tool('magic_punch_breed','Construct complementary 19-bit gametes from original punched homologs, rejoin the 29 ordinary cards, preserve all switch and infrastructure cards, and restore the reflective five-bit card bus.',{'genome':{'type':'integer','minimum':0,'maximum':524287},'pairing':{'type':'integer','minimum':0,'maximum':65}}),
  tool('magic_punch_resume','Continue the same native computation autonomously.',{'budget':budget}),
@@ -55,6 +66,7 @@ TOOLS=[
  tool('magic_punch_read_card','Read the actual built-in punched card.',{'card':{'type':'integer','minimum':1,'maximum':60},'deck':{'type':'string','enum':['program','setup']}},('card',))]
 read()
 boot=cmd('run 1000')
+COLONY.advance(5)
 for line in sys.stdin:
  try:
   r=json.loads(line); mid=r.get('id');method=r.get('method');params=r.get('params') or {}
