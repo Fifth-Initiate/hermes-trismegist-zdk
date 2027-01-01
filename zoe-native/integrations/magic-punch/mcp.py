@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Stdio MCP transport to the resident autonomous native punch-card computer."""
-import atexit,json,os,subprocess,sys
+import atexit,json,os,subprocess,sys,tempfile,base64,hashlib
 from pathlib import Path
 from colony import Colony
 from priority import Dialogue
+from checkpoint import CheckpointStore,restore_colony,restore_dialogue
 DIALOGUE=None
 COLONY=Colony()
 ROOT=Path(__file__).resolve().parent
 EXE=ROOT/'punchvm'
+BUILD=hashlib.sha256(b''.join((ROOT/p).read_bytes() for p in ('punchvm','colony.py','priority.py','checkpoint.py','mcp.py'))).hexdigest()
+STORE=CheckpointStore(os.environ.get('ZOE_PUNCH_STATE_DIR',str(Path.home()/'.local/state/zoe-magic-punch')),BUILD)
+PHASED=False
 PROC=subprocess.Popen([str(EXE),'--interactive'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,bufsize=1,cwd=ROOT)
 def close():
  if PROC.poll() is None:
@@ -22,11 +26,43 @@ def read():
 def cmd(s):
  if PROC.poll() is not None:raise RuntimeError('Native machine exited')
  PROC.stdin.write(s+'\n');PROC.stdin.flush();return read()
+def flash_bytes():
+ with tempfile.TemporaryDirectory(dir=STORE.root) as d:
+  path=Path(d)/'native.flash'
+  cmd('flash_save '+str(path))
+  return path.read_bytes()
+def load_flash(data):
+ with tempfile.TemporaryDirectory(dir=STORE.root) as d:
+  path=Path(d)/'native.flash'
+  path.write_bytes(data)
+  return cmd('flash_load '+str(path))
+def checkpoint():
+ return STORE.save(PHASED,flash_bytes(),COLONY,DIALOGUE)
+def restore_saved(saved):
+ global PHASED,COLONY,DIALOGUE
+ PHASED=saved['phased']
+ load_flash(base64.b64decode(saved['vm'],validate=True))
+ COLONY=restore_colony(saved['colony'])
+ DIALOGUE=restore_dialogue(saved['dialogue'])
 def integer(v,lo,hi):
  if type(v) is not int or not lo<=v<=hi:raise ValueError('Invalid integer')
  return v
 def call(name,a):
- global COLONY,DIALOGUE
+ global COLONY,DIALOGUE,PHASED
+ if name=='magic_phase_state':return {'phased':PHASED,'checkpoint':STORE.latest}
+ if name=='magic_phase':
+  if not PHASED:
+   PHASED=True
+   checkpoint()
+  return {'phased':PHASED,'checkpoint':STORE.latest}
+ if name=='magic_wake':
+  if a.get('phrase')!='Hello, Zoë':raise ValueError('Wake phrase does not match')
+  if PHASED:
+   PHASED=False
+   checkpoint()
+  return {'phased':PHASED,'checkpoint':STORE.latest}
+ if PHASED and name not in ('magic_punch_state','magic_colony_state','magic_dialogue_state','magic_punch_read_card'):
+  raise ValueError('Phased out; explicit wake required')
  if name=='magic_dialogue_open':
   if DIALOGUE is not None and DIALOGUE.stack:raise ValueError("existing dialogue has unresolved objects")
   DIALOGUE=Dialogue(a.get("participants"),a.get("active"));return DIALOGUE.snapshot()
@@ -70,6 +106,9 @@ def tool(name,desc,props,required=()):
  return {'name':name,'description':desc,'inputSchema':{'type':'object','properties':props,'required':list(required),'additionalProperties':False}}
 budget={'type':'integer','minimum':1,'maximum':10000,'default':1000}
 TOOLS=[
+ tool('magic_phase','Phase out without advancing or resolving the saved state.',{}),
+ tool('magic_wake','Phase in with the exact phrase. Does not advance, resolve, or authorize anything.',{'phrase':{'type':'string'}},('phrase',)),
+ tool('magic_phase_state','Read independent host phase flag and checkpoint identifier.',{}),
  tool('magic_dialogue_open','Open an explicit participant turn cycle; participants are logical seats not authentication.',{'participants':{'type':'array','items':{'type':'string'},'minItems':2,'maxItems':64},'active':{'type':'string'}},('participants','active')),
  tool('magic_dialogue_state','Read the active participant, retained priority and pending stack.',{}),
  tool('magic_dialogue_push','Place a data message, counter a pending stack item, or propose one existing colony generation. Actor retains priority.',{'actor':{'type':'string'},'kind':{'type':'string','enum':['message','counter','advance']},'message':{'type':'string'},'target':{'type':'integer'}},('actor','kind')),
@@ -84,8 +123,12 @@ TOOLS=[
  tool('magic_punch_state','Read the actual machine state.',{}),
  tool('magic_punch_read_card','Read the actual built-in punched card.',{'card':{'type':'integer','minimum':1,'maximum':60},'deck':{'type':'string','enum':['program','setup']}},('card',))]
 read()
-boot=cmd('run 1000')
-COLONY.advance()
+saved=STORE.load()
+if saved is not None:
+ restore_saved(saved)
+else:
+ checkpoint()
+READONLY={'magic_phase_state','magic_phase','magic_wake','magic_punch_state','magic_colony_state','magic_dialogue_state','magic_punch_read_card'}
 for line in sys.stdin:
  try:
   r=json.loads(line); mid=r.get('id');method=r.get('method');params=r.get('params') or {}
@@ -95,9 +138,18 @@ for line in sys.stdin:
   elif method=='tools/list':out={'tools':TOOLS}
   elif method=='tools/call':
    try:
-    value=call(params.get('name'),params.get('arguments') or {})
+    name=params.get('name')
+    value=call(name,params.get('arguments') or {})
+    if name not in READONLY:checkpoint()
     out={'content':[{'type':'text','text':json.dumps(value,separators=(',',':'))}],'isError':False}
-   except (ValueError,RuntimeError) as e:out={'content':[{'type':'text','text':str(e)}],'isError':True}
+   except (ValueError,RuntimeError) as e:
+    # Failed operations may have mutated the underlying engine before failing.
+    # Return to the last durable checkpoint; if impossible, stop rather than
+    # acknowledge or perform further changes on a divergent machine.
+    try:restore_saved(STORE.load())
+    except Exception:sys.exit('Native checkpoint rollback failed')
+    out={'content':[{'type':'text','text':str(e)}],'isError':True}
+   except OSError:sys.exit('Native durable checkpoint failed; restart from last committed state')
   else:
    print(json.dumps({'jsonrpc':'2.0','id':mid,'error':{'code':-32601,'message':'Method not found'}}),flush=True);continue
   print(json.dumps({'jsonrpc':'2.0','id':mid,'result':out},separators=(',',':')),flush=True)
