@@ -12,7 +12,8 @@ def install(home,checkout=None,apply_conduct=False):
  if not (PUNCH/'punchvm').is_file():subprocess.run(['make','-C',str(PUNCH)],check=True)
  py=sys.executable
  entries={
- 'magic-punch':{'command':py,'args':[str(PUNCH/'mcp.py'),'--state-dir',str(home/'magic-punch-state')]}
+ 'magic-punch':{'command':py,'args':[str(PUNCH/'mcp.py'),'--state-dir',str(home/'magic-punch-state')]},
+ 'geometric-carrier':{'command':py,'args':[str(ROOT/'geometric-carrier/mcp.py')]}
  }
  config=home/'config.yaml'
  if config.is_symlink():raise RuntimeError('Refuse to overwrite symlink')
