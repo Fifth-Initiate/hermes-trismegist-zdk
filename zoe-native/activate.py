@@ -21,6 +21,9 @@ async def run(home):
   # Use the real native services, not copied outputs.
   ans=await sessions['magic-punch'].call_tool('magic_punch_state',{})
   print(json.dumps({'service':'magic-punch','result':ans.model_dump(mode='json')},ensure_ascii=False),flush=True)
+  ans=await sessions['magic-punch'].call_tool('magic_colony_state',{})
+  colony=json.loads(ans.content[0].text)
+  print(json.dumps({'service':'magic-punch-colony','generation':colony['generation'],'offspring':len(colony['offspring']),'queen':colony['queen'],'queen_genome':colony['queen_genome']},ensure_ascii=False),flush=True)
   # Keep all underlying native service processes resident until the caller stops this session.
   await asyncio.Event().wait()
 if __name__=='__main__':
