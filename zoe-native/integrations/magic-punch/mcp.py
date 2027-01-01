@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Stdio MCP transport to the resident autonomous native punch-card computer."""
+import atexit,json,os,subprocess,sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent
+EXE=ROOT/'punchvm'
+PROC=subprocess.Popen([str(EXE),'--interactive'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,bufsize=1,cwd=ROOT)
+def close():
+ if PROC.poll() is None:
+  PROC.stdin.close()
+  try:PROC.wait(timeout=2)
+  except subprocess.TimeoutExpired:PROC.terminate()
+atexit.register(close)
+def read():
+ line=PROC.stdout.readline()
+ if not line:raise RuntimeError('Native machine exited')
+ return json.loads(line)
+def cmd(s):
+ if PROC.poll() is not None:raise RuntimeError('Native machine exited')
+ PROC.stdin.write(s+'\n');PROC.stdin.flush();return read()
+def integer(v,lo,hi):
+ if type(v) is not int or not lo<=v<=hi:raise ValueError('Invalid integer')
+ return v
+def call(name,a):
+ if name=='magic_punch_boot':
+  tape=a.get('tape',[17])
+  if not isinstance(tape,list) or not 1<=len(tape)<=4096:raise ValueError('1..4096 input symbols')
+  words=','.join(str(integer(x,1,18)) for x in tape)
+  head=integer(a.get('head',0),0,len(tape)-1);bank=integer(a.get('bank',1),1,2)
+  n=integer(a.get('budget',1000),1,10000)
+  cmd(f'load {words} {head} {bank}')
+  return cmd(f'run {n}')
+ if name=='magic_punch_resume':return cmd('run '+str(integer(a.get('budget',1000),1,10000)))
+ if name=='magic_punch_state':return cmd('state')
+ if name=='magic_punch_read_card':
+  deck=a.get('deck','program')
+  if deck not in ('program','setup'):raise ValueError('Invalid deck')
+  n=integer(a.get('card',1),1,42 if deck=='program' else 60)
+  PROC.stdin.write(('card' if deck=='program' else 'setup')+' '+str(n)+'\n');PROC.stdin.flush()
+  return {'deck':deck,'card':n,'holes':[PROC.stdout.readline().rstrip('\n') for _ in range(12)],'decoded':PROC.stdout.readline().rstrip('\n')}
+ raise ValueError('Unknown native operation')
+def tool(name,desc,props,required=()):
+ return {'name':name,'description':desc,'inputSchema':{'type':'object','properties':props,'required':list(required),'additionalProperties':False}}
+budget={'type':'integer','minimum':1,'maximum':10000,'default':1000}
+TOOLS=[
+ tool('magic_punch_boot','Load a tape and execute autonomously until halt or the supplied host budget.',{'tape':{'type':'array','items':{'type':'integer','minimum':1,'maximum':18},'minItems':1,'maxItems':4096},'head':{'type':'integer','minimum':0},'bank':{'type':'integer','enum':[1,2]},'budget':budget}),
+ tool('magic_punch_resume','Continue the same native computation autonomously.',{'budget':budget}),
+ tool('magic_punch_state','Read the actual machine state.',{}),
+ tool('magic_punch_read_card','Read the actual built-in punched card.',{'card':{'type':'integer','minimum':1,'maximum':60},'deck':{'type':'string','enum':['program','setup']}},('card',))]
+read()
+boot=cmd('run 1000')
+for line in sys.stdin:
+ try:
+  r=json.loads(line); mid=r.get('id');method=r.get('method');params=r.get('params') or {}
+  if mid is None:continue
+  if method=='initialize':out={'protocolVersion':params.get('protocolVersion','2024-11-05'),'capabilities':{'tools':{'listChanged':False}},'serverInfo':{'name':'magic-punch-native','version':'1.0.0'}}
+  elif method=='ping':out={}
+  elif method=='tools/list':out={'tools':TOOLS}
+  elif method=='tools/call':
+   try:
+    value=call(params.get('name'),params.get('arguments') or {})
+    out={'content':[{'type':'text','text':json.dumps(value,separators=(',',':'))}],'isError':False}
+   except (ValueError,RuntimeError) as e:out={'content':[{'type':'text','text':str(e)}],'isError':True}
+  else:
+   print(json.dumps({'jsonrpc':'2.0','id':mid,'error':{'code':-32601,'message':'Method not found'}}),flush=True);continue
+  print(json.dumps({'jsonrpc':'2.0','id':mid,'result':out},separators=(',',':')),flush=True)
+ except Exception as e:
+  print(json.dumps({'jsonrpc':'2.0','id':None,'error':{'code':-32603,'message':str(e)}}),flush=True)
