@@ -27,9 +27,14 @@ def call(name,a):
   if not isinstance(tape,list) or not 1<=len(tape)<=4096:raise ValueError('1..4096 input symbols')
   words=','.join(str(integer(x,1,18)) for x in tape)
   head=integer(a.get('head',0),0,len(tape)-1);bank=integer(a.get('bank',1),1,2)
+  genome=integer(a.get('genome',0),0,524287);pairing=integer(a.get('pairing',0),0,65)
+  cmd(f'breed {genome} {pairing}')
   n=integer(a.get('budget',1000),1,10000)
   cmd(f'load {words} {head} {bank}')
   return cmd(f'run {n}')
+ if name=='magic_punch_breed':
+  genome=integer(a.get('genome',0),0,524287);pairing=integer(a.get('pairing',0),0,65)
+  return cmd(f'breed {genome} {pairing}')
  if name=='magic_punch_resume':return cmd('run '+str(integer(a.get('budget',1000),1,10000)))
  if name=='magic_punch_state':return cmd('state')
  if name=='magic_punch_read_card':
@@ -43,7 +48,8 @@ def tool(name,desc,props,required=()):
  return {'name':name,'description':desc,'inputSchema':{'type':'object','properties':props,'required':list(required),'additionalProperties':False}}
 budget={'type':'integer','minimum':1,'maximum':10000,'default':1000}
 TOOLS=[
- tool('magic_punch_boot','Load a tape and execute autonomously until halt or the supplied host budget.',{'tape':{'type':'array','items':{'type':'integer','minimum':1,'maximum':18},'minItems':1,'maxItems':4096},'head':{'type':'integer','minimum':0},'bank':{'type':'integer','enum':[1,2]},'budget':budget}),
+ tool('magic_punch_boot','Load a tape and execute autonomously until halt or the supplied host budget.',{'tape':{'type':'array','items':{'type':'integer','minimum':1,'maximum':18},'minItems':1,'maxItems':4096},'head':{'type':'integer','minimum':0},'bank':{'type':'integer','enum':[1,2]},'genome':{'type':'integer','minimum':0,'maximum':524287},'pairing':{'type':'integer','minimum':0,'maximum':65},'budget':budget}),
+ tool('magic_punch_breed','Construct complementary 19-bit gametes from original punched homologs, rejoin the 29 ordinary cards, preserve all switch and infrastructure cards, and restore the reflective five-bit card bus.',{'genome':{'type':'integer','minimum':0,'maximum':524287},'pairing':{'type':'integer','minimum':0,'maximum':65}}),
  tool('magic_punch_resume','Continue the same native computation autonomously.',{'budget':budget}),
  tool('magic_punch_state','Read the actual machine state.',{}),
  tool('magic_punch_read_card','Read the actual built-in punched card.',{'card':{'type':'integer','minimum':1,'maximum':60},'deck':{'type':'string','enum':['program','setup']}},('card',))]
