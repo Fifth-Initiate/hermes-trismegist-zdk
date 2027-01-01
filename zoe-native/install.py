@@ -22,8 +22,29 @@ def install(home,checkout=None,apply_conduct=False):
  if not isinstance(existing,dict):raise ValueError('Hermes configuration must be a mapping')
  mcp=existing.setdefault('mcp_servers',{})
  if not isinstance(mcp,dict):raise ValueError('mcp_servers must be a mapping')
+ # A registered state directory belongs to the resident machine. Reinstalling
+ # the code must never silently point it back to the initial default directory.
+ previous=mcp.get('magic-punch')
+ if previous is not None:
+  if not isinstance(previous,dict):raise ValueError('Invalid magic-punch service configuration')
+  args=previous.get('args',[])
+  if not isinstance(args,list) or not all(isinstance(a,str) for a in args):
+   raise ValueError('Invalid magic-punch service arguments')
+  state_paths=[]
+  for i,arg in enumerate(args):
+   if arg=='--state-dir':
+    if i+1==len(args) or args[i+1].startswith('--'):raise ValueError('Missing state directory')
+    state_paths.append(args[i+1])
+   elif arg.startswith('--state-dir='):
+    state_paths.append(arg.split('=',1)[1])
+  if len(state_paths)>1 or any(not p for p in state_paths):
+   raise ValueError('Ambiguous or empty magic-punch state directory')
+  if state_paths:entries['magic-punch']['args'][-1]=state_paths[0]
  # Existing provider credentials, approval settings, unrelated services and plugins are left intact.
- for key,value in entries.items():mcp[key]=value
+ for key,value in entries.items():
+  old=mcp.get(key,{})
+  if not isinstance(old,dict):raise ValueError('Invalid '+key+' service configuration')
+  mcp[key]={**old,**value}
  if config.exists():
   backup=home/'config.yaml.before-zoe-native'
   if not backup.exists():shutil.copy2(config,backup)
