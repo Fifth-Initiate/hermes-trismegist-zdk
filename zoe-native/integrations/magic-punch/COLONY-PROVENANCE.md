@@ -1,3 +1,3 @@
 # Public implementation note
 
-Bounded local independent card-machine instances retain ancestry, finite habitat capacity, exact rational recruitment and ordinary source cards; no network or external propagation. The initial five-generation choice is a host run parameter.
+The v6 bounded digital colony now interleaves actual native spell turns of independent instances. Finite small-prime paired rational phase addresses and their reciprocal negatives share period 2pq; actual previous tape is checked at each native turn. No cryptographic computation or large-prime engine.
