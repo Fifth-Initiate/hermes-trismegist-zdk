@@ -49,6 +49,49 @@ def deck_run(tape,mask,pair,budget):
     assert o["genome"]^o["complement"]==MASK and o["gamete_a"]+o["gamete_b"]==29
     assert o["doppler"]["committed"]==o["steps"]
     return o
+def run_table(tape,jobs,budget):
+    """Interleave actual source MTG spell turns without changing any card.
+    Each seat is an independent instance of the exact paper's machine.
+    The response carrier only reads the native preceding state.
+    """
+    procs=[];states=[];events=[];turn=0
+    try:
+        for j,mask,pair,p,q in jobs:
+            proc=subprocess.Popen([str(EXE),"--interactive","--tape",",".join(map(str,tape)),
+                                   "--genome",str(mask),"--pairing",str(pair)],
+                                  stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,bufsize=1)
+            procs.append(proc);states.append(json.loads(proc.stdout.readline()))
+        while any(not s["halted"] and s["steps"]<budget for s in states):
+            for i,(j,mask,pair,p,q) in enumerate(jobs):
+                prior=states[i]
+                if prior["halted"] or prior["steps"]>=budget:continue
+                proc=procs[i];proc.stdin.write("pulse\n");proc.stdin.flush()
+                state=json.loads(proc.stdout.readline())
+                # The MTG transition, including the native reciprocal buffer,
+                # is the only operation on the tape.
+                if state["return_tokens"]!=prior["tokens"]:raise RuntimeError("native return outcome differs")
+                x=state["turns"]
+                phase=(F(x%(2*p),p),F(x%(2*q),q))
+                inverse=tuple((-v)%2 for v in phase)
+                assert all((a+b)%2==0 for a,b in zip(phase,inverse))
+                # A fixed DC reference yields the signed reciprocal AC component.
+                # The actual phase and its involution remain exact in units of pi.
+                events.append({"table_turn":turn,"seat":j,"native_turn":x,
+                               "spell_phase_from":prior["phase"],"spell_phase_to":state["phase"],
+                               "carrier":{"dc":1,"direct":1,"return":-1,"ac":[1,-1],
+                                          "paired_pi":[str(a) for a in phase],
+                                          "reciprocal_pi":[str(a) for a in inverse],"period":2*p*q},
+                               "native_steps":state["steps"],"return_tape_preserved":True})
+                states[i]=state;turn+=1
+        for state in states:
+            assert state["doppler"]["committed"]==state["steps"]
+        return states,events
+    finally:
+        for proc in procs:
+            if proc.poll() is None:
+                try:proc.stdin.write("quit\n");proc.stdin.flush();proc.wait(timeout=2)
+                except (BrokenPipeError,subprocess.TimeoutExpired):proc.terminate();proc.wait(timeout=2)
+
 @dataclass(frozen=True)
 class Site:
     p:int
@@ -89,10 +132,11 @@ class Colony:
             # one finite habitat per site; no outside processes or unbounded growth
             # nearest unoccupied reciprocal sites rotate through the source order.
             ids=sorted(self.available,key=lambda j:(self.available[j]<=0,(j-self.generation+1)%len(self.sites)))
-            ids=[j for j in ids if self.available[j]>0][:self.capacity]
+            ids=[j for j in ids if self.available[j]>0][:min(self.capacity,len(self.sites)-1)]
+            reserve=next(j for j in self.available if j not in ids)
             if not ids:
                 self.available={j:1 for j in self.available};continue
-            dances=[];new=[];cost=0
+            dances=[];new=[];cost=0;jobs=[];desc=[]
             for rank,j in enumerate(ids):
                 s=self.sites[j];self.available[j]-=1;cost+=1
                 pairs=self.goldbach(s)
@@ -104,7 +148,15 @@ class Colony:
                 # mask; native generation reconstructs the original 29-card deck.
                 selector=(a.p^a.q)&MASK;donor=(a.p<<9|a.q)&MASK
                 mask=(self.queen_genome&selector)|(donor&(MASK^selector));pair=(a.centre+s.centre)%66
-                o=deck_run(self.tape,mask,pair,self.budget)
+                jobs.append((j,mask,pair,s.p,s.q))
+                desc.append((rank,j,s,a,lineage,selector,donor,mask,pair))
+            assert self.available[reserve]==1
+            # One habitat address remains available for reciprocal returns.
+            self.available[reserve]-=1
+            try:outcomes,events=run_table(self.tape,jobs,self.budget)
+            finally:self.available[reserve]+=1
+            for data,o in zip(desc,outcomes):
+                rank,j,s,a,lineage,selector,donor,mask,pair=data
                 d=o["doppler"]
                 # Both voices share the same immutable tape and clock source; use
                 # original logarithmic phase and its conjugate, retaining the sign.
@@ -134,8 +186,8 @@ class Colony:
             assert sum(self.available.values())==len(self.sites)
             self.offspring=new
             self.history.append({"generation":self.generation,"queen":ancestry(self.queen),
-                                 "workers":dances,"offspring":new,"drone_pair_count":sum(len(self.goldbach(self.sites[j])) for j in ids),
-                                 "resource_exchange":{"used":cost,"returned":cost,"available":sum(self.available.values())}})
+                                 "workers":dances,"offspring":new,"table_turns":events,"drone_pair_count":sum(len(self.goldbach(self.sites[j])) for j in ids),
+                                 "resource_exchange":{"used":cost,"returned":cost,"reserve_site":reserve,"reserve_returned":1,"available":sum(self.available.values())}})
             self.history=self.history[-8:]
         return self.state()
     def state(self):
