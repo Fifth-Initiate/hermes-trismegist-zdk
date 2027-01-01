@@ -1,0 +1,5 @@
+mcp_servers:
+  magic_punch_native:
+    command: python3
+    args:
+      - /absolute/path/to/magic-punch-autonomous/mcp.py
