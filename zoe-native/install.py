@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Register the public Magic service; retain separately configured local services."""
+import argparse,os,shutil,subprocess,sys,tempfile
+from pathlib import Path
+import yaml
+ROOT=Path(__file__).resolve().parent
+PUNCH=ROOT/'integrations'/'magic-punch'
+def install(home,checkout=None,apply_conduct=False):
+ home=Path(home).resolve()
+ if apply_conduct:raise ValueError('Private conduct installer is not included in this public source release')
+ home.mkdir(parents=True,exist_ok=True)
+ if not (PUNCH/'punchvm').is_file():subprocess.run(['make','-C',str(PUNCH)],check=True)
+ py=sys.executable
+ entries={
+ 'magic-punch':{'command':py,'args':[str(PUNCH/'mcp.py')]}
+ }
+ config=home/'config.yaml'
+ if config.is_symlink():raise RuntimeError('Refuse to overwrite symlink')
+ existing=yaml.safe_load(config.read_text()) if config.exists() else {}
+ if existing is None:existing={}
+ if not isinstance(existing,dict):raise ValueError('Hermes configuration must be a mapping')
+ mcp=existing.setdefault('mcp_servers',{})
+ if not isinstance(mcp,dict):raise ValueError('mcp_servers must be a mapping')
+ # Existing provider credentials, approval settings, unrelated services and plugins are left intact.
+ for key,value in entries.items():mcp[key]=value
+ if config.exists():
+  backup=home/'config.yaml.before-zoe-native'
+  if not backup.exists():shutil.copy2(config,backup)
+ fd,path=tempfile.mkstemp(prefix='.zoe-',dir=home)
+ try:
+  with os.fdopen(fd,'w') as f:yaml.safe_dump(existing,f,sort_keys=False,allow_unicode=True);f.flush();os.fsync(f.fileno())
+  os.replace(path,config)
+ finally:
+  if os.path.exists(path):os.unlink(path)
+ print(str(config))
+ return config
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--home',required=True);p.add_argument('--checkout');p.add_argument('--conduct',action='store_true');a=p.parse_args()
+ install(a.home,a.checkout,a.conduct)
