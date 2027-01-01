@@ -1,0 +1,327 @@
+{
+  "source": "https://arxiv.org/html/1904.09828v2#S4",
+  "source_version": "arXiv:1904.09828v2",
+  "rows": [
+    {
+      "line": 204,
+      "q": "A",
+      "read": 1,
+      "write": 18,
+      "direction": -1,
+      "next_state": "A",
+      "halt": false
+    },
+    {
+      "line": 205,
+      "q": "A",
+      "read": 2,
+      "write": 5,
+      "direction": 1,
+      "next_state": "A",
+      "halt": false
+    },
+    {
+      "line": 206,
+      "q": "A",
+      "read": 3,
+      "write": 18,
+      "direction": -1,
+      "next_state": "A",
+      "halt": false
+    },
+    {
+      "line": 207,
+      "q": "A",
+      "read": 4,
+      "write": 1,
+      "direction": 1,
+      "next_state": "A",
+      "halt": false
+    },
+    {
+      "line": 208,
+      "q": "A",
+      "read": 5,
+      "write": 4,
+      "direction": -1,
+      "next_state": "A",
+      "halt": false
+    },
+    {
+      "line": 209,
+      "q": "A",
+      "read": 6,
+      "write": 8,
+      "direction": 1,
+      "next_state": "A",
+      "halt": false
+    },
+    {
+      "line": 210,
+      "q": "A",
+      "read": 7,
+      "write": 10,
+      "direction": 1,
+      "next_state": "A",
+      "halt": false
+    },
+    {
+      "line": 211,
+      "q": "A",
+      "read": 8,
+      "write": 6,
+      "direction": -1,
+      "next_state": "A",
+      "halt": false
+    },
+    {
+      "line": 212,
+      "q": "A",
+      "read": 9,
+      "write": 6,
+      "direction": 1,
+      "next_state": "A",
+      "halt": false
+    },
+    {
+      "line": 213,
+      "q": "A",
+      "read": 10,
+      "write": 9,
+      "direction": -1,
+      "next_state": "A",
+      "halt": false
+    },
+    {
+      "line": 214,
+      "q": "A",
+      "read": 11,
+      "write": 12,
+      "direction": -1,
+      "next_state": "B",
+      "halt": false
+    },
+    {
+      "line": 215,
+      "q": "A",
+      "read": 12,
+      "write": 9,
+      "direction": -1,
+      "next_state": "B",
+      "halt": false
+    },
+    {
+      "line": 216,
+      "q": "A",
+      "read": 13,
+      "write": 2,
+      "direction": -1,
+      "next_state": "B",
+      "halt": false
+    },
+    {
+      "line": 217,
+      "q": "A",
+      "read": 14,
+      "write": 15,
+      "direction": 1,
+      "next_state": "A",
+      "halt": false
+    },
+    {
+      "line": 218,
+      "q": "A",
+      "read": 15,
+      "write": 16,
+      "direction": -1,
+      "next_state": "A",
+      "halt": false
+    },
+    {
+      "line": 219,
+      "q": "A",
+      "read": 16,
+      "write": 17,
+      "direction": 1,
+      "next_state": "B",
+      "halt": false
+    },
+    {
+      "line": 220,
+      "q": "A",
+      "read": 17,
+      "halt": true
+    },
+    {
+      "line": 221,
+      "q": "A",
+      "read": 18,
+      "write": 3,
+      "direction": 1,
+      "next_state": "A",
+      "halt": false
+    },
+    {
+      "line": 222,
+      "q": "B",
+      "read": 1,
+      "write": 3,
+      "direction": 1,
+      "next_state": "B",
+      "halt": false
+    },
+    {
+      "line": 223,
+      "q": "B",
+      "read": 2,
+      "write": 3,
+      "direction": 1,
+      "next_state": "B",
+      "halt": false
+    },
+    {
+      "line": 224,
+      "q": "B",
+      "read": 3,
+      "write": 2,
+      "direction": -1,
+      "next_state": "B",
+      "halt": false
+    },
+    {
+      "line": 225,
+      "q": "B",
+      "read": 4,
+      "write": 5,
+      "direction": 1,
+      "next_state": "B",
+      "halt": false
+    },
+    {
+      "line": 226,
+      "q": "B",
+      "read": 5,
+      "write": 1,
+      "direction": -1,
+      "next_state": "B",
+      "halt": false
+    },
+    {
+      "line": 227,
+      "q": "B",
+      "read": 6,
+      "write": 11,
+      "direction": 1,
+      "next_state": "A",
+      "halt": false
+    },
+    {
+      "line": 228,
+      "q": "B",
+      "read": 7,
+      "write": 8,
+      "direction": 1,
+      "next_state": "B",
+      "halt": false
+    },
+    {
+      "line": 229,
+      "q": "B",
+      "read": 8,
+      "write": 7,
+      "direction": -1,
+      "next_state": "B",
+      "halt": false
+    },
+    {
+      "line": 230,
+      "q": "B",
+      "read": 9,
+      "write": 10,
+      "direction": 1,
+      "next_state": "B",
+      "halt": false
+    },
+    {
+      "line": 231,
+      "q": "B",
+      "read": 10,
+      "write": 7,
+      "direction": -1,
+      "next_state": "B",
+      "halt": false
+    },
+    {
+      "line": 232,
+      "q": "B",
+      "read": 11,
+      "write": 6,
+      "direction": 1,
+      "next_state": "A",
+      "halt": false
+    },
+    {
+      "line": 233,
+      "q": "B",
+      "read": 12,
+      "write": 10,
+      "direction": 1,
+      "next_state": "B",
+      "halt": false
+    },
+    {
+      "line": 234,
+      "q": "B",
+      "read": 13,
+      "write": 15,
+      "direction": 1,
+      "next_state": "B",
+      "halt": false
+    },
+    {
+      "line": 235,
+      "q": "B",
+      "read": 14,
+      "write": 15,
+      "direction": 1,
+      "next_state": "B",
+      "halt": false
+    },
+    {
+      "line": 236,
+      "q": "B",
+      "read": 15,
+      "write": 14,
+      "direction": -1,
+      "next_state": "B",
+      "halt": false
+    },
+    {
+      "line": 237,
+      "q": "B",
+      "read": 16,
+      "write": 18,
+      "direction": 1,
+      "next_state": "B",
+      "halt": false
+    },
+    {
+      "line": 238,
+      "q": "B",
+      "read": 17,
+      "write": 18,
+      "direction": -1,
+      "next_state": "A",
+      "halt": false
+    },
+    {
+      "line": 239,
+      "q": "B",
+      "read": 18,
+      "write": 13,
+      "direction": -1,
+      "next_state": "B",
+      "halt": false
+    }
+  ]
+}
