@@ -3,6 +3,8 @@
 import atexit,json,os,subprocess,sys
 from pathlib import Path
 from colony import Colony
+from priority import Dialogue
+DIALOGUE=None
 COLONY=Colony()
 ROOT=Path(__file__).resolve().parent
 EXE=ROOT/'punchvm'
@@ -24,7 +26,19 @@ def integer(v,lo,hi):
  if type(v) is not int or not lo<=v<=hi:raise ValueError('Invalid integer')
  return v
 def call(name,a):
- global COLONY
+ global COLONY,DIALOGUE
+ if name=='magic_dialogue_open':
+  if DIALOGUE is not None and DIALOGUE.stack:raise ValueError("existing dialogue has unresolved objects")
+  DIALOGUE=Dialogue(a.get("participants"),a.get("active"));return DIALOGUE.snapshot()
+ if name.startswith("magic_dialogue_"):
+  if DIALOGUE is None:raise ValueError("open the dialogue with explicit participants")
+  if name=="magic_dialogue_state":return DIALOGUE.snapshot()
+  if name=="magic_dialogue_push":return DIALOGUE.push(a.get("actor"),a.get("kind"),a.get("message"),a.get("target"))
+  if name=="magic_dialogue_trigger":return DIALOGUE.trigger(a.get("groups"))
+  if name=="magic_dialogue_pass":
+   def advance():
+    s=COLONY.advance();return {"generation":s["generation"],"offspring":s["offspring"],"native_turns":len(s["history"][-1]["table_turns"])}
+   return DIALOGUE.pass_(a.get("actor"),advance)
  if name=='magic_colony_boot':
   tape=a.get('tape',[17]);COLONY=Colony(a.get('bound'),a.get('capacity'),tape,a.get('budget',1))
   return COLONY.advance(a.get('generations',1))
@@ -56,6 +70,11 @@ def tool(name,desc,props,required=()):
  return {'name':name,'description':desc,'inputSchema':{'type':'object','properties':props,'required':list(required),'additionalProperties':False}}
 budget={'type':'integer','minimum':1,'maximum':10000,'default':1000}
 TOOLS=[
+ tool('magic_dialogue_open','Open an explicit participant turn cycle; participants are logical seats not authentication.',{'participants':{'type':'array','items':{'type':'string'},'minItems':2,'maxItems':64},'active':{'type':'string'}},('participants','active')),
+ tool('magic_dialogue_state','Read the active participant, retained priority and pending stack.',{}),
+ tool('magic_dialogue_push','Place a data message, counter a pending stack item, or propose one existing colony generation. Actor retains priority.',{'actor':{'type':'string'},'kind':{'type':'string','enum':['message','counter','advance']},'message':{'type':'string'},'target':{'type':'integer'}},('actor','kind')),
+ tool('magic_dialogue_pass','Explicitly pass priority. Resolve only the top object after all participants pass consecutively.',{'actor':{'type':'string'}},('actor',)),
+ tool('magic_dialogue_trigger','Place controller-ordered triggered data using APNAP order, normal triggers before stack-triggered objects.',{'groups':{'type':'array','items':{'type':'object','properties':{'actor':{'type':'string'},'message':{'type':'string'},'stack_trigger':{'type':'boolean'}},'required':['actor','message'],'additionalProperties':False}}},('groups',)),
  tool('magic_colony_boot','Construct and run a bounded local colony of native inherited punch-card computations with prime-rail, HVC and reciprocal phase transport.',{'bound':{'type':'integer','minimum':7,'maximum':2000},'capacity':{'type':'integer','minimum':1,'maximum':64},'tape':{'type':'array','items':{'type':'integer','minimum':1,'maximum':18},'maxItems':64},'budget':{'type':'integer','minimum':1,'maximum':128},'generations':{'type':'integer','minimum':1,'maximum':8}}),
  tool('magic_colony_advance','Continue the existing colony through successive bounded generations.',{'generations':{'type':'integer','minimum':1,'maximum':8}}),
  tool('magic_colony_state','Read the resident colony, ancestry, native state, HVC dances, and conserved resources.',{}),
