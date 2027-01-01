@@ -9,7 +9,7 @@ DIALOGUE=None
 COLONY=Colony()
 ROOT=Path(__file__).resolve().parent
 EXE=ROOT/'punchvm'
-BUILD=hashlib.sha256(b''.join((ROOT/p).read_bytes() for p in ('punchvm','colony.py','priority.py','checkpoint.py','mcp.py'))).hexdigest()
+BUILD=hashlib.sha256(b''.join((ROOT/p).read_bytes() for p in ('punchvm','colony.py','priority.py','checkpoint.py','mcp.py','../../geometric-carrier/carrier.py'))).hexdigest()
 PARSER=argparse.ArgumentParser()
 PARSER.add_argument('--state-dir',default=os.environ.get('ZOE_PUNCH_STATE_DIR',str(Path.home()/'.local/state/zoe-magic-punch')))
 STORE=CheckpointStore(PARSER.parse_args().state_dir,BUILD)
@@ -75,7 +75,7 @@ def call(name,a):
   if name=="magic_dialogue_trigger":return DIALOGUE.trigger(a.get("groups"))
   if name=="magic_dialogue_pass":
    def advance():
-    s=COLONY.advance();return {"generation":s["generation"],"offspring":s["offspring"],"native_turns":len(s["history"][-1]["table_turns"])}
+    s=COLONY.advance();return {"generation":s["generation"],"offspring":s["offspring"],"native_turns":len(s["history"][-1]["table_turns"]),"geometry":s["geometry"]}
    return DIALOGUE.pass_(a.get("actor"),advance)
  if name=='magic_colony_boot':
   tape=a.get('tape',[17]);COLONY=Colony(a.get('bound'),a.get('capacity'),tape,a.get('budget',1))

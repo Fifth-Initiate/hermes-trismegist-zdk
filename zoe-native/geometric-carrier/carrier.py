@@ -5,7 +5,7 @@ from functools import reduce
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'integrations'/'magic-punch'))
-from colony import seed_mask, MASK
+from colony import MASK
 
 # Two binary phase coordinates. The normalized four-corner Walsh transform
 # has the rational unit +1 eigenvector h(a,b)=(-1)^(ab)/2.
@@ -28,8 +28,7 @@ def sites(d):
     assert len(out)==3**d
     return tuple(out)
 
-def card_carrier(mask=None):
-    if mask is None:mask=seed_mask()
+def card_carrier(mask):
     if type(mask)!=int or not 0<=mask<=MASK:raise ValueError("19-bit inherited selector")
     original=tuple(delta(2*((mask>>i)&1)) for i in range(MASK.bit_length()))
     depth=0

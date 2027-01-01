@@ -238,7 +238,14 @@ class Colony:
             self.history=self.history[-8:]
         return self.state()
     def state(self):
-        return {"generation":self.generation,"capacity":self.capacity,"habitat":len(self.sites),
+        # The current inherited selector owns its spectral coordinates.
+        # The seed is used only at construction; this operation has no seed fallback.
+        import sys
+        directory=str(Path(__file__).resolve().parents[2]/"geometric-carrier")
+        if directory not in sys.path:sys.path.insert(0,directory)
+        from carrier import card_carrier
+        geometry=card_carrier(self.queen_genome)
+        return {"geometry":geometry,"generation":self.generation,"capacity":self.capacity,"habitat":len(self.sites),
                 "queen":ancestry(self.queen),"queen_genome":self.queen_genome,"seed_pair_addresses":exact_seed_sites(),"seed_mask":seed_mask(),"residual_field":self.seed_field,"offspring":self.offspring,"history":self.history}
 if __name__=="__main__":
     print(json.dumps(Colony().advance(),separators=(",",":")))

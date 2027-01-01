@@ -7,7 +7,7 @@ def tool(name,description,properties,required=()):
     return {"name":name,"description":description,"inputSchema":{"type":"object","properties":properties,"required":list(required),"additionalProperties":False}}
 TOOLS=[
  tool("phasor_inheritance","Read original Brassica chromosome lineage and source Citrus hybrid ancestry, with exact reciprocal common/difference coordinates.",{}),
- tool("phasor_card_carrier","Read the exact nested two-angle Clifford/Walsh carrier for the existing 19-bit inherited card selector. No state mutation.",{"selector":{"type":"integer","minimum":0,"maximum":524287}}),
+ tool("phasor_card_carrier","Transform an explicitly supplied 19-bit selector. The resident colony state supplies its live carrier.",{"selector":{"type":"integer","minimum":0,"maximum":524287}},("selector",)),
  tool("phasor_rotor","Read the Hamiltonian quarter-period flow, exact reciprocal return and local Chebyshev admissibility.",{"q":{"type":"string"},"p":{"type":"string"},"quarter_turns":{"type":"integer"},"epsilon":{"type":"string"}},("q","p","quarter_turns","epsilon")),
  tool("phasor_oriented_neighbors","Read axial local neighbors, quaternion orientation and Chebyshev residual admissibility in their own frame; exact rational inputs.",{"i":{"type":"integer"},"j":{"type":"integer"},"quaternion":{"type":"array","items":{"type":"string"},"minItems":4,"maxItems":4},"epsilon":{"type":"string"}},("i","j","quaternion","epsilon"))
 ]
@@ -23,7 +23,7 @@ for line in sys.stdin:
             a=params.get("arguments",{});name=params.get("name")
             try:
                 if name=="phasor_inheritance":v=census()
-                elif name=="phasor_card_carrier":v=card_carrier(a.get("selector"))
+                elif name=="phasor_card_carrier":v=card_carrier(a["selector"])
                 elif name=="phasor_rotor":v=rotor(a["q"],a["p"],a["quarter_turns"],a["epsilon"])
                 elif name=="phasor_oriented_neighbors":v=oriented_neighbors(a["i"],a["j"],a["quaternion"],a["epsilon"])
                 else:raise ValueError("Unknown geometry operation")
