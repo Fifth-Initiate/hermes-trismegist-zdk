@@ -10,7 +10,7 @@ async def run(home):
  cfg=yaml.safe_load((Path(home)/'config.yaml').read_text())
  async with AsyncExitStack() as stack:
   sessions={}
-  for name in ('bowery','native-rnk','magic-punch'):
+  for name in ('bowery','native-rnk','magic-punch','geometric-carrier'):
    if name not in cfg['mcp_servers']:continue
    spec=cfg['mcp_servers'][name]
    reader,writer=await stack.enter_async_context(stdio_client(StdioServerParameters(command=spec['command'],args=spec['args'])))
@@ -24,6 +24,9 @@ async def run(home):
   ans=await sessions['magic-punch'].call_tool('magic_colony_state',{})
   colony=json.loads(ans.content[0].text)
   print(json.dumps({'service':'magic-punch-colony','generation':colony['generation'],'offspring':len(colony['offspring']),'queen':colony['queen'],'queen_genome':colony['queen_genome']},ensure_ascii=False),flush=True)
+  ans=await sessions['geometric-carrier'].call_tool('phasor_card_carrier',{})
+  carrier=json.loads(ans.content[0].text)
+  print(json.dumps({'service':'geometric-carrier','depth':carrier['depth'],'sites':carrier['sites'],'selector':carrier['returned_selector'],'norm_squared':carrier['unit_tensor_norm2']}),flush=True)
   # Keep all underlying native service processes resident until the caller stops this session.
   await asyncio.Event().wait()
 if __name__=='__main__':
