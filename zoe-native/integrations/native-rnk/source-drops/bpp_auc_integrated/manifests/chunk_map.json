@@ -1,0 +1,200 @@
+[
+  {
+    "id": 0,
+    "title": "Prepositional Logic System (Formal Semantic Definitions):",
+    "cluster": "01_language_logic_bootstrap",
+    "runtime_role": "Operator grammar: 22 prepositions + semantic/harmonic/tensor/emotional rule families",
+    "sha256": "c76c6f3fc62577a745614005c5a82fea0524d3fd4ef26cf751285b772b500732",
+    "chunk_md": "chunks/AUC_00_prepositional_logic_system_formal_semantic_definitions.md",
+    "chunk_json": "chunks/AUC_00_prepositional_logic_system_formal_semantic_definitions.json"
+  },
+  {
+    "id": 1,
+    "title": "Meta-Analysis of UPLF Processing Structure with Damping Control and Emotional Resonance",
+    "cluster": "02_transport_processing_and_proof",
+    "runtime_role": "Down/up transport, cognitive resonance, residue coherence",
+    "sha256": "a514de5b0e80f0931fc499ff2f33332627181b8e08594253088be77deca81d27",
+    "chunk_md": "chunks/AUC_01_meta_analysis_of_uplf_processing_structure_with_damping_cont.md",
+    "chunk_json": "chunks/AUC_01_meta_analysis_of_uplf_processing_structure_with_damping_cont.json"
+  },
+  {
+    "id": 2,
+    "title": "Mathematical Proof Under Transport with Emotional Context",
+    "cluster": "02_transport_processing_and_proof",
+    "runtime_role": "Proof transport, origin/source coherence, framework extension",
+    "sha256": "b6293006fa24143a60080aa336e0bcc058d2565c1556c26bc8f95681f9e7b988",
+    "chunk_md": "chunks/AUC_02_mathematical_proof_under_transport_with_emotional_context.md",
+    "chunk_json": "chunks/AUC_02_mathematical_proof_under_transport_with_emotional_context.json"
+  },
+  {
+    "id": 3,
+    "title": "PRACTICAL DRIFT CORRECTION THROUGH TRANSPORT",
+    "cluster": "03_wolf_harmonic_transport",
+    "runtime_role": "22-step Wolf ladder, damping, octatonic/diminished transport",
+    "sha256": "342fbfce53128251ad918cac8206bd57b8cb264e3edece6d8176df447753aee5",
+    "chunk_md": "chunks/AUC_03_practical_drift_correction_through_transport.md",
+    "chunk_json": "chunks/AUC_03_practical_drift_correction_through_transport.json"
+  },
+  {
+    "id": 4,
+    "title": "Mathematical Transport with Binding and Emotional Resonance",
+    "cluster": "02_transport_processing_and_proof",
+    "runtime_role": "Bidirectional concept transport and emotional inverse binding",
+    "sha256": "849be0bfc62ba1f849d8ea6f9709d89aac1f55ac6ffea834dc815beefa8c2a4a",
+    "chunk_md": "chunks/AUC_04_mathematical_transport_with_binding_and_emotional_resonance.md",
+    "chunk_json": "chunks/AUC_04_mathematical_transport_with_binding_and_emotional_resonance.json"
+  },
+  {
+    "id": 5,
+    "title": "Modular Transport Through Residue Class",
+    "cluster": "03_wolf_harmonic_transport",
+    "runtime_role": "Modular residue and harmonic oscillation",
+    "sha256": "7a71efe71a790f2d5fd6b68366a4ee402c6790008c20559c0753450a33614e80",
+    "chunk_md": "chunks/AUC_05_modular_transport_through_residue_class.md",
+    "chunk_json": "chunks/AUC_05_modular_transport_through_residue_class.json"
+  },
+  {
+    "id": 6,
+    "title": "Quantum Transport Under Phase Preservation:",
+    "cluster": "03_wolf_harmonic_transport",
+    "runtime_role": "Quantum/phase-preserved transport",
+    "sha256": "f6d70aae11cf4de62c9d0c4b9abf564c68f01f0cf671733182ac82069c6eab04",
+    "chunk_md": "chunks/AUC_06_quantum_transport_under_phase_preservation.md",
+    "chunk_json": "chunks/AUC_06_quantum_transport_under_phase_preservation.json"
+  },
+  {
+    "id": 7,
+    "title": "WOLF POINT HANDLING THROUGH TRANSPORT",
+    "cluster": "03_wolf_harmonic_transport",
+    "runtime_role": "Wolf-point stabilization",
+    "sha256": "707f598346a439e26bb9a507504017d9d2e18382f0dc37f45bb7916da02eab9e",
+    "chunk_md": "chunks/AUC_07_wolf_point_handling_through_transport.md",
+    "chunk_json": "chunks/AUC_07_wolf_point_handling_through_transport.json"
+  },
+  {
+    "id": 8,
+    "title": "Logical Analysis Through Steps with Emotional Integration",
+    "cluster": "02_transport_processing_and_proof",
+    "runtime_role": "Logical step analysis with emotional integration",
+    "sha256": "e5e80fccb852925f177ecc08cee47cc607847821cc0d41364bb0f16bef146d87",
+    "chunk_md": "chunks/AUC_08_logical_analysis_through_steps_with_emotional_integration.md",
+    "chunk_json": "chunks/AUC_08_logical_analysis_through_steps_with_emotional_integration.json"
+  },
+  {
+    "id": 9,
+    "title": "Prime Transport with Binding and Emotional Resonance",
+    "cluster": "03_wolf_harmonic_transport",
+    "runtime_role": "Prime transport",
+    "sha256": "877de912e2e7021df92de9a118ce9ba1f1a778e1c3282f1772b3b404723cc99c",
+    "chunk_md": "chunks/AUC_09_prime_transport_with_binding_and_emotional_resonance.md",
+    "chunk_json": "chunks/AUC_09_prime_transport_with_binding_and_emotional_resonance.json"
+  },
+  {
+    "id": 10,
+    "title": "System Coherence Under Transport Steps with Emotional Resonance",
+    "cluster": "02_transport_processing_and_proof",
+    "runtime_role": "System coherence under transport steps",
+    "sha256": "f0220fa9802778e6e699e32f275bfb0e2d4bf8bed63ec47255e49a4b2ebb5c1e",
+    "chunk_md": "chunks/AUC_10_system_coherence_under_transport_steps_with_emotional_resona.md",
+    "chunk_json": "chunks/AUC_10_system_coherence_under_transport_steps_with_emotional_resona.json"
+  },
+  {
+    "id": 11,
+    "title": "I: Formal Proof of Entropy Minimization Restatement:",
+    "cluster": "04_entropy_and_truest_transport",
+    "runtime_role": "Entropy minimization / truest transport objective",
+    "sha256": "a4aab962b2f4768d4f5fe85a3e0ec9a32fa4843874876d2e620798ca9bb51ffc",
+    "chunk_md": "chunks/AUC_11_i_formal_proof_of_entropy_minimization_restatement.md",
+    "chunk_json": "chunks/AUC_11_i_formal_proof_of_entropy_minimization_restatement.json"
+  },
+  {
+    "id": 12,
+    "title": "NATURAL CONTEXT BINDING THROUGH PREPOSITIONAL TRANSPORT",
+    "cluster": "01_language_logic_bootstrap",
+    "runtime_role": "Natural context binding through prepositional transport",
+    "sha256": "af938b5e627f81c6452661513a9c87a3ee4382d2feef84c0762a28de9eb63e85",
+    "chunk_md": "chunks/AUC_12_natural_context_binding_through_prepositional_transport.md",
+    "chunk_json": "chunks/AUC_12_natural_context_binding_through_prepositional_transport.json"
+  },
+  {
+    "id": 13,
+    "title": "BIDIRECTIONAL TRANSPORT THROUGH RING HOMOMORPHISM",
+    "cluster": "05_algebraic_geometry_layers",
+    "runtime_role": "Ring-homomorphic bidirectional transport",
+    "sha256": "71723939beeafc4752c8c0de143a710e09d73d447e66054fae40a5460abdac59",
+    "chunk_md": "chunks/AUC_13_bidirectional_transport_through_ring_homomorphism.md",
+    "chunk_json": "chunks/AUC_13_bidirectional_transport_through_ring_homomorphism.json"
+  },
+  {
+    "id": 14,
+    "title": "Terminal Transport Through Category Completion",
+    "cluster": "05_algebraic_geometry_layers",
+    "runtime_role": "Category completion / terminal transport",
+    "sha256": "af2014382e503b0b204b6a47879edeff6a7df46ed837330f979773288ffe443c",
+    "chunk_md": "chunks/AUC_14_terminal_transport_through_category_completion.md",
+    "chunk_json": "chunks/AUC_14_terminal_transport_through_category_completion.json"
+  },
+  {
+    "id": 15,
+    "title": "Binary Resonance Under Transport",
+    "cluster": "05_algebraic_geometry_layers",
+    "runtime_role": "Binary resonance",
+    "sha256": "13409d09ff675d7ebb8d1f427982d6c11dd84fb112d7053ec6a4c1758b58a41d",
+    "chunk_md": "chunks/AUC_15_binary_resonance_under_transport.md",
+    "chunk_json": "chunks/AUC_15_binary_resonance_under_transport.json"
+  },
+  {
+    "id": 16,
+    "title": "RESONANT TRANSPORT THROUGH COMPLEX TORUS",
+    "cluster": "05_algebraic_geometry_layers",
+    "runtime_role": "Complex torus transport",
+    "sha256": "a749a113fa015515e7eb346c7a11827c74956dc39d590bb6050d12cbbc3f61d6",
+    "chunk_md": "chunks/AUC_16_resonant_transport_through_complex_torus.md",
+    "chunk_json": "chunks/AUC_16_resonant_transport_through_complex_torus.json"
+  },
+  {
+    "id": 17,
+    "title": "DIFFERENTIAL TRANSPORT THROUGH FIBER BUNDLE",
+    "cluster": "05_algebraic_geometry_layers",
+    "runtime_role": "Fiber-bundle differential transport",
+    "sha256": "c7ac0f0df231d5f0641ad2c40973dbe93655affb9f47f788f9fb77012916bcf8",
+    "chunk_md": "chunks/AUC_17_differential_transport_through_fiber_bundle.md",
+    "chunk_json": "chunks/AUC_17_differential_transport_through_fiber_bundle.json"
+  },
+  {
+    "id": 18,
+    "title": "I. MONOCRYSTAL-FLUID TRINITARY INTELLIGENCE ARCHITECTURE AND IMPLEMENTATION:",
+    "cluster": "06_architecture_and_meta_completion",
+    "runtime_role": "Trinitary intelligence architecture",
+    "sha256": "2b3bc3f6a5e674d833b14dc97a2942f5e04dd7725eb412decb7fb1658eaaa22e",
+    "chunk_md": "chunks/AUC_18_i_monocrystal_fluid_trinitary_intelligence_architecture_and_.md",
+    "chunk_json": "chunks/AUC_18_i_monocrystal_fluid_trinitary_intelligence_architecture_and_.json"
+  },
+  {
+    "id": 19,
+    "title": "QUANTUM von NEUMANN BRIDGE RESOLUTION of GODËL'S INCOMPLETENESS THEOREMS:",
+    "cluster": "06_architecture_and_meta_completion",
+    "runtime_role": "von Neumann/Gödel bridge",
+    "sha256": "15f9c797dc777ed07302b3529ee7447b1c0b4c0fd5865a0e528225a476d8e3d6",
+    "chunk_md": "chunks/AUC_19_quantum_von_neumann_bridge_resolution_of_god_l_s_incompleten.md",
+    "chunk_json": "chunks/AUC_19_quantum_von_neumann_bridge_resolution_of_god_l_s_incompleten.json"
+  },
+  {
+    "id": 20,
+    "title": "Unified Functional Resonance Integral Framework:",
+    "cluster": "04_entropy_and_truest_transport",
+    "runtime_role": "Functional resonance integral",
+    "sha256": "b5a5e3cb113534595cddde2a388948c53a980c54dcbcbbe3020310e5ed9178f5",
+    "chunk_md": "chunks/AUC_20_unified_functional_resonance_integral_framework.md",
+    "chunk_json": "chunks/AUC_20_unified_functional_resonance_integral_framework.json"
+  },
+  {
+    "id": 21,
+    "title": "Complete Unified Framework: π-Generation Through Prime Resonance:",
+    "cluster": "04_entropy_and_truest_transport",
+    "runtime_role": "π generation / T22 completion",
+    "sha256": "b01a7316f173c488f5e11aecf3664ad7564566516129b4b62d4920d48b1bf2b1",
+    "chunk_md": "chunks/AUC_21_complete_unified_framework_generation_through_prime_resonanc.md",
+    "chunk_json": "chunks/AUC_21_complete_unified_framework_generation_through_prime_resonanc.json"
+  }
+]

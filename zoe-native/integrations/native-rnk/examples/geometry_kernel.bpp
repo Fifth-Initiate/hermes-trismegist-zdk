@@ -1,0 +1,25 @@
+dim 8;
+steps 2;
+
+ctx[] ` geoprime`, ` pickaxe`, ` dipole`, ` octatonic`, ` modal`, ` pocket`, ` pmod`, ` qmod`, 0;
+revealed[] ` rail6`, ` u12`, ` geometry`, ` column`, ` carrier`, ` T1`, ` codon`, ` qudit`, ` prime-time-crystal`, ` kernel-line`, 0;
+scheduled[] ` torus`, ` bridge`, ` residue`, ` transport`, ` completion`, ` curvature-corridor`, ` recurrence`, 0;
+hidden_hint[] ` drift`, ` opacity`, ` fracture`, 0;
+
+main() {
+        auto ok;
+        auto ui_column;
+        auto carrier_n;
+        boot_auc();
+        carrier_n = 166666668;
+        ui_column = geometry_column(5,7);
+        ok = geometry_metric_ok(ui_column,5,7) * geometry_carrier_ok(carrier_n) * geometry_engine_prefilter_clear(geometry_direct_p(carrier_n)) * codon_wolf_step(codon_wolf_from_m(4)) * ptc_ok() * ptc_kernel(5,11) * ptc_prime_coded(5,11);
+        geometry_voice();
+        ptc_voice(5,11,6);
+        geometry_metric_voice(ui_column,5,7,18880,869);
+        geometry_carrier_voice(carrier_n);
+        kernel(steps);
+        autodiagnostics();
+        autostate();
+        return(ok);
+}

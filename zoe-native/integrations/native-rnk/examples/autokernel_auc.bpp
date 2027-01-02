@@ -1,0 +1,39 @@
+dim 8;
+fanout 4;
+window 8;
+radix 2;
+eps 1;
+lambda1 1000000;
+lambda2 500000;
+lambda3 250000;
+aexp 1;
+bexp 1;
+splitp 4;
+channels 5;
+steps 4;
+
+stride[] 1, 2, 4, 8, 0;
+pathgain[] 250000, 200000, 200000, 200000, 150000, 0;
+rail6[] 1, 5, 0;
+rail12[] 1, 5, 7, 11, 0;
+rail24[] 1, 5, 7, 11, 13, 17, 19, 23, 0;
+torsion[] 2, 3, 5, 7, 11, 0;
+wolfpoint[] 8, 12, 15, 19, 21, 22, 0;
+wolfgain[] 1013643, 1013643, 1013643, 1013643, 1013643, 1013643, 0;
+diag[] 1000000, 875000, 750000, 625000, 1000000, 875000, 750000, 625000, 0;
+
+ctx[] ` Of`, ` Through`, ` transport`, ` Wolf`, ` entropy`, ` torus`, ` memory`, ` completion`, 0;
+pseq[] 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 0;
+
+revealed[] ` truth`, ` verification`, ` coherence`, ` residue`, ` operator`, 0;
+scheduled[] ` Composition`, ` Process`, ` Wolf`, ` entropy`, ` completion`, 0;
+hidden_hint[] ` drift`, ` opacity`, ` contradiction`, ` ambiguity`, ` fracture`, 0;
+
+main() {
+        auto ok;
+        boot_auc();
+        ok = kernel(steps);
+        autodiagnostics();
+        autostate();
+        return(ok);
+}

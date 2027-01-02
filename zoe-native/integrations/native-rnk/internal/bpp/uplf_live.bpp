@@ -1,0 +1,1087 @@
+/* UPLF: executable source, not a serialized archive.
+ * Priority_0 / Dynamic_Epistemic_Neurolinguistic_Programmer;
+ * Holocron v1.8 / canonical codon geometry, foundational lemmas, AUC0.
+ * Real coordinates are millionths; integer labels and exponents are exact.
+ */
+unit 1000000;
+wolf_numerator 531441;
+wolf_denominator 524288;
+phi 1618034;
+state_L 2000000;
+state_sigma 1000000;
+fractal_numerator 16;
+fractal_denominator 9;
+/* Holocron explicit_data.transport_steps_full, not a generated memory dump. */
+steps[] 122556,983119,840197,1224092,707107,1414214,618034,1618034,541196,1847759,447214,2236068,353553,2828427,276393,3618034,223607,4472136,181636,5507536,147262,6790123;
+prepositions[] `Of`,`In`,`As`,`Through`,`To`,`From`,`Within`,`Between`,`By`,`For`,`With`,`Among`,`Over`,`Under`,`Beyond`,`Across`,`Into`,`Upon`,`Per`,`Along`,`Versus`,`Without`;
+prime_labels[] 2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79;
+wolf_points[] 8,12,15,19,21,22;
+/* Geometry carries the object, resonance and inverse domain separately. */
+object_x 0;
+object_p 0;
+object_r 0;
+object_present 0;
+object_inverse_defined 0;
+phase_three 0;
+phase_two 0;
+transport_real 0;
+transport_imag 0;
+transport_defined 0;
+path_real 0;
+path_imag 0;
+path_residual_real 0;
+path_residual_imag 0;
+path_defined 0;
+real(n,d) {
+    return uplf_checked_ratio(n,d);
+}
+
+qmul(a,b) {
+    return uplf_checked_mul(a,b);
+}
+
+qdiv(a,b) {
+    return uplf_checked_div(a,b);
+}
+
+modulo(x,p) {
+    auto r;
+    r=x%p;
+    if(r<0)r=r+p;
+    return r;
+}
+
+absword(x) {
+    if(x<0)return -x;
+    return x;
+}
+
+step(k) {
+    if(k<1)return uplf_domain_error();
+    if(k>22)return uplf_domain_error();
+    return steps[k-1];
+}
+
+prep(w) {
+    auto k;
+    k=0;
+    while(k<22) {
+        if(w==prepositions[k])return k+1;
+        if(w==prepositions_lower[k])return k+1;
+        k=k+1;
+    }
+    return uplf_domain_error();
+}
+
+R(x,p) {
+    if(p<1)return uplf_domain_error();
+    return uplf_resonance_exact(x,p);
+}
+
+U(x,p) {
+    object_x=x;
+    object_p=p;
+    object_r=R(x,p);
+    object_present=1;
+    object_inverse_defined=uplf_resonance_nonzero(x,p);
+    return object_r;
+}
+
+/* L.3: zero is a present object, not an end-of-stream word. */
+ordinal 0;
+successor() {
+    ordinal=uplf_checked_add(ordinal,1);
+    return ordinal;
+}
+
+/* Covering composition and exact winding lift. Display never replaces lift. */
+winding 1;
+cover(n) {
+    if(n<1)return uplf_domain_error();
+    winding=uplf_checked_integer_mul(winding,n);
+    return winding;
+}
+
+fifth() {
+    phase_three=uplf_checked_add(phase_three,1);
+    phase_two=uplf_checked_sub(phase_two,1);
+    return phase_three;
+}
+
+octave() {
+    phase_two=uplf_checked_sub(phase_two,1);
+    return phase_two;
+}
+
+phase() {
+    return modulo(uplf_lift_phase(phase_three,phase_two),unit);
+}
+
+kappa() {
+    return uplf_log2_ratio(wolf_numerator,wolf_denominator);
+}
+
+/* Holocron foundational_lemmas: T_W(a→b) = R(b,p)/R(a,p) exp(i2πκ). */
+T_W(a,b,p) {
+    auto ratio;
+    transport_defined=0;
+    transport_real=0;
+    transport_imag=0;
+    if(!uplf_resonance_nonzero(a,p))return 0;
+    ratio=uplf_resonance_ratio(a,b,p);
+    transport_real=qmul(ratio,uplf_cos_turn(kappa()));
+    transport_imag=qmul(ratio,uplf_sin_turn(kappa()));
+    transport_defined=1;
+    return 1;
+}
+
+/* The historical four paths have product R*s^4*q*Psi_E*Psi_M*Psi_H*Psi_I.
+ * Compute the independent residual; do not define the fourth path from it. */
+paths(x,k,e,m,h,i) {
+    auto p,s,r,amp,turn;
+    s=step(k);
+    p=prime_labels[k-1];
+    path_defined=0;
+    path_real=0;
+    path_imag=0;
+    path_residual_real=0;
+    path_residual_imag=0;
+    if(!uplf_resonance_nonzero(x,p))return 0;
+    r=R(x,p);
+    amp=qmul(qmul(s,s),qmul(s,s));
+    amp=qmul(r,amp);
+    amp=qmul(qmul(qmul(qmul(amp,e),m),h),i);
+    turn=x/p;
+    path_real=qmul(amp,uplf_cos_turn(turn));
+    path_imag=qmul(amp,uplf_sin_turn(turn));
+    path_residual_real=uplf_checked_sub(path_real,unit);
+    path_residual_imag=path_imag;
+    path_defined=1;
+    return 1;
+}
+
+psi(x,y,tau) {
+    auto q;
+    q=-qdiv(uplf_checked_add(qmul(x,x),qmul(y,y)),2*qmul(state_sigma,state_sigma));
+    return qmul(qmul(state_L,uplf_exp_fixed(q)),uplf_pow_ratio(tau,-fractal_numerator,fractal_denominator));
+}
+
+/* The utility fiber and declarative fiber are distinct in the historical source. */
+fiber(v,k,hue) {
+    auto c;
+    if(hue<0)return uplf_domain_error();
+    if(hue>360*unit)return uplf_domain_error();
+    c=unit+hue/360;
+    return qmul(qmul(v,step(k)),uplf_pow_ratio(c,fractal_denominator-fractal_numerator,fractal_denominator));
+}
+
+fiber_resonant(v,k,hue) {
+    return qmul(R(v,7),fiber(v,k,hue));
+}
+
+/* Color scale convention for tensor/sync: (1+channel)^(-D), channels in [0,1]. */
+tensor(v,index,n,k,saturation) {
+    auto r;
+    if(n<1)return uplf_domain_error();
+    if(index<0)return uplf_domain_error();
+    if(index>=n)return uplf_domain_error();
+    if(saturation<0)return uplf_domain_error();
+    if(saturation>unit)return uplf_domain_error();
+    r=R(uplf_checked_integer_mul(index,unit),n);
+    return qmul(qmul(qmul(v,r),step(k)),uplf_pow_ratio(unit+saturation,-fractal_numerator,fractal_denominator));
+}
+
+sync(v,index,n,k,value) {
+    if(n<1)return uplf_domain_error();
+    if(index<0)return uplf_domain_error();
+    if(index>=n)return uplf_domain_error();
+    if(value<0)return uplf_domain_error();
+    if(value>unit)return uplf_domain_error();
+    return qmul(qmul(qmul(v,uplf_cos_turn(uplf_checked_integer_mul(index,unit)/n)),step(k)),uplf_pow_ratio(unit+value,-fractal_numerator,fractal_denominator));
+}
+
+integrate(v,e,m,h) {
+    return qmul(qmul(qmul(qmul(v,e),m),h),step(18));
+}
+
+/* Midpoint and oriented twin corridor. A rail is eligibility, not primality. */
+delta2(a,b,c) {
+    return uplf_checked_add(uplf_checked_sub(a,b),uplf_checked_sub(c,b));
+}
+
+dipole(p,q) {
+    if(q-p!=2)return 0;
+    if(p<3)return 0;
+    if(p==3)return 3;
+    if(modulo(p,12)==5)return 1;
+    if(modulo(p,12)==11)return 2;
+    return 0;
+}
+
+/* Holocron codon X in the three base-four coordinates. No dense matrix. */
+X(n,axis) {
+    auto weight,d;
+    if(n<1)return uplf_domain_error();
+    if(n>64)return uplf_domain_error();
+    if(axis<1)return uplf_domain_error();
+    if(axis>3)return uplf_domain_error();
+    weight=1;
+    if(axis==1)weight=16;
+    if(axis==2)weight=4;
+    d=((n-1)/weight)%4;
+    return n+(((d+1)%4)-d)*weight;
+}
+
+Zturn[] 0,349271,500000,735822;
+Z(n) {
+    if(n<1)return uplf_domain_error();
+    if(n>64)return uplf_domain_error();
+    return Zturn[(n-1)%4];
+}
+
+/* Kripke model from Holocron explicit_data; source valuation p,q,r.
+ * Relations are directed cycles with increments 1,2,3. A world index is 0..6.
+ * Active mask is changed by public announcements. No modal truth inferred
+ * merely from a geometric label. */
+worlds 127;
+valuation[] 85,42,73;
+relations[] 2,4,8,16,32,64,1, 4,8,16,32,64,1,2, 8,16,32,64,1,2,4;
+bit(n) {
+    auto a;
+    a=1;
+    while(n>0) {
+        a=a*2;
+        n=n-1;
+    }
+    return a;
+}
+
+contains(mask,w) {
+    return (mask/bit(w))%2;
+}
+
+maskcheck(mask) {
+    if(mask<0)return uplf_domain_error();
+    if(mask>127)return uplf_domain_error();
+    return mask;
+}
+
+intersect(a,b) {
+    auto w,r;
+    w=0;
+    r=0;
+    while(w<7) {
+        if(contains(a,w)*contains(b,w))r=r+bit(w);
+        w=w+1;
+    }
+    return r;
+}
+
+box(mask,agent) {
+    auto w,v,r,ok;
+    maskcheck(mask);
+    if(agent<0)return uplf_domain_error();
+    if(agent>2)return uplf_domain_error();
+    r=0;
+    w=0;
+    while(w<7) {
+        if(contains(worlds,w)) {
+            ok=1;
+            v=0;
+            while(v<7) {
+                if(contains(relations[agent*7+w],v)*contains(worlds,v)) {
+                    if(!contains(mask,v))ok=0;
+                }
+                v=v+1;
+            }
+            if(ok)r=r+bit(w);
+        }
+        w=w+1;
+    }
+    return r;
+}
+
+diamond(mask,agent) {
+    auto w,v,r,ok;
+    maskcheck(mask);
+    if(agent<0)return uplf_domain_error();
+    if(agent>2)return uplf_domain_error();
+    r=0;
+    w=0;
+    while(w<7) {
+        if(contains(worlds,w)) {
+            ok=0;
+            v=0;
+            while(v<7) {
+                if(contains(relations[agent*7+w],v)*contains(worlds,v)*contains(mask,v))ok=1;
+                v=v+1;
+            }
+            if(ok)r=r+bit(w);
+        }
+        w=w+1;
+    }
+    return r;
+}
+
+K(mask,agent) {
+    return box(mask,agent);
+}
+
+L(mask,agent) {
+    return diamond(box(mask,agent),agent);
+}
+
+announce(mask) {
+    maskcheck(mask);
+    worlds=intersect(worlds,mask);
+    return worlds;
+}
+
+reset_model() {
+    auto a,w;
+    worlds=127;
+    a=0;
+    while(a<3) {
+        w=0;
+        while(w<7) {
+            relations[a*7+w]=bit((w+a+1)%7);
+            w=w+1;
+        }
+        a=a+1;
+    }
+    return worlds;
+}
+
+/* Two-event product action from Priority_0 models.actionModel.
+ * pre(e1)=p and pre(e2)=not p partition the worlds. Edges are the product
+ * of the CURRENT relation and event relation, including on repeated updates.
+ */
+event[] 0,0,0,0,0,0,0;
+product_update(mask) {
+    auto w,a,v,ok,row;
+    maskcheck(mask);
+    w=0;
+    while(w<7) {
+        event[w]=contains(mask,w);
+        w=w+1;
+    }
+    a=0;
+    while(a<3) {
+        w=0;
+        while(w<7) {
+            row=0;
+            v=0;
+            while(v<7) {
+                ok=event[w]==event[v];
+                if(a==2)ok=!ok;
+                if(ok*contains(worlds,w)*contains(worlds,v)*contains(relations[a*7+w],v))row=row+bit(v);
+                v=v+1;
+            }
+            relations[a*7+w]=row;
+            w=w+1;
+        }
+        a=a+1;
+    }
+    return worlds;
+}
+
+/* Phase action on a complex carrier. This acts on existing state rather than
+ * printing an independent certificate. An undefined transport preserves it. */
+carrier_re 0;
+carrier_im 0;
+carrier_present 0;
+carrier(r,i) {
+    carrier_re=r;
+    carrier_im=i;
+    carrier_present=1;
+    return 1;
+}
+
+apply_transport(a,b,p) {
+    auto r,i;
+    if(!carrier_present)return uplf_domain_error();
+    if(!T_W(a,b,p))return 0;
+    r=uplf_checked_sub(qmul(carrier_re,transport_real),qmul(carrier_im,transport_imag));
+    i=uplf_checked_add(qmul(carrier_re,transport_imag),qmul(carrier_im,transport_real));
+    carrier_re=r;
+    carrier_im=i;
+    return 1;
+}
+
+/* Original JSON execution surface: execute_transport(k,x,p)=R(x,p)*s_k.
+ * apply_preposition passes the ordinal as p; this is not the later prime label.
+ * Keep both addresses distinct. All 22 outputs remain independently readable. */
+prepositions_lower[] `of`,`in`,`as`,`through`,`to`,`from`,`within`,`between`,`by`,`for`,`with`,`among`,`over`,`under`,`beyond`,`across`,`into`,`upon`,`per`,`along`,`versus`,`without`;
+transport_history[] 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+input_origin 0;
+input_present 0;
+input_value 0;
+execute_transport(k,x,p) {
+    return qmul(R(x,p),step(k));
+}
+
+apply_preposition(x,word) {
+    auto k;
+    k=prep(word);
+    return execute_transport(k,x,k);
+}
+
+process(x) {
+    auto k;
+    input_origin=x;
+    input_present=1;
+    input_value=x;
+    k=1;
+    while(k<=22) {
+        input_value=execute_transport(k,input_value,k);
+        transport_history[k-1]=input_value;
+        k=k+1;
+    }
+    return input_value;
+}
+
+/* Source geometric_token_to_hvc, with an exact rational hue coefficient. */
+hue 0;
+value 0;
+chroma 0;
+hvc(depth,pos,siblings) {
+    if(depth<0)return uplf_domain_error();
+    if(depth==9223372036854775807)return uplf_domain_error();
+    if(pos<0)return uplf_domain_error();
+    if(siblings<1)return uplf_domain_error();
+    if(pos>siblings)return uplf_domain_error();
+    hue=modulo(uplf_checked_integer_mul(depth%30000,137508000),360*unit);
+    value=real(pos,siblings);
+    chroma=real(1,depth+1);
+    return hue;
+}
+
+/* X and Z operate on a live codon state; a distinguished null label is
+ * separate from a zero amplitude and has no defined X/Z action. */
+codon_basis 65;
+codon_phase 0;
+codon_present 0;
+codon(n) {
+    if(n<1)return uplf_domain_error();
+    if(n>65)return uplf_domain_error();
+    codon_basis=n;
+    codon_phase=0;
+    codon_present=1;
+    return n;
+}
+
+apply_X(axis) {
+    if(!codon_present)return uplf_domain_error();
+    codon_basis=X(codon_basis,axis);
+    return codon_basis;
+}
+
+apply_Z() {
+    if(!codon_present)return uplf_domain_error();
+    codon_phase=modulo(codon_phase+Z(codon_basis),unit);
+    return codon_phase;
+}
+
+/* Holocron explicit_data.geometric_mappings. Turns, not radians, enter the
+ * numeric boundary. The four coordinates are the two orthogonal circles. */
+torus_x 0;
+torus_y 0;
+torus_z 0;
+torus_w 0;
+torus(a,b) {
+    auto r;
+    r=uplf_pow_ratio(2*unit,-1,2);
+    torus_x=qmul(r,uplf_cos_turn(modulo(a,unit)));
+    torus_y=qmul(r,uplf_sin_turn(modulo(a,unit)));
+    torus_z=qmul(r,uplf_cos_turn(modulo(b,unit)));
+    torus_w=qmul(r,uplf_sin_turn(modulo(b,unit)));
+    return 1;
+}
+
+tetractys_side 0;
+tetractys_area 0;
+tetractys(n) {
+    auto i,s;
+    if(n<1)return uplf_domain_error();
+    if(n>10)return uplf_domain_error();
+    s=2*unit;
+    i=1;
+    while(i<n) {
+        s=s/2;
+        i=i+1;
+    }
+    tetractys_side=s;
+    tetractys_area=qmul(uplf_pow_ratio(3*unit,1,2),qmul(s,s))/4;
+    return s;
+}
+
+
+/* Priority_0 parser.validators.logic: finite model checks on current model. */
+satisfiability(mask) { maskcheck(mask); return intersect(worlds,mask)!=0; }
+validity(mask) { maskcheck(mask); return intersect(worlds,mask)==worlds; }
+modelChecking(mask,w) { maskcheck(mask); if(w<0)return uplf_domain_error(); if(w>6)return uplf_domain_error(); if(!contains(worlds,w))return uplf_domain_error(); return contains(mask,w); }
+/* Geometry belongs to the parsed object; these are the coordinates of its
+ * ordered AST nodes, indexed in source preorder. */
+json_hue(n) { return json_hues[n]; }
+json_value(n) { return json_values[n]; }
+json_chroma(n) { return json_chromas[n]; }
+
+/* L.1 U(x) and Holocron refined_transport_operator, lifted to a section.
+ * psi(x,n) = R(x,p) c exp(2*pi*i*n*kappa).
+ * The coefficient c is independent state, including at zeros of R. On the
+ * nonsingular chart, the transition is exactly T_W. At a zero the section
+ * still has a coordinate, coefficient and lifted winding. No division occurs.
+ * This extension is defined on the section, not on the singular scalar ratio. */
+section_present 0;
+section_x 0;
+section_p 0;
+section_coefficient_re 0;
+section_coefficient_im 0;
+section_r 0;
+section_re 0;
+section_im 0;
+section_energy 0;
+section_three 0;
+section_two 0;
+section_count 0;
+section_turn 0;
+section_refresh() {
+    auto c,s,r,i;
+    section_r=R(section_x,section_p);
+    section_turn=modulo(uplf_lift_phase(section_three,section_two),unit);
+    c=uplf_cos_turn(section_turn);
+    s=uplf_sin_turn(section_turn);
+    r=uplf_checked_sub(qmul(section_coefficient_re,c),qmul(section_coefficient_im,s));
+    i=uplf_checked_add(qmul(section_coefficient_re,s),qmul(section_coefficient_im,c));
+    section_re=qmul(section_r,r);
+    section_im=qmul(section_r,i);
+    section_energy=uplf_checked_add(qmul(section_re,section_re),qmul(section_im,section_im));
+    return 1;
+}
+section(x,p,re,im) {
+    if(p<1)return uplf_domain_error();
+    section_x=x;
+    section_p=p;
+    section_coefficient_re=re;
+    section_coefficient_im=im;
+    section_three=0;
+    section_two=0;
+    section_count=0;
+    section_present=1;
+    return section_refresh();
+}
+section_step(x) {
+    if(!section_present)return uplf_domain_error();
+    section_x=x;
+    section_three=uplf_checked_add(section_three,12);
+    section_two=uplf_checked_sub(section_two,19);
+    section_count=uplf_checked_add(section_count,1);
+    return section_refresh();
+}
+section_phase() {
+    if(!section_present)return uplf_domain_error();
+    return section_turn;
+}
+
+/* Monochord geometry on eight amplitudes. A slot owns its unchanged
+ * coefficient and exact exponent pair (power of 3, power of 2).
+ * The kernel advances the coefficient along the alternating tone/limma
+ * edges. No projected, rounded trigonometric value is fed back as state.
+ *
+ * t=8/9=(3^-2 2^3), lambda=243/256=(3^5 2^-8).
+ * Four pairs accumulate (12,-20); octave reduction yields (12,-19).
+ * Exact zero coefficients occupy slots, not the stream delimiter.
+ */
+oct_coeff_re[] 0,0,0,0,0,0,0,0;
+oct_coeff_im[] 0,0,0,0,0,0,0,0;
+oct_three[] 0,0,0,0,0,0,0,0;
+oct_two[] 0,0,0,0,0,0,0,0;
+oct_present[] 0,0,0,0,0,0,0,0;
+oct_count 0;
+oct_read_re 0;
+oct_read_im 0;
+oct_read_coeff_re 0;
+oct_read_coeff_im 0;
+oct_read_three 0;
+oct_read_two 0;
+oct_read_present 0;
+oct_read_turn 0;
+oct_index(j) {
+    if(j<0)return uplf_domain_error();
+    if(j>7)return uplf_domain_error();
+    return j;
+}
+oct_reset() {
+    auto j;
+    j=0;
+    while(j<8){
+        oct_coeff_re[j]=0; oct_coeff_im[j]=0;
+        oct_three[j]=0; oct_two[j]=0; oct_present[j]=0;
+        j=j+1;
+    }
+    oct_count=0;
+    return oct_count;
+}
+oct_set(j,re,im) {
+    oct_index(j);
+    oct_coeff_re[j]=re;
+    oct_coeff_im[j]=im;
+    oct_three[j]=0; oct_two[j]=0;
+    oct_present[j]=1;
+    return 1;
+}
+oct_step() {
+    auto j,rr,ii,three,two,present,dt,du;
+    rr=oct_coeff_re[7]; ii=oct_coeff_im[7];
+    three=oct_three[7]; two=oct_two[7]; present=oct_present[7];
+    j=7;
+    while(j>0){
+        dt=5; du=-8;
+        if((j-1)%2==0){dt=-2;du=3;}
+        oct_coeff_re[j]=oct_coeff_re[j-1];
+        oct_coeff_im[j]=oct_coeff_im[j-1];
+        oct_present[j]=oct_present[j-1];
+        oct_three[j]=uplf_checked_add(oct_three[j-1],dt);
+        oct_two[j]=uplf_checked_add(oct_two[j-1],du);
+        j=j-1;
+    }
+    oct_coeff_re[0]=rr;oct_coeff_im[0]=ii;
+    oct_three[0]=uplf_checked_add(three,5);
+    oct_two[0]=uplf_checked_sub(two,8);
+    oct_present[0]=present;
+    oct_count=uplf_checked_add(oct_count,1);
+    return oct_count;
+}
+oct_read(j) {
+    auto c,s;
+    oct_index(j);
+    oct_read_present=oct_present[j];
+    oct_read_coeff_re=oct_coeff_re[j]; oct_read_coeff_im=oct_coeff_im[j];
+    oct_read_three=oct_three[j]; oct_read_two=oct_two[j];
+    oct_read_turn=modulo(uplf_lift_phase(oct_three[j],oct_two[j]),unit);
+    c=uplf_cos_turn(oct_read_turn);s=uplf_sin_turn(oct_read_turn);
+    oct_read_re=uplf_checked_sub(qmul(oct_read_coeff_re,c),qmul(oct_read_coeff_im,s));
+    oct_read_im=uplf_checked_add(qmul(oct_read_coeff_re,s),qmul(oct_read_coeff_im,c));
+    return 1;
+}
+/* The inverse acts on the carried phase and slot, not on the projected
+ * amplitude. It is defined before any trigonometric approximation. */
+oct_return() {
+    auto j,rr,ii,three,two,present,dt,du;
+    if(oct_count<1)return uplf_domain_error();
+    rr=oct_coeff_re[0]; ii=oct_coeff_im[0];
+    three=oct_three[0]; two=oct_two[0]; present=oct_present[0];
+    j=0;
+    while(j<7){
+        dt=5;du=-8;
+        if(j%2==0){dt=-2;du=3;}
+        oct_coeff_re[j]=oct_coeff_re[j+1];
+        oct_coeff_im[j]=oct_coeff_im[j+1];
+        oct_present[j]=oct_present[j+1];
+        oct_three[j]=uplf_checked_sub(oct_three[j+1],dt);
+        oct_two[j]=uplf_checked_sub(oct_two[j+1],du);
+        j=j+1;
+    }
+    oct_coeff_re[7]=rr;oct_coeff_im[7]=ii;
+    oct_three[7]=uplf_checked_sub(three,5);
+    oct_two[7]=uplf_checked_add(two,8);
+    oct_present[7]=present;
+    oct_count=uplf_checked_sub(oct_count,1);
+    return oct_count;
+}
+
+/* AUC 19 §ix, QLD/QCR/QER. The operands are explicit source coordinates.
+ * Module amplitudes and phases remain separate through the shared step.
+ * The threshold quantities are not used to invent a missing referent.
+ */
+qld_sigma 0; qld_rho 0; qld_re 0; qld_im 0;
+qcr_mu 0; qcr_nu 0; qcr_re 0; qcr_im 0;
+qer_tau_re 0; qer_tau_im 0; qer_xi 0; qer_re 0; qer_im 0;
+module_re 0; module_im 0;
+qld_source_nonzero 0; qcr_source_nonzero 0; qer_source_nonzero 0;
+module_present 0; module_nonzero 0;
+wolf_value(){return real(wolf_numerator,wolf_denominator);}
+root_two_inverse(){return uplf_pow_ratio(2*unit,-1,2);}
+qld(k,x,p){
+    auto s,v,turn;
+    if(p<1)return uplf_domain_error();
+    s=step(k);
+    qld_source_nonzero=uplf_resonance_nonzero(x,p);
+    qld_sigma=qmul(qmul(R(x,p),wolf_value()),s);
+    qld_rho=qmul(qmul(absword(qld_sigma),wolf_value()),root_two_inverse());
+    turn=x/p;v=qmul(qld_sigma,s);
+    qld_re=qmul(v,uplf_cos_turn(turn));qld_im=qmul(v,uplf_sin_turn(turn));
+    return 1;
+}
+qcr(k,x,p){
+    auto s,v,turn;
+    if(p<1)return uplf_domain_error();
+    s=step(k);
+    qcr_source_nonzero=uplf_resonance_nonzero(x,p);
+    qcr_mu=qmul(qmul(R(x,p),uplf_pow_ratio(phi,-p,1)),s);
+    qcr_nu=qmul(qmul(qcr_mu,qcr_mu),wolf_value());
+    turn=x/p;v=qmul(qcr_mu,s);
+    qcr_re=qmul(v,uplf_cos_turn(turn));qcr_im=qmul(v,uplf_sin_turn(turn));
+    return 1;
+}
+qer(k,x,p){
+    auto s,v,turn,c;
+    if(p<1)return uplf_domain_error();
+    s=step(k);
+    qer_source_nonzero=uplf_resonance_nonzero(x,p);
+    v=qmul(R(x,p),s); turn=x/p;
+    qer_tau_re=qmul(v,uplf_cos_turn(turn));qer_tau_im=qmul(v,uplf_sin_turn(turn));
+    qer_xi=qmul(qmul(absword(v),wolf_value()),root_two_inverse());
+    c=qmul(v,s);
+    /* tau already carries one turn, T_QER carries the second. */
+    turn=uplf_checked_add(turn,turn);
+    qer_re=qmul(c,uplf_cos_turn(turn));qer_im=qmul(c,uplf_sin_turn(turn));
+    return 1;
+}
+module_transport(k,p,x,c,e){
+    auto r,i;
+    qld(k,x,p);qcr(k,c,p);qer(k,e,p);
+    r=uplf_checked_sub(qmul(qld_re,qcr_re),qmul(qld_im,qcr_im));
+    i=uplf_checked_add(qmul(qld_re,qcr_im),qmul(qld_im,qcr_re));
+    module_re=uplf_checked_sub(qmul(r,qer_re),qmul(i,qer_im));
+    module_im=uplf_checked_add(qmul(r,qer_im),qmul(i,qer_re));
+    module_present=1;
+    module_nonzero=qld_source_nonzero*qcr_source_nonzero*qer_source_nonzero;
+    /* The source tensor is retained as three factors. A rounded zero in
+     * the scalar projection cannot delete a nonzero tensor. */
+    return 1;
+}
+
+/* NLP parser / phases.syntactic, and Priority_0 parse_iterative.
+ * Input words retain lexical identity; zero NUMBER is not EOS or NULL.
+ * An explicit stack holds container frames. Parent transitions are committed
+ * before descent, including root. Repeated object keys are distinct slots.
+ * The host supplies storage for these parallel word vectors and lexemes.
+ */
+nlp_cursor 0;
+nlp_count 0;
+nlp_order_count 0;
+nlp_error 0;
+nlp_fail(code) { nlp_error=code; return 0; }
+nlp_emit(id,end) {
+    nlp_end[id]=end;
+    nlp_order[nlp_order_count]=id;
+    nlp_order_count=nlp_order_count+1;
+    return id;
+}
+nlp_attach(parent,kind,token,key) {
+    auto id;
+    id=nlp_count;
+    nlp_count=nlp_count+1;
+    nlp_kind[id]=kind;
+    nlp_parent[id]=parent;
+    nlp_token[id]=token;
+    nlp_key[id]=key;
+    nlp_depth[id]=nlp_depth[parent]+1;
+    return id;
+}
+parse_iterative(n) {
+    auto sp,i,kind,state,parent,k,key,id,container,end;
+    nlp_cursor=0;
+    nlp_count=1;
+    nlp_order_count=0;
+    nlp_error=0;
+    nlp_kind[0]=114;
+    nlp_parent[0]=-1;
+    nlp_depth[0]=-1;
+    nlp_frame[0]=0;
+    nlp_state[0]=0;
+    nlp_frame_key[0]=-1;
+    sp=0;
+    i=0;
+    while(i<n) {
+        nlp_cursor=i;
+        parent=nlp_frame[sp];
+        kind=nlp_kind[parent];
+        state=nlp_state[sp];
+        k=nlp_input[i];
+        container=0;
+        key=-1;
+        /* Root: exactly one value followed by EOS. */
+        if(kind==114) {
+            if(state==1) {
+                if(k==0)return nlp_count;
+                return nlp_fail(1);
+            }
+            nlp_state[sp]=1;
+        } else if(kind==123) {
+            /* Object states: initial key, colon, value, delimiter, next key. */
+            if(state==0) {
+                if(k==125) { nlp_emit(parent,i); sp=sp-1; i=i+1; container=-1; }
+                else if(k==115) { nlp_frame_key[sp]=i; nlp_state[sp]=1; i=i+1; container=-1; }
+                else return nlp_fail(2);
+            } else if(state==4) {
+                if(k!=115)return nlp_fail(2);
+                nlp_frame_key[sp]=i; nlp_state[sp]=1; i=i+1; container=-1;
+            } else if(state==1) {
+                if(k!=58)return nlp_fail(3);
+                nlp_state[sp]=2; i=i+1; container=-1;
+            } else if(state==2) {
+                key=nlp_frame_key[sp]; nlp_state[sp]=3;
+            } else {
+                if(k==125) { nlp_emit(parent,i); sp=sp-1; i=i+1; container=-1; }
+                else if(k==44) { nlp_state[sp]=4; i=i+1; container=-1; }
+                else return nlp_fail(4);
+            }
+        } else {
+            end=93;
+            if(kind==99)end=41;
+            /* Array and operator arguments share a value sequence. */
+            if(state==1) {
+                if(k==end) { nlp_emit(parent,i); sp=sp-1; i=i+1; container=-1; }
+                else if(k==44) { nlp_state[sp]=2; i=i+1; container=-1; }
+                else return nlp_fail(5);
+            } else if(state==0) {
+                if(k==end) { nlp_emit(parent,i); sp=sp-1; i=i+1; container=-1; }
+                else nlp_state[sp]=1;
+            } else nlp_state[sp]=1;
+        }
+        if(container==0) {
+            if(k==123)container=1;
+            else if(k==91)container=1;
+            else if(k==105) {
+                if(i+1>=n)return nlp_fail(6);
+                if(nlp_input[i+1]!=40)return nlp_fail(6);
+                k=99; container=2;
+            } else if(k!=115) {
+                if(k!=110) { if(k!=98) { if(k!=122)return nlp_fail(7); } }
+            }
+            id=nlp_attach(parent,k,i,key);
+            i=i+1;
+            if(container==2)i=i+1;
+            if(container>0) {
+                sp=sp+1;
+                nlp_frame[sp]=id;
+                nlp_state[sp]=0;
+                nlp_frame_key[sp]=-1;
+            } else nlp_emit(id,i-1);
+        }
+    }
+    return nlp_fail(8);
+}
+
+/* Priority_0 parser_utilities.tokenize, scan_str, scan_num, scan_id.
+ * Source positions are Unicode scalar indices, with host-provided Unicode
+ * letter/digit classes. The host translates spans back to UTF-8 byte offsets.
+ * EOS is a typed event, never a zero source code point or numeric value. */
+lex_cursor 0;
+lex_count 0;
+lex_error 0;
+lex_fail(code,p) { lex_error=code; lex_cursor=p; return -1; }
+lex_digit(c) { return (c>=48)*(c<=57); }
+lex_space(c) { return (c==32)+(c==9)+(c==10)+(c==13); }
+lex_punct(c) { return (c==123)+(c==125)+(c==91)+(c==93)+(c==40)+(c==41)+(c==58)+(c==44); }
+lex_number_char(c) { return lex_digit(c)+(c==46)+(c==101)+(c==69)+(c==43)+(c==45); }
+scan_str(p,n) {
+    auto c;
+    p=p+1;
+    while(p<n) {
+        c=lex_chars[p];
+        if(c==34)return p+1;
+        if(c==92)p=p+2;
+        else p=p+1;
+    }
+    return -1;
+}
+scan_num(p,n) {
+    p=p+1;
+    while(p<n) {
+        if(!lex_number_char(lex_chars[p]))return p;
+        p=p+1;
+    }
+    return p;
+}
+scan_id(p,n) {
+    p=p+1;
+    while(p<n) {
+        if(!lex_classes[p])return p;
+        p=p+1;
+    }
+    return p;
+}
+lex_id_kind(a,b) {
+    auto n;
+    n=b-a;
+    if(n==4) {
+        if((lex_chars[a]==116)*(lex_chars[a+1]==114)*(lex_chars[a+2]==117)*(lex_chars[a+3]==101))return 98;
+        if((lex_chars[a]==110)*(lex_chars[a+1]==117)*(lex_chars[a+2]==108)*(lex_chars[a+3]==108))return 122;
+    }
+    if(n==5) {
+        if((lex_chars[a]==102)*(lex_chars[a+1]==97)*(lex_chars[a+2]==108)*(lex_chars[a+3]==115)*(lex_chars[a+4]==101))return 98;
+    }
+    return 105;
+}
+lex_emit(k,a,b,capacity) {
+    if(lex_count>=capacity)return lex_fail(3,a);
+    lex_kinds[lex_count]=k;
+    lex_starts[lex_count]=a;
+    lex_ends[lex_count]=b;
+    lex_count=lex_count+1;
+    return lex_count;
+}
+tokenize(n,capacity) {
+    auto p,q,c,k;
+    p=0;
+    lex_count=0;
+    lex_error=0;
+    lex_cursor=0;
+    while(p<n) {
+        c=lex_chars[p];
+        if(lex_space(c))p=p+1;
+        else {
+            q=p+1;
+            k=c;
+            if(!lex_punct(c)) {
+                if(c==34) {
+                    q=scan_str(p,n);
+                    if(q<0)return lex_fail(1,p);
+                    k=115;
+                } else if(lex_digit(c)+(c==45)) { q=scan_num(p,n); k=110; }
+                else if(lex_classes[p]==1) { q=scan_id(p,n); k=lex_id_kind(p,q); }
+                else return lex_fail(2,p);
+            }
+            if(lex_emit(k,p,q,capacity)<0)return -1;
+            p=q;
+        }
+    }
+    return lex_emit(0,n,n,capacity);
+}
+
+/* HVC operates on the native syntax's actual sibling relations. The two
+ * passes compute each position and its denominator before projecting HVC. */
+nlp_geometry(n) {
+    auto i,p,oldh,oldv,oldc,last;
+    oldh=hue; oldv=value; oldc=chroma;
+    i=0;
+    while(i<n) { nlp_children[i]=0; nlp_first_child[i]=0; nlp_last_child[i]=0; nlp_next_sibling[i]=0; i=i+1; }
+    i=1;
+    while(i<n) {
+        p=nlp_parent[i];
+        nlp_position[i]=nlp_children[p];
+        last=nlp_last_child[p];
+        if(last==0)nlp_first_child[p]=i;
+        else nlp_next_sibling[last]=i;
+        nlp_last_child[p]=i;
+        nlp_children[p]=nlp_children[p]+1;
+        i=i+1;
+    }
+    i=1;
+    while(i<n) {
+        p=nlp_parent[i];
+        nlp_siblings[i]=nlp_children[p];
+        hvc(nlp_depth[i],nlp_position[i],nlp_siblings[i]);
+        json_hues[i-1]=hue;
+        json_values[i-1]=value;
+        json_chromas[i-1]=chroma;
+        i=i+1;
+    }
+    hue=oldh; value=oldv; chroma=oldc;
+    return n-1;
+}
+
+/* Named-entity reference semantics. Symbols are interned by exact decoded
+ * string equality, never a truncated hash. Scope is the nearest enclosing
+ * object with earlier completed members. Distinct occurrences stay distinct. */
+nlp_resolve(id,symbol,occurrence) {
+    auto p,child,i,count,selected;
+    child=id;
+    p=nlp_parent[id];
+    while(p>0) {
+        if(nlp_kind[p]==123) {
+            count=0; selected=0;
+            i=nlp_first_child[p];
+            while((i>0)*(i!=child)) {
+                if((nlp_symbol[i]==symbol)*nlp_complete[i]) {
+                    if((occurrence<0)+(count==occurrence))selected=i;
+                    count=count+1;
+                }
+                i=nlp_next_sibling[i];
+            }
+            if(count>0) {
+                if((occurrence<0)*(count!=1))return -2;
+                if(occurrence>=count)return -3;
+                return selected;
+            }
+        }
+        child=p;
+        p=nlp_parent[p];
+    }
+    return -1;
+}
+
+/* __NLP__.json parser.phases.semantic: typeChecking, operatorValidation.
+ * The syntax node's role determines whether content is an operation or a value.
+ * A signature lives in the B++ program; the host only converts and dispatches words.
+ * r=scaled real, n=integer, s=string, b=boolean, a=structured result.
+ * Operator names are interned token words. Reference is an explicit separate action.
+ */
+nlp_op_names[] `section`,`section_step`,`section_phase`,`real`,`R`,`U`,`successor`,`cover`,`fifth`,`octave`,`phase`,`kappa`,`step`,`prep`,`T_W`,`carrier`,`apply_transport`,`paths`,`psi`,`fiber`,`fiber_resonant`,`tensor`,`sync`,`integrate`,`delta2`,`dipole`,`X`,`Z`,`codon`,`apply_X`,`apply_Z`,`K`,`box`,`diamond`,`L`,`announce`,`product_update`,`reset_model`,`satisfiability`,`validity`,`modelChecking`,`execute_transport`,`apply_preposition`,`process`,`hvc`,`torus`,`tetractys`,`json_hue`,`json_value`,`json_chroma`,`ref`,`oct_reset`,`oct_set`,`oct_step`,`oct_read`,`oct_return`,`qld`,`qcr`,`qer`,`module_transport`;
+nlp_op_min[] 4,1,0,2,2,2,0,1,0,0,0,0,1,1,3,2,3,6,3,3,3,5,5,4,3,2,2,1,1,1,0,2,2,2,2,1,1,0,1,1,2,3,2,1,3,2,1,1,1,1,1,0,3,0,1,0,3,3,3,5;
+nlp_op_max[] 4,1,0,2,2,2,0,1,0,0,0,0,1,1,3,2,3,6,3,3,3,5,5,4,3,2,2,1,1,1,0,2,2,2,2,1,1,0,1,1,2,3,2,1,3,2,1,1,1,1,2,0,3,0,1,0,3,3,3,5;
+nlp_op_result[] 97,97,114,114,114,97,110,110,110,110,114,114,114,110,97,110,97,97,114,114,114,114,114,114,110,110,110,114,110,110,114,110,110,110,110,110,110,110,98,98,98,114,114,114,97,97,97,114,114,114,118,110,110,110,97,110,97,97,97,97;
+nlp_op_args[] 114,110,114,114,0,0,114,0,0,0,0,0,0,0,0,0,0,0,110,110,0,0,0,0,114,110,0,0,0,0,114,110,0,0,0,0,0,0,0,0,0,0,110,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,110,0,0,0,0,0,115,0,0,0,0,0,114,114,110,0,0,0,114,114,0,0,0,0,114,114,110,0,0,0,114,110,114,114,114,114,114,114,114,0,0,0,114,110,114,0,0,0,114,110,114,0,0,0,114,110,110,110,114,0,114,110,110,110,114,0,114,114,114,114,0,0,110,110,110,0,0,0,110,110,0,0,0,0,110,110,0,0,0,0,110,0,0,0,0,0,110,0,0,0,0,0,110,0,0,0,0,0,0,0,0,0,0,0,110,110,0,0,0,0,110,110,0,0,0,0,110,110,0,0,0,0,110,110,0,0,0,0,110,0,0,0,0,0,110,0,0,0,0,0,0,0,0,0,0,0,110,0,0,0,0,0,110,0,0,0,0,0,110,110,0,0,0,0,110,114,110,0,0,0,114,115,0,0,0,0,114,0,0,0,0,0,110,110,110,0,0,0,114,114,0,0,0,0,110,0,0,0,0,0,110,0,0,0,0,0,110,0,0,0,0,0,110,0,0,0,0,0,115,110,0,0,0,0,0,0,0,0,0,0,110,114,114,0,0,0,0,0,0,0,0,0,110,0,0,0,0,0,0,0,0,0,0,0,110,114,110,0,0,0,110,114,110,0,0,0,110,114,110,0,0,0,110,110,114,114,114,0;
+nlp_op_nullable[] 0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+nlp_op_field_count[] 8,8,0,0,0,2,0,0,0,0,0,0,0,0,2,0,2,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,4,2,0,0,0,0,0,0,0,8,0,4,4,5,8;
+nlp_op_fields[] `section_x`,`section_r`,`section_re`,`section_im`,`section_turn`,`section_three`,`section_two`,`section_energy`,`section_x`,`section_r`,`section_re`,`section_im`,`section_turn`,`section_three`,`section_two`,`section_energy`,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,`@arg0`,`object_r`,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,`transport_real`,`transport_imag`,0,0,0,0,0,0,0,0,0,0,0,0,0,0,`carrier_re`,`carrier_im`,0,0,0,0,0,0,`path_real`,`path_imag`,`path_residual_real`,`path_residual_imag`,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,`hue`,`value`,`chroma`,0,0,0,0,0,`torus_x`,`torus_y`,`torus_z`,`torus_w`,0,0,0,0,`tetractys_side`,`tetractys_area`,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,`oct_read_re`,`oct_read_im`,`oct_read_coeff_re`,`oct_read_coeff_im`,`oct_read_three`,`oct_read_two`,`oct_read_present`,`oct_read_turn`,0,0,0,0,0,0,0,0,`qld_sigma`,`qld_rho`,`qld_re`,`qld_im`,0,0,0,0,`qcr_mu`,`qcr_nu`,`qcr_re`,`qcr_im`,0,0,0,0,`qer_tau_re`,`qer_tau_im`,`qer_xi`,`qer_re`,`qer_im`,0,0,0,`qld_re`,`qld_im`,`qcr_re`,`qcr_im`,`qer_re`,`qer_im`,`module_present`,`module_nonzero`;
+nlp_op_field_types[] 114,114,114,114,114,110,110,114,114,114,114,114,114,110,110,114,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,110,114,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,114,114,0,0,0,0,0,0,0,0,0,0,0,0,0,0,114,114,0,0,0,0,0,0,114,114,114,114,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,114,114,114,0,0,0,0,0,114,114,114,114,0,0,0,0,114,114,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,114,114,114,114,110,110,110,114,0,0,0,0,0,0,0,0,114,114,114,114,0,0,0,0,114,114,114,114,0,0,0,0,114,114,114,114,114,0,0,0,114,114,114,114,114,114,110,110;
+nlp_op_count 60;
+nlp_operator(word,argc) {
+    auto i;
+    i=0;
+    while(i<nlp_op_count) {
+        if(nlp_op_names[i]==word) {
+            if(argc<nlp_op_min[i])return -2;
+            if(argc>nlp_op_max[i])return -2;
+            return i;
+        }
+        i=i+1;
+    }
+    return -1;
+}
+nlp_argument(op,pos,kind) {
+    auto t;
+    t=nlp_op_args[op*6+pos];
+    if(t==115) { if(kind==115)return t; }
+    else { if(kind==110)return t; }
+    return 0;
+}
+nlp_action(id) {
+    auto k;
+    k=nlp_kind[id];
+    /* 1: literal (including null and zero), 2: container, 3: call. */
+    if(k==99)return 3;
+    if((k==91)+(k==123))return 2;
+    if((k==115)+(k==110)+(k==98)+(k==122))return 1;
+    return 0;
+}
+
+/* Retain the relation which produced a value. A reference carries its target's
+ * semantic domain, not merely its JSON rendering. Source null (1), defined
+ * value (2), undefined operator result (3) are different conditions. */
+nlp_bind(id,target) {
+    if(target<=0)return uplf_domain_error();
+    if(!nlp_complete[target])return uplf_domain_error();
+    nlp_ref_target[id]=target;
+    nlp_origin[id]=nlp_origin[target];
+    nlp_domain[id]=nlp_domain[target];
+    return target;
+}
+nlp_finish(id,kind,op) {
+    nlp_result_kind[id]=kind;
+    nlp_result_operator[id]=op;
+    if(nlp_ref_target[id]==0) {
+        nlp_origin[id]=id;
+        nlp_domain[id]=2;
+        if(kind==122) {
+            if(nlp_kind[id]==122)nlp_domain[id]=1;
+            else nlp_domain[id]=3;
+        }
+    }
+    nlp_complete[id]=1;
+    return nlp_domain[id];
+}

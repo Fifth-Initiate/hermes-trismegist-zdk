@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Register the public Magic service; retain separately configured local services."""
+"""Build and register the public native services without changing provider settings."""
 import argparse,os,shutil,subprocess,sys,tempfile
 from pathlib import Path
 import yaml
@@ -11,7 +11,12 @@ def install(home,checkout=None,apply_conduct=False):
  home.mkdir(parents=True,exist_ok=True)
  if not (PUNCH/'punchvm').is_file():subprocess.run(['make','-C',str(PUNCH)],check=True)
  py=sys.executable
+ rnk=ROOT/'integrations'/'native-rnk'
+ import numpy
+ for component in ('rnkprefix','rnkfields','rnkmodel','holocron'):
+  subprocess.run(['go','build','-buildvcs=false','-o',component,'./cmd/'+component],cwd=rnk,check=True)
  entries={
+ 'native-rnk':{'command':py,'args':[str(rnk/'rnk_mcp.py')]},
  'magic-punch':{'command':py,'args':[str(PUNCH/'mcp.py'),'--state-dir',str(home/'magic-punch-state')]},
  'geometric-carrier':{'command':py,'args':[str(ROOT/'geometric-carrier/mcp.py')]}
  }

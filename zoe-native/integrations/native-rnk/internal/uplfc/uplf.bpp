@@ -1,0 +1,103 @@
+/* Native execution of source-defined UPLF mathematical objects.
+ * The ordered image precedes this code. Index 0 is a structural reference to
+ * absence, not an end marker for data or a value in the geometric carrier.
+ * Source: Priority_0 / Dynamic_Epistemic_Neurolinguistic_Programmer;
+ * Holocron v1.8 / codon_qudit_canonical_realization and foundational_lemmas.
+ */
+uplf_state[12] 0,0,0,0,0,0,0,0,0,0,0,0;
+uplf_result[22] 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+uplf_product_re[22] 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+uplf_product_im[22] 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+uplf_defect[22] 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+uplf_report[19] 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+uplf_repair_ok[22] 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+uplf_repair_count 0;
+uplf_factor_exponents[16] 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+uplf_transport_committed[22] 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+uplf_untap_corrected[2] 0,0;
+uplf_untap_actual[2] 0,0;
+uplf_untap_defect[2] 0,0;
+uplf_holonomy[22] 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+uplf_holonomy_domain[22] 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+uplf_ordinal[8] 0,0,0,0,0,0,0,0;
+uplf_ordinal_n 0;
+uplf_codon_amplitude[64] 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+uplf_codon_scratch[64] 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+uplf_codon_angle[64] 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+uplf_codon_angle_scratch[64] 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+uplf_phase_count 0;
+uplf_cycle_count 0;
+uplf_accept_count 0;
+uplf_reject_count 0;
+
+uplf_kind(n){return uplf_nodes[7*n];}
+uplf_parent(n){return uplf_nodes[7*n+1];}
+uplf_end(n){return uplf_nodes[7*n+6];}
+uplf_value_len(n){return uplf_nodes[7*n+5];}
+uplf_key_len(n){return uplf_nodes[7*n+3];}
+uplf_byte(off,i){auto w,k;w=uplf_payload[off+i/7];k=i%7;while(k>0){w=w/256;k=k-1;}return w%256;}
+uplf_key_byte(n,i){if(i<0)return -1;if(i>=uplf_key_len(n))return -1;return uplf_byte(uplf_nodes[7*n+2],i);}
+uplf_value_byte(n,i){if(i<0)return -1;if(i>=uplf_value_len(n))return -1;return uplf_byte(uplf_nodes[7*n+4],i);}
+uplf_first(n){if(n+1<uplf_end(n))return n+1;return 0;}
+uplf_next(n){auto p,q;p=uplf_parent(n);q=uplf_end(n);if(p==0)return 0;if(q<uplf_end(p))return q;return 0;}
+uplf_image_valid(){auto i,k,p,e,off,n;i=1;while(i<uplf_count){k=uplf_kind(i);p=uplf_parent(i);e=uplf_end(i);if(k<1)return 0;if(k>6)return 0;if(e<=i)return 0;if(e>uplf_count)return 0;if(p>=i)return 0;if(p>0){if(e>uplf_end(p))return 0;if(uplf_kind(p)>2)return 0;}if(k>2){if(e!=i+1)return 0;}off=uplf_nodes[7*i+2];n=uplf_key_len(i);if(off+(n+6)/7>uplf_payload_count)return 0;off=uplf_nodes[7*i+4];n=uplf_value_len(i);if(off+(n+6)/7>uplf_payload_count)return 0;i=i+1;}return 1;}
+
+uplf_abs(x){if(x<0)return -x;return x;}
+uplf_mod(x,m){auto r;r=x%m;if(r<0)r=r+m;return r;}
+uplf_power(x,n){auto a;a=1;while(n>0){a=a*x;n=n-1;}return a;}
+uplf_mul(a,b){return a*b/uplf_scale;}
+uplf_div(a,b){return a*uplf_scale/b;}
+uplf_reflect(x,L){return L-x;}
+uplf_delta2(a,b,c){return a+c-2*b;}
+uplf_twin_column(p,q){if(q-p!=2)return 0;if(p%12==5){if(q%12==7)return 1;}if(p%12==11){if(q%12==1)return 2;}return 0;}
+uplf_wolf_member(k){auto i;i=0;while(i<6){if(uplf_wolf[i]==k)return 1;i=i+1;}return 0;}
+/* Monochord midpoint, paired oriented dipoles, exact Wolf exponent vector.
+ * A zero coordinate is retained alongside the nonzero legs. No input token,
+ * pseudo-random word or invented prime is needed to construct this state. */
+uplf_seed(){auto a,b,c;a=3;b=5;c=7;uplf_state[0]=uplf_delta2(a,b,c);uplf_state[1]=a-b;uplf_state[2]=c-b;uplf_state[3]=uplf_state[1]*uplf_state[1]+uplf_state[2]*uplf_state[2];uplf_state[4]=uplf_reflect(uplf_scale/2,uplf_scale)-uplf_scale/2;uplf_state[5]=uplf_power(3,12);uplf_state[6]=uplf_power(2,19);uplf_state[7]=uplf_power(3,2)-uplf_power(2,3);uplf_state[8]=uplf_anomaly_plus-uplf_anomaly_minus_magnitude;uplf_state[9]=uplf_null;uplf_state[10]=0;uplf_state[11]=0;return uplf_state[0];}
+uplf_seed_valid(){if(uplf_state[0]!=0)return 0;if(uplf_state[3]!=8)return 0;if(uplf_state[4]!=0)return 0;if(uplf_state[7]!=1)return 0;if(uplf_state[8]!=0)return 0;if(uplf_state[5]!=531441)return 0;if(uplf_state[6]!=524288)return 0;if(uplf_null!=uplf_dimension+1)return 0;return 1;}
+/* Exact X on the three base-4 digit coordinates, basis labels 1..64.
+ * The 65th distinguished state stays distinct from arithmetic zero. */
+uplf_x(n,axis){auto a,d,q;if(n==uplf_null)return 0;if(n<1)return 0;if(n>uplf_dimension)return 0;if(axis<1)return 0;if(axis>3)return 0;a=uplf_power(4,3-axis);q=n-1;d=(q/a)%4;return n+(((d+1)%4)-d)*a;}
+uplf_z(n){if(n<1)return -1;if(n>uplf_dimension)return -1;return uplf_z_phase[(n-1)%4];}
+uplf_codon_valid(){auto n,a,m,i;n=1;while(n<=uplf_dimension){a=1;while(a<=3){m=n;i=0;while(i<4){m=uplf_x(m,a);i=i+1;}if(m!=n)return 0;a=a+1;}n=n+1;}if(uplf_z(1)!=0)return 0;if(uplf_x(uplf_null,1)!=0)return 0;return 1;}
+/* R is the source's actual real-axis function. The exact zeros are selected
+ * before numerical evaluation. 2*x is a fixed-point coordinate, not EOS. */
+uplf_r(x,p){if(p<=0)return 0;if((2*x)%(p*uplf_scale)==0)return 0;return resonance(x,p);}
+uplf_psi(x,y,tau){auto a,b;a=-uplf_div(uplf_mul(x,x)+uplf_mul(y,y),2*uplf_mul(uplf_sigma,uplf_sigma));b=uplf_pow_ratio(tau,-uplf_d_num,uplf_d_den);return uplf_mul(uplf_mul(uplf_L,uplf_exp_fixed(a)),b);}
+uplf_fiber(v,k,hue){auto c;c=uplf_scale+hue/360;return uplf_mul(uplf_mul(v,uplf_steps[k-1]),uplf_pow_ratio(c,uplf_d_den-uplf_d_num,uplf_d_den));}
+/* Source paths: R*phi^-p*s, R*phi^p*s, exp(2pi*i*x/p)*s,
+ * R^-1*s. Multiply algebraically before scaling to avoid the large/small
+ * phi powers. At R=0 inverse is undefined, distinct from a zero product.
+ * A rejected product stays rejected; the source's unity is not fabricated. */
+uplf_paths(x,k){auto p,s,r,s2,s4,amp,angle,re,im;p=uplf_primes[k-1];s=uplf_steps[k-1];r=uplf_r(x,p);if(r==0){uplf_result[k-1]=2;uplf_reject_count=uplf_reject_count+1;return 0;}s2=uplf_mul(s,s);s4=uplf_mul(s2,s2);amp=uplf_mul(r,s4);angle=x/p;re=uplf_mul(amp,uplf_cos_turn(angle));im=uplf_mul(amp,uplf_sin_turn(angle));uplf_product_re[k-1]=re;uplf_product_im[k-1]=im;uplf_defect[k-1]=uplf_abs(re-uplf_scale)+uplf_abs(im);if(uplf_defect[k-1]<=1){uplf_result[k-1]=1;uplf_accept_count=uplf_accept_count+1;return 1;}uplf_result[k-1]=3;uplf_reject_count=uplf_reject_count+1;return 0;}
+/* Exact correction of the source's scalar unity constraint: hold the first
+ * three paths fixed. In the multiplicative group on nonzero R, phi, s and
+ * the phase rotor q, the inverse of their product is uniquely R^-2 s^-3 q^-1.
+ * Four exponent coordinates per factor. No numerical division by a zero,
+ * no rounded residual is declared exactly zero. This is a revised orthogonal
+ * factor, not a claim that the historical R^-1*s expression was correct. */
+uplf_repair(x,k){auto p,j,sum;p=uplf_primes[k-1];if(uplf_r(x,p)==0)return 0;if(uplf_steps[k-1]==0)return 0;uplf_factor_exponents[0]=1;uplf_factor_exponents[1]=-p;uplf_factor_exponents[2]=1;uplf_factor_exponents[3]=0;uplf_factor_exponents[4]=1;uplf_factor_exponents[5]=p;uplf_factor_exponents[6]=1;uplf_factor_exponents[7]=0;uplf_factor_exponents[8]=0;uplf_factor_exponents[9]=0;uplf_factor_exponents[10]=1;uplf_factor_exponents[11]=1;j=0;while(j<4){uplf_factor_exponents[12+j]=-(uplf_factor_exponents[j]+uplf_factor_exponents[4+j]+uplf_factor_exponents[8+j]);j=j+1;}j=0;while(j<4){sum=uplf_factor_exponents[j]+uplf_factor_exponents[4+j]+uplf_factor_exponents[8+j]+uplf_factor_exponents[12+j];if(sum!=0)return 0;j=j+1;}uplf_repair_ok[k-1]=1;uplf_repair_count=uplf_repair_count+1;return 1;}
+/* Holocron Berry holonomy: angle pi*k/11 + pi*(k mod 2), in units
+ * of one twenty-second turn. At a Wolf point, only the stated vanishing
+ * sector is assigned identity; the complement is not specified there. */
+uplf_tick(k){if(k<1)return 0;if(k>22)return 0;if(uplf_kind(uplf_early[k-1])!=1)return 0;if(uplf_kind(uplf_auc[k-1])!=1)return 0;uplf_phase_count=uplf_phase_count+1;if(uplf_wolf_member(k)){uplf_cycle_count=uplf_cycle_count+1;uplf_holonomy[k-1]=0;uplf_holonomy_domain[k-1]=2;}else{uplf_holonomy[k-1]=uplf_mod(k+11*(k%2),22);uplf_holonomy_domain[k-1]=1;}uplf_paths(uplf_scale/2,k);if(uplf_repair(uplf_scale/2,k)){uplf_transport_committed[k-1]=1;return 1;}return 0;}
+/* Fifth transport is a separate 12-edge cycle. Its lift retains all seven
+ * octave reductions as well as the twelve factors of 3/2. */
+uplf_fifths(){auto k;k=0;while(k<12){uplf_state[10]=uplf_state[10]+1;uplf_state[11]=uplf_state[11]-1;k=k+1;}k=0;while(k<7){uplf_state[11]=uplf_state[11]-1;k=k+1;}return uplf_state[10]==12;}
+/* Successor preserves the empty ordinal as an actual member. */
+uplf_successor(){if(uplf_ordinal_n>=8)return -1;uplf_ordinal[uplf_ordinal_n]=uplf_ordinal_n;uplf_ordinal_n=uplf_ordinal_n+1;return uplf_ordinal_n;}
+/* X permutes a carrier and Z adds diagonal phase. Amplitude and phase are
+ * stored independently; a zero angle is a present coordinate. */
+uplf_x_apply(axis){auto n,m;n=1;while(n<=uplf_dimension){m=uplf_x(n,axis);if(m==0)return 0;uplf_codon_scratch[m-1]=uplf_codon_amplitude[n-1];uplf_codon_angle_scratch[m-1]=uplf_codon_angle[n-1];n=n+1;}n=0;while(n<uplf_dimension){uplf_codon_amplitude[n]=uplf_codon_scratch[n];uplf_codon_angle[n]=uplf_codon_angle_scratch[n];n=n+1;}return 1;}
+uplf_z_apply(){auto n;n=0;while(n<uplf_dimension){uplf_codon_angle[n]=uplf_mod(uplf_codon_angle[n]+uplf_z(n+1),2*uplf_scale);n=n+1;}return 1;}
+uplf_codon_energy(){auto n,e;n=0;e=0;while(n<uplf_dimension){e=e+uplf_codon_amplitude[n]*uplf_codon_amplitude[n];n=n+1;}return e;}
+uplf_codon_run(){auto i,e;uplf_codon_amplitude[0]=3;uplf_codon_amplitude[63]=4;e=uplf_codon_energy();i=0;while(i<4){uplf_x_apply(1);i=i+1;}if(uplf_codon_amplitude[0]!=3)return 0;if(uplf_codon_amplitude[63]!=4)return 0;uplf_z_apply();return uplf_codon_energy()==e;}
+/* Re-evaluate the two UNTAP examples directly from the original source. */
+uplf_untap(){auto i,fail;i=0;fail=0;while(i<2){uplf_untap_actual[i]=uplf_r(uplf_untap_x[i],uplf_untap_p[i]);uplf_untap_corrected[i]=uplf_untap_actual[i];uplf_untap_defect[i]=uplf_abs(uplf_untap_actual[i]-uplf_untap_expected[i]);if(uplf_untap_defect[i]>1)fail=fail+1;i=i+1;}return fail;}
+/* K/B/box and diamond on a finite Kripke relation row. The supplied row and
+ * valuation are bitsets represented by nonnegative machine integers. */
+uplf_box(row,truths,n){auto i;i=0;while(i<n){if(row%2==1){if(truths%2==0)return 0;}row=row/2;truths=truths/2;i=i+1;}return 1;}
+uplf_diamond(row,truths,n){auto i;i=0;while(i<n){if(row%2==1){if(truths%2==1)return 1;}row=row/2;truths=truths/2;i=i+1;}return 0;}
+uplf_l(agent,world,truths){auto v,b,row;v=0;b=0;while(v<7){if(uplf_box(uplf_kripke[7*agent+v],truths,7))b=b+uplf_power(2,v);v=v+1;}row=uplf_kripke[7*agent+world];return uplf_diamond(row,b,7);}
+main(){auto k;uplf_report[0]=uplf_image_valid();if(!uplf_report[0])return 0;uplf_seed();uplf_report[1]=uplf_seed_valid();if(!uplf_report[1])return 0;uplf_report[2]=uplf_codon_valid();if(!uplf_report[2])return 0;k=1;while(k<=22){uplf_tick(k);k=k+1;}uplf_report[3]=uplf_phase_count;uplf_report[4]=uplf_cycle_count;uplf_report[5]=uplf_accept_count;uplf_report[6]=uplf_reject_count;uplf_report[7]=uplf_log2_ratio(uplf_state[5],uplf_state[6]);uplf_fifths();uplf_report[8]=uplf_state[10];uplf_report[9]=uplf_state[11];uplf_report[10]=uplf_successor();uplf_report[11]=uplf_successor();uplf_report[12]=uplf_codon_run();uplf_report[13]=uplf_untap();uplf_report[14]=uplf_psi(0,0,uplf_scale);uplf_report[15]=uplf_l(0,0,4);uplf_report[16]=uplf_repair_count;uplf_report[17]=uplf_twin_column(5,7);uplf_report[18]=uplf_twin_column(11,13);print(uplf_report[0]);print(uplf_report[1]);print(uplf_report[2]);print(uplf_report[3]);print(uplf_report[4]);print(uplf_report[5]);print(uplf_report[6]);print(uplf_report[7]);print(uplf_report[12]);print(uplf_report[13]);print(uplf_report[16]);return uplf_report[16]==22;}
