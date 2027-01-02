@@ -55,7 +55,23 @@ jobs:
           xcrun --find metal
       - name: Build native iPhone ARM64 application archive
         working-directory: upstream
-        run: ./scripts/build_utm.sh -k iphoneos -s iOS-SE -a arm64 -o "$PWD/Laufzeitgeist"
+        run: |
+          # Keep the generic iOS destination; forcing ARCHS globally also
+          # forces the Swift package's macOS build plugin to ARM64 on Intel.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("scripts/build_utm.sh")
+          s = p.read_text()
+          old = 'ARCHS="$ARCH" -configuration Release'
+          assert s.count(old) == 1
+          p.write_text(s.replace(old, '-configuration Release'))
+          PY
+          ./scripts/build_utm.sh -k iphoneos -s iOS-SE -a arm64 -o "$PWD/Laufzeitgeist"
+          app=$(find Laufzeitgeist.xcarchive/Products/Applications -maxdepth 1 -type d -name '*.app' -print -quit)
+          test -n "$app"
+          executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Info.plist")
+          test "$(lipo -archs "$app/$executable")" = arm64
+          xcrun vtool -show-build "$app/$executable"
       - name: Download the exact preinstalled Hermes guest
         uses: actions/download-artifact@v4
         with:
