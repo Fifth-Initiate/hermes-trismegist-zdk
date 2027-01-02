@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build and register the public native services without changing provider settings."""
-import argparse,os,shutil,subprocess,sys,tempfile
+import argparse,os,platform,shutil,subprocess,sys,tempfile
 from pathlib import Path
 import yaml
 ROOT=Path(__file__).resolve().parent
@@ -8,24 +8,28 @@ PUNCH=ROOT/'integrations'/'magic-punch'
 def install(home,checkout=None,apply_conduct=False):
  home=Path(home).resolve()
  if apply_conduct:raise ValueError('Private conduct installer is not included in this public source release')
+ machine=platform.machine().lower()
+ arch={'x86_64':'amd64','amd64':'amd64','aarch64':'arm64','arm64':'arm64'}.get(machine)
+ if sys.platform!='linux' or arch is None:raise ValueError('The native installer requires Linux x86_64 or aarch64')
  home.mkdir(parents=True,exist_ok=True)
- if not (PUNCH/'punchvm').is_file():subprocess.run(['make','-C',str(PUNCH)],check=True)
+ subprocess.run(['make','-B','-C',str(PUNCH)],check=True)
+ goenv={**os.environ,'GOOS':'linux','GOARCH':arch,'CGO_ENABLED':'0'}
  py=sys.executable
  rnk=ROOT/'integrations'/'native-rnk'
  import numpy
  for component in ('rnkprefix','rnkfields','rnkmodel','holocron'):
-  subprocess.run(['go','build','-buildvcs=false','-o',component,'./cmd/'+component],cwd=rnk,check=True)
+  subprocess.run(['go','build','-buildvcs=false','-o',component,'./cmd/'+component],cwd=rnk,env=goenv,check=True)
  node=shutil.which('node')
- if not node:raise RuntimeError('Node 24 is required for Bowery')
+ if not node or not subprocess.check_output([node,'--version'],text=True).startswith('v24.'):raise RuntimeError('Node 24 is required for Bowery')
  integrations=ROOT/'integrations';(integrations/'bin').mkdir(exist_ok=True)
- subprocess.run(['go','build','-buildvcs=false','-o',str(integrations/'bin/bpp-session-linux-amd64'),'./cmd/bpp-session'],cwd=rnk,check=True)
+ subprocess.run(['go','build','-buildvcs=false','-o',str(integrations/'bin'/('bpp-session-linux-'+arch)),'./cmd/bpp-session'],cwd=rnk,env=goenv,check=True)
  for engine,source in [('repaired','twin_engine_v27_repaired.c'),('direct','twin_engine_direct_fixed.c')]:
-  subprocess.run(['gcc','-O3','-o',str(integrations/'bin'/('twin-engine-'+engine+'-linux-amd64')),str(integrations/'native/twin'/source),'-lgmp','-lm'],check=True)
+  subprocess.run(['gcc','-O3','-o',str(integrations/'bin'/('twin-engine-'+engine+'-linux-'+arch)),str(integrations/'native/twin'/source),'-lgmp','-lm'],check=True)
  cracked=integrations/'cracked-kernel'
  subprocess.run(['gcc','-O3','-o',str(cracked/'cracked'),str(cracked/'src/cracked.c'),'-lgmp','-lz','-lm'],check=True)
  twin=ROOT/'geometric-carrier/twin-source'
  source=twin/'twin_finder_2026-12-30/twin_finder'
- subprocess.run(['make','-C',str(source)],check=True)
+ subprocess.run(['make','-B','-C',str(source)],check=True)
  (twin/'build').mkdir(exist_ok=True);shutil.copy2(source/'twin_finder',twin/'build/twin_finder')
  entries={
  'bowery':{'command':node,'args':[str(integrations/'bowery/mcp.mjs'),'--db',str(home/'bowery-carrier.sqlite'),'--read-only']},

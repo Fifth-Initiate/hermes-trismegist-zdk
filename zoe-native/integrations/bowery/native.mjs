@@ -3,6 +3,11 @@ import {fileURLToPath} from 'node:url';
 import {resolve,dirname} from 'node:path';
 import {createInterface} from 'node:readline';
 const here=dirname(fileURLToPath(import.meta.url)),root=resolve(here,'..');
+function linuxArch(){
+ const arch={x64:'amd64',arm64:'arm64'}[process.arch];
+ if(process.platform!=='linux'||!arch)throw Error('Native execution requires Linux x64 or arm64');
+ return arch;
+}
 function run(command,args,input,timeout=10000){
  const r=spawnSync(command,args,{input,encoding:'utf8',timeout,maxBuffer:8*1024*1024,windowsHide:true,shell:false});
  if(r.error)throw r.error;
@@ -16,7 +21,7 @@ export function nativeOperation(op,fields={}){
 let session=null,seq=0;
 export function nativeSession(source){
  if(typeof source!=='string'||Buffer.byteLength(source,'utf8')>65536)return Promise.reject(Error('Document must be source text at most 65536 bytes'));
- if(!session){const binary=resolve(root,'bin',process.platform==='win32'?'bpp-session-windows-amd64.exe':'bpp-session-linux-amd64');
+ if(!session){const binary=resolve(root,'bin',process.platform==='win32'&&process.arch==='x64'?'bpp-session-windows-amd64.exe':'bpp-session-linux-'+linuxArch());
    let p=spawn(binary,[],{stdio:['pipe','pipe','pipe'],windowsHide:true,shell:false});
    let pending=new Map(),s={p,pending};session=s;
    const close=e=>{for(const x of pending.values()){clearTimeout(x.timeout);x.reject(e)}pending.clear();if(session===s)session=null};
@@ -35,7 +40,7 @@ export function twinFind(bits=64,rounds=25,engine='repaired'){
  if(process.platform!=='linux')throw Error('Use the supplied C source in WSL or Linux for this engine');
  if(!Number.isInteger(bits)||bits<16||bits>4096||!Number.isInteger(rounds)||rounds<1||rounds>100||!['direct','repaired'].includes(engine))throw Error('Invalid search bounds');
  const dir=mkdtempSync(resolve(tmpdir(),'bowery-twin-'));
- try{let binary=resolve(root,'bin','twin-engine-'+engine+'-linux-amd64');let r=run(binary,['-b',String(bits),'-r',String(rounds),'-n','1','-o',resolve(dir,'pair')],'',120000);
+ try{let binary=resolve(root,'bin','twin-engine-'+engine+'-linux-'+linuxArch());let r=run(binary,['-b',String(bits),'-r',String(rounds),'-n','1','-o',resolve(dir,'pair')],'',120000);
  return {engine,bits,rounds,source_output:r.stdout}}finally{rmSync(dir,{recursive:true,force:true})}
 }
 export function twinCertificates(){return run(process.execPath,[resolve(root,'native','twin','verify_pratt.mjs')],'').stdout}
