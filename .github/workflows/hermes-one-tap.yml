@@ -49,6 +49,10 @@ jobs:
           python3 -m pip install --break-system-packages --user six pyparsing pyyaml setuptools distlib mako
           export PATH="/usr/local/opt/bison/bin:/opt/homebrew/opt/bison/bin:$PATH"
           NCPU=1 ./scripts/build_dependencies.sh -p ios-tci -a arm64
+      - name: Install required Xcode Metal compiler
+        run: |
+          xcodebuild -downloadComponent MetalToolchain
+          xcrun --find metal
       - name: Build native iPhone ARM64 application archive
         working-directory: upstream
         run: ./scripts/build_utm.sh -k iphoneos -s iOS-SE -a arm64 -o "$PWD/Laufzeitgeist"
