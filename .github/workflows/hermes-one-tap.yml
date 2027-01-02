@@ -1,0 +1,97 @@
+name: Laufzeitgeist foreground iPhone app
+on:
+  push:
+    branches: [iphone12-arm64-hermes]
+    paths:
+      - .github/workflows/hermes-one-tap.yml
+      - zoe-native/phone/launcher/**
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout pinned upstream UTM SE source
+        uses: actions/checkout@v4
+        with:
+          repository: utmapp/UTM
+          ref: 3d4b8d8cb1ce93a8b1a9610695c12487685f0c15
+          path: upstream
+          submodules: recursive
+      - name: Apply foreground launcher integration
+        run: |
+          python3 zoe-native/phone/launcher/apply-bundle-launcher.py upstream
+      - name: Obtain exact upstream iOS interpreter sysroot
+        id: official-sysroot
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          repository: utmapp/UTM
+          run-id: 44272292460
+          name: Sysroot-ios-tci-arm64
+          github-token: ${{ github.token }}
+          path: upstream/sysroot-input
+      - name: Install pinned upstream sysroot
+        if: steps.official-sysroot.outcome == 'success'
+        working-directory: upstream
+        run: |
+          tar -xf sysroot-input/sysroot.tgz
+          test -d sysroot-ios-tci-arm64
+      - name: Build upstream sysroot from source if necessary
+        if: steps.official-sysroot.outcome != 'success'
+        working-directory: upstream
+        run: |
+          echo "/usr/local/opt/bison/bin:/opt/homebrew/opt/bison/bin" >> "$GITHUB_PATH"
+          brew install bison pkg-config gettext glib-utils libgpg-error nasm make meson cmake llvm spirv-llvm-translator libxcb libxrandr
+          python3 -m pip install --break-system-packages --user six pyparsing pyyaml setuptools distlib mako
+          export PATH="/usr/local/opt/bison/bin:/opt/homebrew/opt/bison/bin:$PATH"
+          NCPU=1 ./scripts/build_dependencies.sh -p ios-tci -a arm64
+      - name: Build native iPhone ARM64 application archive
+        working-directory: upstream
+        run: ./scripts/build_utm.sh -k iphoneos -s iOS-SE -a arm64 -o "$PWD/Laufzeitgeist"
+      - name: Download the exact preinstalled Hermes guest
+        uses: actions/download-artifact@v4
+        with:
+          name: Laufzeitgeist-UTM-preinstalled
+          run-id: 53287741395
+          github-token: ${{ github.token }}
+          path: guest
+      - name: Embed verified guest and assemble unsigned IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' f517a7721e98885e1bf65f68c45e683c84114cfef2fe88bf8e3932989288df75 guest/Laufzeitgeist.utm.zip | shasum -a 256 -c -
+          mkdir -p package/Payload output
+          app=$(find upstream/Laufzeitgeist.xcarchive/Products/Applications -maxdepth 1 -type d -name '*.app' -print -quit)
+          test -n "$app"
+          ditto "$app" package/Payload/Laufzeitgeist.app
+          cp guest/Laufzeitgeist.utm.zip package/Payload/Laufzeitgeist.app/Laufzeitgeist.utm.zip
+          cp upstream/LICENSE package/Payload/Laufzeitgeist.app/UTM-LICENSE.txt
+          /usr/libexec/PlistBuddy -c 'Set :CFBundleDisplayName Laufzeitgeist' package/Payload/Laufzeitgeist.app/Info.plist || /usr/libexec/PlistBuddy -c 'Add :CFBundleDisplayName string Laufzeitgeist' package/Payload/Laufzeitgeist.app/Info.plist
+          (cd package; zip -q -r -y ../output/Laufzeitgeist-unsigned.ipa Payload -x '._*' '.DS_Store' '__MACOSX')
+          python3 - <<'PY'
+          import hashlib, zipfile, plistlib
+          with zipfile.ZipFile('output/Laufzeitgeist-unsigned.ipa') as z:
+              prefix='Payload/Laufzeitgeist.app/'
+              meta=plistlib.loads(z.read(prefix+'Info.plist'))
+              assert meta['CFBundleDisplayName']=='Laufzeitgeist'
+              assert prefix+meta['CFBundleExecutable'] in z.namelist()
+              assert meta['UIDeviceFamily'] and 1 in meta['UIDeviceFamily']
+              sha=hashlib.sha256()
+              with z.open(prefix+'Laufzeitgeist.utm.zip') as f:
+                  while (b:=f.read(8*1024*1024)): sha.update(b)
+              assert sha.hexdigest()=='f517a7721e98885e1bf65f68c45e683c84114cfef2fe88bf8e3932989288df75'
+              print('INTEGRATED_IPA_GUEST_VERIFIED',meta['CFBundleIdentifier'],meta['MinimumOSVersion'])
+          PY
+          (cd output; shasum -a 256 Laufzeitgeist-unsigned.ipa > Laufzeitgeist-unsigned.ipa.sha256)
+      - name: Upload one app package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Laufzeitgeist-iPhone-unsigned
+          path: output/
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
