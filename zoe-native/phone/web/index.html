@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151b19"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>Hermes · RNK</title></head>
+<body><main>
+<header><span class="tag">HERMES / LOCAL</span><h1>RNK partition</h1><p>Original Go kernel compiled to WebAssembly. Your coordinates stay on this device.</p><p id="status" role="status">Loading the kernel…</p></header>
+<section><label for="vectors">Eight-coordinate vectors · JSON matrix</label>
+<textarea id="vectors" spellcheck="false" autocapitalize="off" autocorrect="off" rows="5">[[0,0,0,0,0,0,0,0],
+ [1,0,0,0,0,0,0,0]]</textarea>
+<div class="actions"><button id="run" disabled>Execute RNK</button><button id="example" type="button">Reset example</button></div>
+<p class="hint">Four candidates and the residual coordinate. Exact partition is retained as rational values.</p></section>
+<section aria-live="polite"><h2>Exact coordinates</h2><div id="result">Run the partition to display its result.</div><details><summary>Full original kernel output</summary><pre id="raw"></pre></details></section>
+<footer>Safari web application; no Apple ID, App Store or jailbreak. This is the RNK numerical kernel, not a full Linux guest or Hermes model runtime. <span id="cache"></span></footer>
+</main><script defer src="app.js"></script></body></html>
