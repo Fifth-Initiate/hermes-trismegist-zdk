@@ -1,0 +1,23 @@
+{
+  "actual_rows": 1017,
+  "flat": 1009,
+  "curved": 8,
+  "flat_and_all_prime": 1003,
+  "curved_rows": [
+    112,
+    118,
+    120,
+    121,
+    307,
+    313,
+    315,
+    316
+  ],
+  "computed_determinant": 1.0,
+  "reference_residual_evaluations": 511239,
+  "cached_residual_evaluations": 1017,
+  "same_ordered_admissions": true,
+  "reference_median_ms": 23.17040500929579,
+  "cached_median_ms": 10.346775990910828,
+  "ratio": 2.2393840390136925
+}

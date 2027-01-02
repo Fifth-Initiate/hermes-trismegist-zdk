@@ -1,0 +1,21 @@
+{
+  "source_files": [
+    {
+      "name": "AUC_12_natural_context_binding_through_prepositional_transport.md",
+      "sha256": "de535e9fc6766c8182fcc36881b48221d2c606b057699052389d7287cc290ac5"
+    },
+    {
+      "name": "AUC_21_complete_unified_framework_generation_through_prime_resonanc.md",
+      "sha256": "6f3235d873c9b0713d36fbcf39c33e8e08eccac341dc28c81d271db69a29a870"
+    }
+  ],
+  "checkpoint_sha256": "36c7fa05ec73dc10eab011b6f64c04cbd24505ccc512e381d5fc5f8bcff4b7c3",
+  "heldout_prefixes": 1500,
+  "identical_argmax": 1500,
+  "correct_bytes": 379,
+  "max_partition_error": 4.440892098500626e-16,
+  "average_explicit_residual": 0.0004237858471132115,
+  "total_exactly_excluded_coordinates": 1500,
+  "unchanged_other_coordinates": 382500,
+  "max_residual_error": 1.1102230246251565e-16
+}

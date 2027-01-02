@@ -1,0 +1,8 @@
+
+  TWIN PRIME ENGINE v27.1.0-SEGMENTED-KAPPA-REPAIR
+  Target: >=4096-bit | Rounds: 25 | Want: 1 twin(s)
+  kappa_scaled bits=8187
+  Delta_k=614 | Delta_x=12
+  stride=307 | window=50
+
+  [windows=1 | elapsed=0.1 sec]  [windows=30 | elapsed=1.1 sec]  [windows=60 | elapsed=2.1 sec]  [windows=84 | elapsed=3.1 sec]  [windows=109 | elapsed=4.2 sec]  [windows=135 | elapsed=5.2 sec]  [windows=159 | elapsed=6.4 sec]  [windows=192 | elapsed=7.4 sec]  [windows=227 | elapsed=8.4 sec]  [windows=257 | elapsed=9.4 sec]  [windows=281 | elapsed=10.4 sec]  [windows=309 | elapsed=11.5 sec]  [windows=333 | elapsed=12.5 sec]  [windows=359 | elapsed=13.5 sec]  [windows=387 | elapsed=14.5 sec]  [windows=421 | elapsed=15.6 sec]

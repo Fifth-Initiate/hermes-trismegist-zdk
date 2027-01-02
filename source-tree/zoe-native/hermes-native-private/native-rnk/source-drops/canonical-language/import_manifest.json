@@ -1,0 +1,67 @@
+[
+    {
+        "path":  "source-drops/canonical-language/raw/bpp_rnk_canonical_language_v0.txt",
+        "bytes":  8274,
+        "sha256":  "2ACC5A928F6D0B6E7A456B0CFDAC159DC9F26CCFCCA6E9712F7468038D35B5E6"
+    },
+    {
+        "path":  "source-drops/canonical-language/raw/bpp_rnk_canonical_language_v1.txt",
+        "bytes":  17972,
+        "sha256":  "DB99CF7E5E7E7FDAFBC9576ECB93F16992B550C9940FD7150D7582B5174AAA0C"
+    },
+    {
+        "path":  "source-drops/canonical-language/raw/bpp_rnk_canonical_language_v2.txt",
+        "bytes":  14147,
+        "sha256":  "1B06582E69C2B7A94B1C3D081FFA5A2379A8C5722B3AA172B585F179B2AE80D3"
+    },
+    {
+        "path":  "source-drops/canonical-language/raw/bpp_rnk_canonical_language_v3.txt",
+        "bytes":  14630,
+        "sha256":  "9557EC2D4B4776D2CB19F0BE330755C70237080AD9CA4EE23BB949F7BB558E3F"
+    },
+    {
+        "path":  "source-drops/canonical-language/raw/bpp_rnk_canonical_language_v4.txt",
+        "bytes":  8231,
+        "sha256":  "B0B9025394DECF9C8900FC6687CE3972869447A71E8B68968FE6308D4B9D8A5B"
+    },
+    {
+        "path":  "source-drops/canonical-language/raw/bpp_rnk_canonical_language_v5.txt",
+        "bytes":  10415,
+        "sha256":  "DC94665B3C8742F4073195790517DBF1A4A770D7BD131C2D886DF3BDDCC50E7A"
+    },
+    {
+        "path":  "source-drops/canonical-language/raw/bpp_rnk_canonical_language_v6.txt",
+        "bytes":  9587,
+        "sha256":  "4E88C5D1224C48CBCB895A300B969CA873CE7F86BFCBD907F91E26A4B58AF33D"
+    },
+    {
+        "path":  "source-drops/canonical-language/raw/bpp_rnk_canonical_language_v7.txt",
+        "bytes":  10509,
+        "sha256":  "8FBB5DE66201EFC42885A09F2EDC76755BF00E9D0284BD58B810768143A49BED"
+    },
+    {
+        "path":  "source-drops/canonical-language/raw/bpp_rnk_canonical_language_v8.txt",
+        "bytes":  9800,
+        "sha256":  "FDC6FDD74D19AFB3375995F8EC203F4682E9073419B073F871A715C4E2DDEFE2"
+    },
+    {
+        "path":  "source-drops/canonical-language/bpp_rnk_canonical_language_current.bpp",
+        "bytes":  9800,
+        "sha256":  "FDC6FDD74D19AFB3375995F8EC203F4682E9073419B073F871A715C4E2DDEFE2"
+    },
+    {
+        "path":  "source-drops/bpp_rnk_vehicle3/README.md",
+        "bytes":  1755,
+        "sha256":  "5F4478D0DBF0C1CEC723B02F22C5AA61C58F3BCAEF9AC2AFA46F5FC6018FF6C9"
+    },
+    {
+        "path":  "source-drops/bpp_rnk_vehicle3/RUNLOG.txt",
+        "bytes":  2762,
+        "sha256":  "85B259EE32B3916C4BCEE0CD852F81AC1425CFE397BD06F9445F44BC86C1DF30"
+    },
+    {
+        "path":  "source-drops/bpp_rnk_vehicle3/go.mod",
+        "bytes":  32,
+        "sha256":  "9917148144BDD8035AF810211889393746183E1B6C646A124C37F0376FB075F9"
+    }
+]

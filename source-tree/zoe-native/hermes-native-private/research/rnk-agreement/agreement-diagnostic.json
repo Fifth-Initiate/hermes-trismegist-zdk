@@ -1,0 +1,284 @@
+{
+  "source_sha256": "173c8b4acc0319deb0a0693e3b689b0b63c8d99096c49c314165420b3b30a855",
+  "checkpoint_sha256": "36c7fa05ec73dc10eab011b6f64c04cbd24505ccc512e381d5fc5f8bcff4b7c3",
+  "source_rules_count": 110,
+  "is_rule_count": 36,
+  "are_rule_count": 0,
+  "source_copular_rules": {
+    "is": [
+      {
+        "family": "rules_of_inference",
+        "key": "composition_transitivity",
+        "source": "If A is of B and B is of C, then A is of C"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "containment_transitivity",
+        "source": "If A is in B and B is in C, then A is in C"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "identity_symmetry",
+        "source": "If A is as B, then B is as A"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "process_chaining",
+        "source": "If A is through B and B is through C, then A is through C"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "directional_transitivity",
+        "source": "If A is to B and B is to C, then A is to C"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "origin_tracing",
+        "source": "If A is from B and B is from C, then A is from C"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "internality_nesting",
+        "source": "If A is within B and B is within C, then A is within C"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "intermediate_linkage",
+        "source": "If A is between B and C, and C is between D and E, then A is between B and E"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "agency_transitivity",
+        "source": "If A is by B and B is by C, then A is by C"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "purpose_chaining",
+        "source": "If A is for B and B is for C, then A is for C"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "accompaniment_association",
+        "source": "If A is with B and B is with C, then A is with C"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "distribution_expansion",
+        "source": "If A is among B and B is among C, then A is among C"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "encompassment_transitivity",
+        "source": "If A is over B and B is over C, then A is over C"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "subordination_chaining",
+        "source": "If A is under B and B is under C, then A is under C"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "transcendence_progression",
+        "source": "If A is beyond B and B is beyond C, then A is beyond C"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "transitory_continuity",
+        "source": "If A is across B and B is across C, then A is across C"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "transformation_sequence",
+        "source": "If A is into B and B is into C, then A is into C"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "dependence_chaining",
+        "source": "If A is upon B and B is upon C, then A is upon C"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "ratio_multiplication",
+        "source": "If A is per B and B is per C, then A is per C"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "parallel_transitivity",
+        "source": "If A is along B and B is along C, then A is along C"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "reflective_symmetry",
+        "source": "If A is versus B, then B is versus A"
+      },
+      {
+        "family": "rules_of_inference",
+        "key": "externality_exclusion",
+        "source": "If A is without B and B is without C, then A is without C"
+      },
+      {
+        "family": "emotional_inference_rules",
+        "key": "ER2",
+        "source": "Engagement in A leads to Engagement in B if B is within A"
+      },
+      {
+        "family": "emotional_inference_rules",
+        "key": "ER3",
+        "source": "Belonging to A implies Belonging to B if A is part of B"
+      },
+      {
+        "family": "emotional_inference_rules",
+        "key": "ER6",
+        "source": "Determination towards A leads to Determination towards B if B is a step towards A"
+      },
+      {
+        "family": "emotional_inference_rules",
+        "key": "ER8",
+        "source": "Contemplation of A leads to Contemplation of B if B is a consequence of A"
+      },
+      {
+        "family": "emotional_inference_rules",
+        "key": "ER9",
+        "source": "Ambivalence between A and B extends to C if C is between A and B"
+      },
+      {
+        "family": "emotional_inference_rules",
+        "key": "ER10",
+        "source": "Empowerment from A to B can empower C if C is influenced by B"
+      },
+      {
+        "family": "emotional_inference_rules",
+        "key": "ER11",
+        "source": "Motivation towards A can motivate towards B if B is a part of A"
+      },
+      {
+        "family": "emotional_inference_rules",
+        "key": "ER12",
+        "source": "Warmth from A to B spreads to C if C is close to B"
+      },
+      {
+        "family": "emotional_inference_rules",
+        "key": "ER13",
+        "source": "Belonging in A extends to belonging in B if B is part of A's community"
+      },
+      {
+        "family": "emotional_inference_rules",
+        "key": "ER14",
+        "source": "Dominance of A over B can be felt in C if C is affected by B's state"
+      },
+      {
+        "family": "emotional_inference_rules",
+        "key": "ER15",
+        "source": "Aspiration for A leads to Aspiration for B if B is a step towards A"
+      },
+      {
+        "family": "emotional_inference_rules",
+        "key": "ER16",
+        "source": "Wonder in A can lead to Wonder in B if B is an extension of A"
+      },
+      {
+        "family": "emotional_inference_rules",
+        "key": "ER18",
+        "source": "Satisfaction with A leads to Satisfaction with B if B is integral to A"
+      },
+      {
+        "family": "emotional_inference_rules",
+        "key": "ER20",
+        "source": "Defensiveness of A against B can extend to C if C is an ally of A"
+      }
+    ],
+    "are": []
+  },
+  "agreement_correct": 8,
+  "agreement_total": 16,
+  "pairs": [
+    {
+      "singular_prefix": "The engine in the workshop beside the tools ",
+      "plural_prefix": "The engines in the workshop beside the tools ",
+      "local_channels_exactly_equal": true,
+      "whole_minus_local_pair_distance": 0.00011931531480513513,
+      "whole_minus_local_joint_norm": 0.43047812581062317,
+      "relative_distinguishing_signal": 0.000277169281616807,
+      "singular_correct_minus_other_log_likelihood": -0.6507494449615479,
+      "plural_correct_minus_other_log_likelihood": 0.6507205963134766,
+      "readout_pair_margin_change": 2.8848648071289062e-05
+    },
+    {
+      "singular_prefix": "The book about the experiments and their results ",
+      "plural_prefix": "The books about the experiments and their results ",
+      "local_channels_exactly_equal": true,
+      "whole_minus_local_pair_distance": 0.00013652814959641546,
+      "whole_minus_local_joint_norm": 0.40220907330513,
+      "relative_distinguishing_signal": 0.0003394457162357867,
+      "singular_correct_minus_other_log_likelihood": -0.487839937210083,
+      "plural_correct_minus_other_log_likelihood": 0.4878885746002197,
+      "readout_pair_margin_change": 4.863739013671875e-05
+    },
+    {
+      "singular_prefix": "The computer near the shelves of instruments ",
+      "plural_prefix": "The computers near the shelves of instruments ",
+      "local_channels_exactly_equal": true,
+      "whole_minus_local_pair_distance": 8.856117347022519e-05,
+      "whole_minus_local_joint_norm": 0.46112579107284546,
+      "relative_distinguishing_signal": 0.00019205425633117557,
+      "singular_correct_minus_other_log_likelihood": -0.1773362159729004,
+      "plural_correct_minus_other_log_likelihood": 0.17733263969421387,
+      "readout_pair_margin_change": 3.5762786865234375e-06
+    },
+    {
+      "singular_prefix": "The needle beneath the markings on the dial ",
+      "plural_prefix": "The needles beneath the markings on the dial ",
+      "local_channels_exactly_equal": true,
+      "whole_minus_local_pair_distance": 9.517226135358214e-05,
+      "whole_minus_local_joint_norm": 0.44423025846481323,
+      "relative_distinguishing_signal": 0.00021424083388410509,
+      "singular_correct_minus_other_log_likelihood": -1.318533182144165,
+      "plural_correct_minus_other_log_likelihood": 1.3184866905212402,
+      "readout_pair_margin_change": 4.649162292480469e-05
+    },
+    {
+      "singular_prefix": "The teacher of the children from the village ",
+      "plural_prefix": "The teachers of the children from the village ",
+      "local_channels_exactly_equal": true,
+      "whole_minus_local_pair_distance": 0.0002450430765748024,
+      "whole_minus_local_joint_norm": 0.46097296476364136,
+      "relative_distinguishing_signal": 0.0005315779708325863,
+      "singular_correct_minus_other_log_likelihood": -0.721459150314331,
+      "plural_correct_minus_other_log_likelihood": 0.7215392589569092,
+      "readout_pair_margin_change": 8.0108642578125e-05
+    },
+    {
+      "singular_prefix": "The dog beside the baskets near the doorway ",
+      "plural_prefix": "The dogs beside the baskets near the doorway ",
+      "local_channels_exactly_equal": true,
+      "whole_minus_local_pair_distance": 4.7083263780223206e-05,
+      "whole_minus_local_joint_norm": 0.3902064263820648,
+      "relative_distinguishing_signal": 0.00012066245108144358,
+      "singular_correct_minus_other_log_likelihood": -0.45101237297058105,
+      "plural_correct_minus_other_log_likelihood": 0.4510159492492676,
+      "readout_pair_margin_change": 3.5762786865234375e-06
+    },
+    {
+      "singular_prefix": "The record among the registers in the cabinet ",
+      "plural_prefix": "The records among the registers in the cabinet ",
+      "local_channels_exactly_equal": true,
+      "whole_minus_local_pair_distance": 8.94805125426501e-05,
+      "whole_minus_local_joint_norm": 0.37273699045181274,
+      "relative_distinguishing_signal": 0.00024006341118365526,
+      "singular_correct_minus_other_log_likelihood": -0.9423437118530273,
+      "plural_correct_minus_other_log_likelihood": 0.9423210620880127,
+      "readout_pair_margin_change": 2.2649765014648438e-05
+    },
+    {
+      "singular_prefix": "The flower beyond the stones bordering the garden ",
+      "plural_prefix": "The flowers beyond the stones bordering the garden ",
+      "local_channels_exactly_equal": true,
+      "whole_minus_local_pair_distance": 0.00012702653475571424,
+      "whole_minus_local_joint_norm": 0.439505934715271,
+      "relative_distinguishing_signal": 0.0002890212053898722,
+      "singular_correct_minus_other_log_likelihood": -0.9165520668029785,
+      "plural_correct_minus_other_log_likelihood": 0.9165990352630615,
+      "readout_pair_margin_change": 4.696846008300781e-05
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+name: zoe-conduct
+version: 0.1.0
+description: Hold response delivery until the completed Hermes result is available.

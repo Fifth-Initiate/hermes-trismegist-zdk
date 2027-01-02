@@ -1,0 +1,20 @@
+n 10;
+
+main() {
+        extrn n, print;
+        print(fib(n));
+        return(0);
+}
+
+fib(n) {
+        auto a, b, c, i;
+        a = 0;
+        b = 1;
+        i = 0;
+        while (i++ < n) {
+                c = a + b;
+                a = b;
+                b = c;
+        }
+        return(a);
+}

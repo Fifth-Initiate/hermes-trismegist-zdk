@@ -1,0 +1,7 @@
+{
+  "source_sha256": "003679561d1115846cb8548012dc52b04f580b43b6671b033b4350d3f936a15b",
+  "records": 839,
+  "parser_functions": 66,
+  "AUC_entries": 1,
+  "invalid_cases_rejected": 7
+}

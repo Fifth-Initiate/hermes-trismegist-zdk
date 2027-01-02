@@ -1,0 +1,17 @@
+{
+  "coordinate": 1,
+  "coordinate": 2,
+  "zero": U(ref("coordinate",0),2),
+  "resonance": U(ref("coordinate",1),3),
+  "carrier": carrier(1,0),
+  "transport": apply_transport(2,1,3),
+  "singular": apply_transport(1,0.5,2),
+  "section": [section(1,2,1,0),section_step(0.5),section_step(1),section_step(0.5)],
+  "fifths": [fifth(),fifth(),fifth(),fifth(),fifth(),fifth(),fifth(),fifth(),fifth(),fifth(),fifth(),fifth()],
+  "octaves": [octave(),octave(),octave(),octave(),octave(),octave(),octave()],
+  "torsion": phase(),
+  "dipoles": [dipole(3,5),dipole(5,7),dipole(11,13)],
+  "model": [K(85,0),announce(85),validity(85)],
+  "torus": torus(0,0.25),
+  "hvc": hvc(2,1,4)
+}

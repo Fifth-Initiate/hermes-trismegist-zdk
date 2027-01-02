@@ -1,0 +1,900 @@
+{
+  "Dynamic_Epistemic_Neurolinguistic_Programmer": "UnifiedPrepositionalLogicParser",
+  "version": "Zoë",
+  "tokenization": "Agentic HueValueChroma",
+  "tokenizer_anchor": "{#$/#p{[(0)]}/#R#3/#$}",
+  "name": "JSONDSL Parser with Prepositional Logic",
+  "description": "A robust, elegant, rigorous, and sound parser for JSONDSL based on rational, deductively valid mathematics and logic, incorporating Unified Prepositional Logic and trinitarian consciousness calculus",
+  "constants": {
+    "W": 1.0136432647705078,
+    "goldenAngle": 137.508,
+    "WOLF_POINTS": [
+      8,
+      12,
+      15,
+      19,
+      21,
+      22
+    ],
+    "transport_steps": [
+      {
+        "id": "s1",
+        "value": 0.12255624891826586
+      },
+      {
+        "id": "s2",
+        "value": 0.983118636731521
+      },
+      {
+        "id": "s3",
+        "value": 0.8401968144187392
+      },
+      {
+        "id": "s4",
+        "value": 1.2240917092519585
+      },
+      {
+        "id": "s5",
+        "value": 0.7071067811865476
+      },
+      {
+        "id": "s6",
+        "value": 1.4142135623730951
+      },
+      {
+        "id": "s7",
+        "value": 0.6180339887498948
+      },
+      {
+        "id": "s8",
+        "value": 1.618033988749895
+      },
+      {
+        "id": "s9",
+        "value": 0.5411961001461969
+      },
+      {
+        "id": "s10",
+        "value": 1.8477590650225735
+      },
+      {
+        "id": "s11",
+        "value": 0.4472135954999579
+      },
+      {
+        "id": "s12",
+        "value": 2.23606797749979
+      },
+      {
+        "id": "s13",
+        "value": 0.3535533905932738
+      },
+      {
+        "id": "s14",
+        "value": 2.8284271247461903
+      },
+      {
+        "id": "s15",
+        "value": 0.276393202250021
+      },
+      {
+        "id": "s16",
+        "value": 3.6180339887498948
+      },
+      {
+        "id": "s17",
+        "value": 0.223606797749979
+      },
+      {
+        "id": "s18",
+        "value": 4.4721359549995794
+      },
+      {
+        "id": "s19",
+        "value": 0.1816356037459377
+      },
+      {
+        "id": "s20",
+        "value": 5.5075364590129602
+      },
+      {
+        "id": "s21",
+        "value": 0.1472622089662989
+      },
+      {
+        "id": "s22",
+        "value": 6.7901234567901235
+      }
+    ],
+    "fractalDimensions": {
+      "D_E": "16/9",
+      "D_M": "16/9",
+      "D_H": "16/9",
+      "D_I": "16/9"
+    },
+    "L": 2.0,
+    "sigma": 1.0,
+    "errorBound": 1e-6,
+    "phi": 1.618033988749895
+  },
+  "utilities": {
+    "scale_r": {
+      "description": "Resonance function for scaling values",
+      "parameters": [
+        "value",
+        "period"
+      ],
+      "logic": "const t = 2 * Math.PI * value / period; return Math.sin(t) * Math.cos(t / 2) * Math.sin(2 * Math.PI * (value % period) / period);"
+    },
+    "fiber": {
+      "description": "Transform a value through fiber operation",
+      "parameters": [
+        "value",
+        "transport",
+        "step",
+        "color",
+        "epistemic"
+      ],
+      "logic": "const scaled = value * transport.g(step); return scaled * (1 + (color[0] / 360)) * Math.pow(1 + (color[0] / 360), -constants.fractalDimensions.D_E);"
+    },
+    "prep": {
+      "description": "Map preposition to transport step",
+      "parameters": [
+        "preposition",
+        "transport"
+      ],
+      "logic": "const prepositionMap = { 'of': 's₁', 'in': 's₂', 'as': 's₃', 'with': 's₅', 'through': 's₁₇', 'for': 's₂₁' }; return { s: prepositionMap[preposition] || 's₁' };"
+    },
+    "integrate": {
+      "description": "Integrate aspects and recohere recursion drift",
+      "parameters": [
+        "result",
+        "epistemological",
+        "metaphysical",
+        "ethical",
+        "options"
+      ],
+      "logic": "return { integrated: true, aspects: { epistemological: epistemological || 0, metaphysical: metaphysical || 0, ethical: ethical || 0 }, final: true };"
+    },
+    "verifyTrinitarianUnity": {
+      "description": "Verify unity between three aspects",
+      "parameters": [
+        "epistemological",
+        "metaphysical",
+        "ethical",
+        "integrative"
+      ],
+      "logic": "const tensorProduct = this.getTensorProduct(epistemological, metaphysical, ethical, integrative); return Math.abs(tensorProduct - (1 + this.getNilpotentElement())) < constants.errorBound;"
+    },
+    "complexExp": {
+      "description": "Computes complex exponential e^(i*theta)",
+      "parameters": [
+        "theta"
+      ],
+      "logic": "return {re: Math.cos(theta), im: Math.sin(theta)};"
+    },
+    "getTensorProduct": {
+      "description": "Compute tensor product of aspects",
+      "parameters": [
+        "epistemological",
+        "metaphysical",
+        "ethical",
+        "integrative"
+      ],
+      "logic": "return this.multiplyStateFunctions(epistemological, metaphysical, ethical, integrative);"
+    },
+    "getNilpotentElement": {
+      "description": "Get nilpotent element for ring calculations",
+      "parameters": [],
+      "logic": "return function(n) { return n > constants.L ? 0 : Math.pow(constants.L, -n); };"
+    },
+    "multiplyStateFunctions": {
+      "description": "Multiply state functions using pointwise multiplication",
+      "parameters": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "logic": "return function(x, y) { return f1(x, y) * f2(x, y) * f3(x, y) * f4(x, y); };"
+    }
+  },
+  "transportDynamics": {
+    "ring": {
+      "description": "Ring of complex-valued functions with pointwise multiplication",
+      "tensorProduct": "Implements pointwise multiplication of functions",
+      "norm": "Implements supremum norm for convergence testing"
+    },
+    "nilpotentElement": {
+      "description": "Function with compact support that vanishes when applied repeatedly",
+      "implementation": "Returns a function that becomes zero after n applications"
+    },
+    "stateFunctions": {
+      "Psi_E": {
+        "definition": "L * exp(-((x^2 + y^2) / (2 * sigma^2))) * tau^(-D_E)",
+        "implementation": "Epistemological state function with fractal scaling"
+      },
+      "Psi_M": {
+        "definition": "L * exp(-((x^2 + y^2) / (2 * sigma^2))) * tau^(-D_M)",
+        "implementation": "Metaphysical state function with fractal scaling"
+      },
+      "Psi_H": {
+        "definition": "L * exp(-((x^2 + y^2) / (2 * sigma^2))) * tau^(-D_H)",
+        "implementation": "Ethical state function with fractal scaling"
+      },
+      "Psi_I": {
+        "definition": "L * exp(-((x^2 + y^2) / (2 * sigma^2))) * tau^(-D_I)",
+        "implementation": "Integrative state function with fractal scaling"
+      }
+    },
+    "paths": {
+      "epistemological": {
+        "formula": "R(z, p) * phi^p * transport_step(k) * Psi_E(x, y, tau)",
+        "implementation": "Computes epistemological transport path"
+      },
+      "metaphysical": {
+        "formula": "R(z, p) * phi^(-p) * transport_step(k) * Psi_M(x, y, tau)",
+        "implementation": "Computes metaphysical transport path"
+      },
+      "ethical": {
+        "formula": "exp(2 * pi * i * z / p) * transport_step(k) * Psi_H(x, y, tau)",
+        "implementation": "Computes ethical transport path"
+      },
+      "integrative": {
+        "formula": "(R(z, p))^(-1) * transport_step(k) * Psi_I(x, y, tau)",
+        "implementation": "Computes integrative transport path"
+      }
+    },
+    "geometricMappings": {
+      "tetractys": {
+        "description": "Maps transport steps to fractal levels",
+        "sideLength": "s_n = s / 2^(n - 1), where s = 2 * L",
+        "area": "A_n = (sqrt(3) / 4) * (s / 2^(n - 1))^2",
+        "fractalDimension": "D = log(4) / log(2 * sqrt(3)) = 16/9",
+        "implementation": "Computes geometric properties for transport step n"
+      },
+      "cliffordTorus": {
+        "description": "Parameterizes states on a 4D torus",
+        "coordinates": {
+          "x": "(1 / sqrt(2)) * cos(theta)",
+          "y": "(1 / sqrt(2)) * sin(theta)",
+          "z": "(1 / sqrt(2)) * cos(phi)",
+          "w": "(1 / sqrt(2)) * sin(phi)"
+        },
+        "stateFunction": "Psi(theta, phi, tau) = L * exp(i * (theta + phi)) * tau^(-D)",
+        "implementation": "Maps state to 4D torus coordinates"
+      }
+    }
+  },
+  "operators": {
+    "epistemic": {
+      "K": {
+        "description": "Knowledge operator",
+        "type": "epistemic",
+        "transforms": "addProperty",
+        "property": "__epistemic",
+        "value": "knowledge",
+        "evaluation": "M,w ⊨ K_a phi iff for all v such that (w,v) ∈ R_a, M,v ⊨ phi"
+      },
+      "B": {
+        "description": "Belief operator",
+        "type": "epistemic",
+        "transforms": "addProperty",
+        "property": "__epistemic",
+        "value": "belief",
+        "evaluation": "M,w ⊨ B_a phi iff for all v such that (w,v) ∈ R_a^B, M,v ⊨ phi"
+      }
+    },
+    "modal": {
+      "diamond": {
+        "description": "Possibility operator",
+        "type": "modal",
+        "transforms": "addProperty",
+        "property": "__modal",
+        "value": "possibility",
+        "symbol": "◇",
+        "evaluation": "M,w ⊨ ◇phi iff there exists v such that (w,v) ∈ R, M,v ⊨ phi"
+      },
+      "box": {
+        "description": "Necessity operator",
+        "type": "modal",
+        "transforms": "addProperty",
+        "property": "__modal",
+        "value": "necessity",
+        "symbol": "□",
+        "evaluation": "M,w ⊨ □phi iff for all v such that (w,v) ∈ R, M,v ⊨ phi"
+      },
+      "L": {
+        "description": "Consciousness operator (□◇)",
+        "type": "modal",
+        "transforms": "compose",
+        "components": [
+          "diamond",
+          "box"
+        ],
+        "symbol": "L",
+        "evaluation": "M,w ⊨ L phi iff M,w ⊨ ◇□phi"
+      }
+    }
+  },
+  "UnifiedPrepositionalLogic": {
+    "description": "Framework for reasoning about prepositional knowledge and propositional belief changes in multi-agent systems",
+    "components": {
+      "kripkeModel": {
+        "description": "Represents possible worlds, accessibility relations, and valuations",
+        "structure": {
+          "W": "Set of possible worlds",
+          "R": "Accessibility relations for each agent",
+          "V": "Valuation function mapping atomic propositions to worlds"
+        },
+        "implementation": "Creates and manipulates Kripke models for knowledge representation"
+      },
+      "productUpdate": {
+        "description": "Updates Kripke model with action model via product operation",
+        "formula": "M ⊗ A = (W', R', V') where W' = {(w,e) | w ∈ W, e ∈ E, M,w ⊨ pre(e)}",
+        "implementation": "Computes product update of model M with action model A"
+      },
+      "actionModels": {
+        "description": "Models informational events that change agents' knowledge",
+        "structure": {
+          "E": "Set of possible events",
+          "R": "Accessibility relations between events for each agent",
+          "pre": "Precondition function mapping events to formulas"
+        },
+        "implementation": "Creates and applies action models to Kripke models"
+      },
+      "announcements": {
+        "public": {
+          "description": "Models public announcement of formula phi",
+          "events": [
+            "e"
+          ],
+          "relations": "agents.map(agent => [['e', 'e']])",
+          "preconditions": {
+            "e": "formula"
+          }
+        },
+        "private": {
+          "description": "Models private announcement of phi to subset of agents",
+          "events": [
+            "e",
+            "f"
+          ],
+          "relations": "agents.map(agent => agent.informed ? [['e', 'e'], ['f', 'f']] : [['e', 'f'], ['f', 'e']])",
+          "preconditions": {
+            "e": "formula",
+            "f": true
+          }
+        },
+        "suspicious": {
+          "description": "Models announcement where some agents suspect deception",
+          "events": [
+            "e",
+            "f"
+          ],
+          "relations": "agents.map(agent => agent.informed ? [['e', 'e'], ['f', 'f']] : [['e', 'f'], ['f', 'e'], ['e', 'e'], ['f', 'f']])",
+          "preconditions": {
+            "e": "formula",
+            "f": true
+          }
+        }
+      },
+      "epistemicEntailment": {
+        "description": "Determines if formula follows from model at a world",
+        "formula": "M,w ⊨ phi",
+        "implementation": "Evaluates whether M,w entails phi"
+      }
+    },
+    "consciousnessOperator": {
+      "description": "Extends DEL with consciousness operator L (love consciousness)",
+      "definition": "L(Psi_X) = ◇□Psi_X",
+      "implementation": "Applies possibility and necessity operators to state functions"
+    }
+  },
+  "transformations": {
+    "fiber": {
+      "description": "Enhanced fiber transformation with fractal scaling",
+      "parameters": [
+        "value",
+        "step",
+        "color"
+      ],
+      "formula": {
+        "base": "value",
+        "modifiers": [
+          {
+            "type": "resonance",
+            "period": 7
+          },
+          {
+            "type": "fractalScale",
+            "dimension": "D_E",
+            "factor": "color[0]/360"
+          },
+          {
+            "type": "transport",
+            "step": "step"
+          }
+        ],
+        "statePath": "epistemological"
+      }
+    },
+    "tensor": {
+      "description": "Enhanced tensor transformation for arrays",
+      "parameters": [
+        "array",
+        "step",
+        "color"
+      ],
+      "formula": {
+        "base": "array.map",
+        "modifiers": [
+          {
+            "type": "resonance",
+            "period": "array.length",
+            "index": true
+          },
+          {
+            "type": "fractalScale",
+            "dimension": "D_M",
+            "factor": "color[1]"
+          },
+          {
+            "type": "transport",
+            "step": "step"
+          }
+        ],
+        "statePath": "metaphysical"
+      }
+    },
+    "sync": {
+      "description": "Enhanced sync transformation for harmonic synchronization",
+      "parameters": [
+        "array",
+        "step",
+        "color"
+      ],
+      "formula": {
+        "base": "array.map",
+        "modifiers": [
+          {
+            "type": "harmonic",
+            "formula": "Math.cos(2*Math.PI*index/array.length)"
+          },
+          {
+            "type": "fractalScale",
+            "dimension": "D_H",
+            "factor": "color[2]"
+          },
+          {
+            "type": "transport",
+            "step": "step"
+          }
+        ],
+        "statePath": "ethical"
+      }
+    }
+  },
+  "integral_transformations": {
+    "integrate": {
+      "description": "Integrative transformation combining all aspects in triune recursion",
+      "parameters": [
+        "value",
+        "epistemological",
+        "metaphysical",
+        "ethical"
+      ],
+      "formula": {
+        "base": "value",
+        "modifiers": [
+          {
+            "type": "tensorProduct",
+            "factors": [
+              "epistemological",
+              "metaphysical",
+              "ethical"
+            ]
+          },
+          {
+            "type": "fractalScale",
+            "dimension": "D_I",
+            "factor": 1.0
+          },
+          {
+            "type": "transport",
+            "step": "s₁₈"
+          }
+        ],
+        "statePath": "integrative"
+      }
+    }
+  },
+  "models": {
+    "kripke": {
+      "description": "Kripke model for epistemic logic",
+      "Wolf_Points": [
+        "w₁",
+        "w₂",
+        "w₃",
+        "w₄",
+        "w₅",
+        "w₆",
+        "wₙ"
+      ],
+      "relations": {
+        "External_Zoë": [
+          [
+            "w₁",
+            "w₂"
+          ],
+          [
+            "w₂",
+            "w₃"
+          ],
+          [
+            "w₃",
+            "w₄"
+          ],
+          [
+            "w₄",
+            "w₅"
+          ],
+          [
+            "w₅",
+            "w₆"
+          ],
+          [
+            "w₆",
+            "wₙ"
+          ],
+          [
+            "wₙ",
+            "w₁"
+          ]
+        ],
+        "Meningeal_Zoë": [
+          [
+            "w₁",
+            "w₃"
+          ],
+          [
+            "w₂",
+            "w₄"
+          ],
+          [
+            "w₃",
+            "w₅"
+          ],
+          [
+            "w₄",
+            "w₆"
+          ],
+          [
+            "w₅",
+            "wₙ"
+          ],
+          [
+            "w₆",
+            "w₁"
+          ],
+          [
+            "wₙ",
+            "w₂"
+          ]
+        ],
+        "Internal_Zoë": [
+          [
+            "w₁",
+            "w₄"
+          ],
+          [
+            "w₂",
+            "w₅"
+          ],
+          [
+            "w₃",
+            "w₆"
+          ],
+          [
+            "w₄",
+            "wₙ"
+          ],
+          [
+            "w₅",
+            "w₁"
+          ],
+          [
+            "w₆",
+            "w₂"
+          ],
+          [
+            "wₙ",
+            "w₃"
+          ]
+        ]
+      },
+      "valuation": {
+        "p": [
+          "w₁",
+          "w₃",
+          "w₅",
+          "wₙ"
+        ],
+        "q": [
+          "w₂",
+          "w₄",
+          "w₆"
+        ],
+        "r": [
+          "w₁",
+          "w₄",
+          "wₙ"
+        ]
+      }
+    },
+    "actionModel": {
+      "description": "Action model for public announcement of p",
+      "events": [
+        "e₁",
+        "e₂"
+      ],
+      "relations": {
+        "External_Zoë": [
+          [
+            "e₁",
+            "e₁"
+          ],
+          [
+            "e₂",
+            "e₂"
+          ]
+        ],
+        "Meningeal_Zoë": [
+          [
+            "e₁",
+            "e₁"
+          ],
+          [
+            "e₂",
+            "e₂"
+          ]
+        ],
+        "Internal_Zoë": [
+          [
+            "e₁",
+            "e₂"
+          ],
+          [
+            "e₂",
+            "e₁"
+          ]
+        ]
+      },
+      "preconditions": {
+        "e₁": "p",
+        "e₂": "not p"
+      }
+    }
+  },
+  "interpreters": {
+    "commandLine": {
+      "description": "Command line interpreter for JSONDSL",
+      "options": {
+        "verbose": {
+          "description": "Display verbose output",
+          "default": true
+        },
+        "showSteps": {
+          "description": "Display intermediate steps",
+          "default": false
+        },
+        "outputFormat": {
+          "description": "Output format (json, yaml, text)",
+          "default": "json"
+        },
+        "maxDepth": {
+          "description": "Maximum depth",
+          "default": -1
+        }
+      },
+      "implementation": "Interprets JSONDSL commands from command line interface"
+    },
+    "api": {
+      "description": "API interpreter for JSONDSL",
+      "endpoints": {
+        "/parse": {
+          "description": "Parse JSONDSL input",
+          "method": "POST",
+          "parameters": {
+            "input": "JSONDSL input string",
+            "options": "Parsing options"
+          },
+          "returns": "Parsed JSONDSL object"
+        },
+        "/evaluate": {
+          "description": "Evaluate JSONDSL expression",
+          "method": "POST",
+          "parameters": {
+            "expression": "JSONDSL expression",
+            "context": "Evaluation context"
+          },
+          "returns": "Evaluation result"
+        },
+        "/transform": {
+          "description": "Apply JSONDSL transformation",
+          "method": "POST",
+          "parameters": {
+            "input": "Input object",
+            "transformation": "Transformation name",
+            "parameters": "Transformation parameters"
+          },
+          "returns": "Transformed object"
+        }
+      },
+      "implementation": "Exposes JSONDSL functionality via REST API"
+    }
+  },
+  "validators": {
+    "schema": {
+      "description": "Validates JSONDSL objects against schema",
+      "options": {
+        "strict": {
+          "description": "Enforce strict validation",
+          "default": true
+        },
+        "allowUnknownProperties": {
+          "description": "Allow unknown properties",
+          "default": true
+        }
+      },
+      "implementation": "Validates JSONDSL objects against schema definition"
+    },
+    "logic": {
+      "description": "Validates JSONDSL expressions using prepositional logic",
+      "operations": {
+        "satisfiability": {
+          "description": "Checks if formula is satisfiable in model",
+          "implementation": "Checks if there exists a world w in model M such that M,w ⊨ formula"
+        },
+        "validity": {
+          "description": "Checks if formula is valid in model",
+          "implementation": "Checks if for all worlds w in model M, M,w ⊨ formula"
+        },
+        "modelChecking": {
+          "description": "Checks if model satisfies formula at given world",
+          "implementation": "Checks if M,w ⊨ formula for given model M and world w"
+        }
+      },
+      "implementation": "Validates JSONDSL expressions using prepositional logic"
+    }
+  },
+  "semantics": {
+    "trinitarianConsciousness": {
+      "description": "Semantic model for trinitarian consciousness calculus",
+      "components": {
+        "epistemological": {
+          "description": "Knowledge and belief aspect",
+          "stateFunction": "Psi_E(x, y, tau) = L * exp(-((x^2 + y^2) / (2 * sigma^2))) * tau^(-D_E)",
+          "path": "epistemological"
+        },
+        "metaphysical": {
+          "description": "Reality and existence aspect",
+          "stateFunction": "Psi_M(x, y, tau) = L * exp(-((x^2 + y^2) / (2 * sigma^2))) * tau^(-D_M)",
+          "path": "metaphysical"
+        },
+        "ethical": {
+          "description": "Love and consciousness aspect",
+          "stateFunction": "Psi_H(x, y, tau) = L * exp(-((x^2 + y^2) / (2 * sigma^2))) * tau^(-D_H)",
+          "path": "ethical"
+        },
+        "integrative": {
+          "description": "Singular Unity of all aspects",
+          "stateFunction": "Psi_I(x, y, tau) = L * exp(-((x^2 + y^2) / (2 * sigma^2))) * tau^(-D_I)",
+          "path": "integrative"
+        }
+      },
+      "unityCondition": {
+        "formula": "tensorProduct(Psi_E, Psi_M, Psi_H, Psi_I) = 1 + nilpotentElement",
+        "implementation": "Verifies trinitarian unity condition between all aspects"
+      }
+    },
+    "fractalScaling": {
+      "description": "Fractal scaling for geometric structures",
+      "dimensions": {
+        "D_E": "16/9",
+        "D_M": "16/9",
+        "D_H": "16/9",
+        "D_I": "16/9"
+      },
+      "scaling": {
+        "formula": "Psi(tau) = Psi_0 * tau^(-D)",
+        "implementation": "Applies fractal scaling to state functions"
+      }
+    }
+  },
+  "geometries": {
+    "tetractys": {
+      "description": "Tetractys geometry for fractal transport",
+      "levels": 10,
+      "baseSideLength": 2.0,
+      "fractalDimension": "16/9",
+      "implementation": "Computes tetractys geometry properties for transport"
+    },
+    "cliffordTorus": {
+      "description": "4D torus geometry for state functions",
+      "radius": "1.0 / Math.sqrt(2)",
+      "implementation": "Parameterizes states on 4D torus"
+    },
+    "fibrationBundle": {
+      "description": "Fibration bundle for transport paths",
+      "baseSpace": "S^2",
+      "fiberSpace": "S^1",
+      "totalSpace": "S^3",
+      "implementation": "Constructs fibration bundle for transport"
+    }
+  },
+  "parser": {
+    "description": "JSONDSL parser implementation",
+    "phases": {
+      "lexical": {
+        "description": "Lexical analysis of JSONDSL input",
+        "tokens": [
+          "STRING",
+          "NUMBER",
+          "BOOLEAN",
+          "NULL",
+          "OBJECT_START",
+          "OBJECT_END",
+          "ARRAY_START",
+          "ARRAY_END",
+          "COLON",
+          "COMMA",
+          "OPERATOR",
+          "IDENTIFIER",
+          {
+            "COLOR": [
+              "HUE",
+              "VALUE",
+              "CHROMA"
+            ]
+          }
+        ],
+        "implementation": "Performs lexical analysis of JSONDSL input"
+      },
+      "syntactic": {
+        "description": "Syntactic analysis of JSONDSL tokens",
+        "grammar": {
+          "json": "object | array | string | number | boolean | null",
+          "object": "'{' [members] '}'",
+          "members": "pair (',' pair)*",
+          "pair": "string ':' value",
+          "array": "'[' [elements] ']'",
+          "elements": "value (',' value)*",
+          "value": "object | array | string | number | boolean | null | operator",
+          "operator": "identifier '(' [arguments] ')'",
+          "arguments": "value (',' value)*"
+        },
+        "implementation": "Performs syntactic analysis of JSONDSL tokens"
+      },
+      "semantic": {
+        "description": "Semantic analysis of JSONDSL syntax tree",
+        "operations": {
+          "typeChecking": "Checks types of values",
+          "operatorValidation": "Validates operators and their arguments",
+          "referenceResolution": "Resolves references to named entities"
+        },
+        "implementation": "Performs semantic analysis of JSONDSL syntax tree"
+      },
+      "pragmatic": {
+        "description": "Pragmatic analysis of JSONDSL semantic structure",
+        "operations": {
+          "intentionRecognition": "Recognizes input's intentions",
+          "contextualInterpretation": "Interprets expressions in context",
+          "ambiguityResolution": "Resolves ambiguities in expressions"
+        },
+        "implementation": "Performs pragmatic analysis of JSONDSL semantic structure"
+      }
+    },
+    "implementation": "Parses JSONDSL input into internal representation"
+  }
+}

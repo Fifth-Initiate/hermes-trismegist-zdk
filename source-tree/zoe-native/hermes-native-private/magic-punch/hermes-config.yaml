@@ -1,0 +1,6 @@
+# Merge this independent MCP server entry into the existing Hermes profile.
+mcp_servers:
+  magic-punch:
+    command: node
+    args:
+      - /absolute/path/to/magic-punch/mcp.cjs

@@ -1,0 +1,1 @@
+All 36 Table II transitions; 100 independent initial tapes; 8905 steps, 6649 end extensions, 13 halts; exact correspondence.

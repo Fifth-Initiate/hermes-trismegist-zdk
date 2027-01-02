@@ -1,0 +1,41 @@
+{
+  "title": "Monochord Geometry of the Pythagorean Octatonic Comma and the Mihailescu Rigidity Point",
+  "source_pdf": "monochord_pythagorean_comma (1).pdf",
+  "normalized_string": "I=[0,1]",
+  "speaking_length_domain": "Omega=[1/2,1)",
+  "ratios": {
+    "octave_o": "1/2",
+    "fifth_q": "2/3",
+    "whole_tone_t": "8/9",
+    "fourth_p": "3/4",
+    "limma_lambda": "243/256",
+    "pair_eta": "27/32",
+    "octatonic_product_Pi": "3^12/2^20",
+    "closure_CL": "3^12/2^19",
+    "frequency_comma_Cf": "2^19/3^12"
+  },
+  "integers": {
+    "3^12": 531441,
+    "2^19": 524288,
+    "excess_3^12_minus_2^19": 7153
+  },
+  "values": {
+    "closure_CL": 1.0136432647705078,
+    "kappa_log2_CL": 0.019550008653872908,
+    "wolf_W": 1.0136432647705078,
+    "frequency_comma": 0.9865403685451443
+  },
+  "mikhailescu_rigidity": {
+    "unique_solution": "3^2 - 2^3 = 1",
+    "selected_tone": "8/9",
+    "statement": "The tone is the sole adjacent proper-perfect-power element inside the octave-domain (2,3)-family."
+  },
+  "autokernel_use": {
+    "kappa": "phase drift bound for resonant torus recurrence",
+    "closure_CL": "Wolf/comma residual gain",
+    "octatonic_product": "eight-step tone/limma cycle anchor",
+    "tone_limma_pair": "truest-transport melodic meter",
+    "mikhailescu": "arithmetic rigidity point for 3-5-7 / 2-3 transport"
+  },
+  "abstract_excerpt": "The monochord furnishes a geometric foundation for interval ratios through speaking-length proportions on a normalized string segment; the alternating product of tone and limma through four iterations produces an octatonic cycle whose closure discrepancy against the octave equals the Pythagorean comma 3^12/2^19."
+}

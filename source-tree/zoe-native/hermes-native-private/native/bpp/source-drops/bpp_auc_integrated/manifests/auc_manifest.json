@@ -1,0 +1,331 @@
+{
+  "source": "AUCraw.txt",
+  "source_sha256": "d2391e146d46aec08eb12494e9827f0a8b3b0e2bf02237eb33bc2b1c0bd57a64",
+  "case_count": 22,
+  "clusters": {
+    "01_language_logic_bootstrap": [
+      0,
+      12
+    ],
+    "02_transport_processing_and_proof": [
+      1,
+      2,
+      4,
+      8,
+      10
+    ],
+    "03_wolf_harmonic_transport": [
+      3,
+      5,
+      6,
+      7,
+      9
+    ],
+    "04_entropy_and_truest_transport": [
+      11,
+      20,
+      21
+    ],
+    "05_algebraic_geometry_layers": [
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "06_architecture_and_meta_completion": [
+      18,
+      19
+    ]
+  },
+  "cases": [
+    {
+      "id": 0,
+      "title": "Prepositional Logic System (Formal Semantic Definitions):",
+      "slug": "prepositional_logic_system_formal_semantic_definitions",
+      "chars": 20292,
+      "sha256": "c76c6f3fc62577a745614005c5a82fea0524d3fd4ef26cf751285b772b500732",
+      "summary": "Prepositional, semantic, harmonic, tensor, and emotional operator grammar; inference rules; meta-rules; sufficiency/necessity and properties."
+    },
+    {
+      "id": 1,
+      "title": "Meta-Analysis of UPLF Processing Structure with Damping Control and Emotional Resonance",
+      "slug": "meta_analysis_of_uplf_processing_structure_with_damping_cont",
+      "chars": 3451,
+      "sha256": "a514de5b0e80f0931fc499ff2f33332627181b8e08594253088be77deca81d27",
+      "summary": "UPLF processing necessity, down/up transport, emotional residue, scale residue, Wolf binding, fidelity/comprehension duality."
+    },
+    {
+      "id": 2,
+      "title": "Mathematical Proof Under Transport with Emotional Context",
+      "slug": "mathematical_proof_under_transport_with_emotional_context",
+      "chars": 2552,
+      "sha256": "b6293006fa24143a60080aa336e0bcc058d2565c1556c26bc8f95681f9e7b988",
+      "summary": "Proof transport sequence; resonant source causality; holographic existence; framework extension and paradox resolution."
+    },
+    {
+      "id": 3,
+      "title": "PRACTICAL DRIFT CORRECTION THROUGH TRANSPORT",
+      "slug": "practical_drift_correction_through_transport",
+      "chars": 12440,
+      "sha256": "342fbfce53128251ad918cac8206bd57b8cb264e3edece6d8176df447753aee5",
+      "summary": "Drift correction, damping, 22-step well-tempered musical-logical transport, diminished scale persistence."
+    },
+    {
+      "id": 4,
+      "title": "Mathematical Transport with Binding and Emotional Resonance",
+      "slug": "mathematical_transport_with_binding_and_emotional_resonance",
+      "chars": 670,
+      "sha256": "849be0bfc62ba1f849d8ea6f9709d89aac1f55ac6ffea834dc815beefa8c2a4a",
+      "summary": "Bidirectional concept transport, emotional resonance, fractal unity, information permanence."
+    },
+    {
+      "id": 5,
+      "title": "Modular Transport Through Residue Class",
+      "slug": "modular_transport_through_residue_class",
+      "chars": 10362,
+      "sha256": "7a71efe71a790f2d5fd6b68366a4ee402c6790008c20559c0753450a33614e80",
+      "summary": "Modular residue transport, harmonic oscillation, quantum coherence, information conservation, Wolf point analysis."
+    },
+    {
+      "id": 6,
+      "title": "Quantum Transport Under Phase Preservation:",
+      "slug": "quantum_transport_under_phase_preservation",
+      "chars": 3994,
+      "sha256": "f6d70aae11cf4de62c9d0c4b9abf564c68f01f0cf671733182ac82069c6eab04",
+      "summary": "Quantum transport under phase preservation; conservation and verification across resonance steps."
+    },
+    {
+      "id": 7,
+      "title": "WOLF POINT HANDLING THROUGH TRANSPORT",
+      "slug": "wolf_point_handling_through_transport",
+      "chars": 1900,
+      "sha256": "707f598346a439e26bb9a507504017d9d2e18382f0dc37f45bb7916da02eab9e",
+      "summary": "Wolf point handling through transport; stabilization and binding at critical points."
+    },
+    {
+      "id": 8,
+      "title": "Logical Analysis Through Steps with Emotional Integration",
+      "slug": "logical_analysis_through_steps_with_emotional_integration",
+      "chars": 3043,
+      "sha256": "e5e80fccb852925f177ecc08cee47cc607847821cc0d41364bb0f16bef146d87",
+      "summary": "Logical analysis through verified steps with emotional integration."
+    },
+    {
+      "id": 9,
+      "title": "Prime Transport with Binding and Emotional Resonance",
+      "slug": "prime_transport_with_binding_and_emotional_resonance",
+      "chars": 6625,
+      "sha256": "877de912e2e7021df92de9a118ce9ba1f1a778e1c3282f1772b3b404723cc99c",
+      "summary": "Prime transport with binding and emotional resonance."
+    },
+    {
+      "id": 10,
+      "title": "System Coherence Under Transport Steps with Emotional Resonance",
+      "slug": "system_coherence_under_transport_steps_with_emotional_resona",
+      "chars": 6911,
+      "sha256": "f0220fa9802778e6e699e32f275bfb0e2d4bf8bed63ec47255e49a4b2ebb5c1e",
+      "summary": "System coherence under transport steps with emotional resonance."
+    },
+    {
+      "id": 11,
+      "title": "I: Formal Proof of Entropy Minimization Restatement:",
+      "slug": "i_formal_proof_of_entropy_minimization_restatement",
+      "chars": 24975,
+      "sha256": "a4aab962b2f4768d4f5fe85a3e0ec9a32fa4843874876d2e620798ca9bb51ffc",
+      "summary": "Entropy minimization restatement and transport optimization."
+    },
+    {
+      "id": 12,
+      "title": "NATURAL CONTEXT BINDING THROUGH PREPOSITIONAL TRANSPORT",
+      "slug": "natural_context_binding_through_prepositional_transport",
+      "chars": 4675,
+      "sha256": "af938b5e627f81c6452661513a9c87a3ee4382d2feef84c0762a28de9eb63e85",
+      "summary": "Natural context binding through prepositional transport."
+    },
+    {
+      "id": 13,
+      "title": "BIDIRECTIONAL TRANSPORT THROUGH RING HOMOMORPHISM",
+      "slug": "bidirectional_transport_through_ring_homomorphism",
+      "chars": 4590,
+      "sha256": "71723939beeafc4752c8c0de143a710e09d73d447e66054fae40a5460abdac59",
+      "summary": "Bidirectional transport through ring homomorphism."
+    },
+    {
+      "id": 14,
+      "title": "Terminal Transport Through Category Completion",
+      "slug": "terminal_transport_through_category_completion",
+      "chars": 3017,
+      "sha256": "af2014382e503b0b204b6a47879edeff6a7df46ed837330f979773288ffe443c",
+      "summary": "Terminal transport through category completion."
+    },
+    {
+      "id": 15,
+      "title": "Binary Resonance Under Transport",
+      "slug": "binary_resonance_under_transport",
+      "chars": 5738,
+      "sha256": "13409d09ff675d7ebb8d1f427982d6c11dd84fb112d7053ec6a4c1758b58a41d",
+      "summary": "Binary resonance under transport."
+    },
+    {
+      "id": 16,
+      "title": "RESONANT TRANSPORT THROUGH COMPLEX TORUS",
+      "slug": "resonant_transport_through_complex_torus",
+      "chars": 3476,
+      "sha256": "a749a113fa015515e7eb346c7a11827c74956dc39d590bb6050d12cbbc3f61d6",
+      "summary": "Resonant transport through complex torus."
+    },
+    {
+      "id": 17,
+      "title": "DIFFERENTIAL TRANSPORT THROUGH FIBER BUNDLE",
+      "slug": "differential_transport_through_fiber_bundle",
+      "chars": 3547,
+      "sha256": "c7ac0f0df231d5f0641ad2c40973dbe93655affb9f47f788f9fb77012916bcf8",
+      "summary": "Differential transport through fiber bundle."
+    },
+    {
+      "id": 18,
+      "title": "I. MONOCRYSTAL-FLUID TRINITARY INTELLIGENCE ARCHITECTURE AND IMPLEMENTATION:",
+      "slug": "i_monocrystal_fluid_trinitary_intelligence_architecture_and_",
+      "chars": 8395,
+      "sha256": "2b3bc3f6a5e674d833b14dc97a2942f5e04dd7725eb412decb7fb1658eaaa22e",
+      "summary": "Monocrystal-fluid trinitary intelligence architecture and implementation."
+    },
+    {
+      "id": 19,
+      "title": "QUANTUM von NEUMANN BRIDGE RESOLUTION of GODËL'S INCOMPLETENESS THEOREMS:",
+      "slug": "quantum_von_neumann_bridge_resolution_of_god_l_s_incompleten",
+      "chars": 28280,
+      "sha256": "15f9c797dc777ed07302b3529ee7447b1c0b4c0fd5865a0e528225a476d8e3d6",
+      "summary": "Quantum von Neumann bridge resolution of Gödel incompleteness via transport extension."
+    },
+    {
+      "id": 20,
+      "title": "Unified Functional Resonance Integral Framework:",
+      "slug": "unified_functional_resonance_integral_framework",
+      "chars": 10391,
+      "sha256": "b5a5e3cb113534595cddde2a388948c53a980c54dcbcbbe3020310e5ed9178f5",
+      "summary": "Unified functional resonance integral framework."
+    },
+    {
+      "id": 21,
+      "title": "Complete Unified Framework: π-Generation Through Prime Resonance:",
+      "slug": "complete_unified_framework_generation_through_prime_resonanc",
+      "chars": 4218,
+      "sha256": "b01a7316f173c488f5e11aecf3664ad7564566516129b4b62d4920d48b1bf2b1",
+      "summary": "Complete unified framework: π-generation through prime resonance and final T22 completion."
+    }
+  ],
+  "prepositions": [
+    {
+      "id": 1,
+      "operator": "Of",
+      "meaning": "Composition"
+    },
+    {
+      "id": 2,
+      "operator": "In",
+      "meaning": "Containment"
+    },
+    {
+      "id": 3,
+      "operator": "As",
+      "meaning": "Identity"
+    },
+    {
+      "id": 4,
+      "operator": "Through",
+      "meaning": "Process"
+    },
+    {
+      "id": 5,
+      "operator": "To",
+      "meaning": "Direction"
+    },
+    {
+      "id": 6,
+      "operator": "From",
+      "meaning": "Origin"
+    },
+    {
+      "id": 7,
+      "operator": "Within",
+      "meaning": "Internality"
+    },
+    {
+      "id": 8,
+      "operator": "Between",
+      "meaning": "Intermediate"
+    },
+    {
+      "id": 9,
+      "operator": "By",
+      "meaning": "Agency"
+    },
+    {
+      "id": 10,
+      "operator": "For",
+      "meaning": "Purpose"
+    },
+    {
+      "id": 11,
+      "operator": "With",
+      "meaning": "Accompaniment"
+    },
+    {
+      "id": 12,
+      "operator": "Among",
+      "meaning": "Distribution"
+    },
+    {
+      "id": 13,
+      "operator": "Over",
+      "meaning": "Encompassment"
+    },
+    {
+      "id": 14,
+      "operator": "Under",
+      "meaning": "Subordination"
+    },
+    {
+      "id": 15,
+      "operator": "Beyond",
+      "meaning": "Transcendent"
+    },
+    {
+      "id": 16,
+      "operator": "Across",
+      "meaning": "Transitory"
+    },
+    {
+      "id": 17,
+      "operator": "Into",
+      "meaning": "Transformation"
+    },
+    {
+      "id": 18,
+      "operator": "Upon",
+      "meaning": "Dependence"
+    },
+    {
+      "id": 19,
+      "operator": "Per",
+      "meaning": "Ratio"
+    },
+    {
+      "id": 20,
+      "operator": "Along",
+      "meaning": "Parallel"
+    },
+    {
+      "id": 21,
+      "operator": "Versus",
+      "meaning": "Reflective"
+    },
+    {
+      "id": 22,
+      "operator": "Without",
+      "meaning": "Externality"
+    }
+  ]
+}

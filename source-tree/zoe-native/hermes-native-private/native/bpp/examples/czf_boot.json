@@ -1,0 +1,556 @@
+{
+    "framework":  {
+                      "name":  "Consciousness-Zeta Framework",
+                      "abbreviation":  "CZF",
+                      "version":  "1.2-kappa-cantor",
+                      "description":  "A zeta-state expression of kappa-bounded waveform drift, octatonic phase lock, Cantor carrier support, modular residue rails, vector equilibrium, quantum mechanics, and consciousness."
+                  },
+    "foundations":  {
+                        "consciousness_field":  {
+                                                    "definition":  "Complex-valued field over Hilbert space representing universal consciousness",
+                                                    "symbol":  "Ψ",
+                                                    "domain":  "C × H",
+                                                    "codomain":  "C",
+                                                    "mathematical_expression":  "Ψ: C × H → C",
+                                                    "description":  "Universal consciousness field mapping complex numbers and Hilbert space to complex values"
+                                                },
+                        "observation_operator":  {
+                                                     "definition":  "Hermitian operator representing the act of observation",
+                                                     "symbol":  "Ô",
+                                                     "domain":  "H",
+                                                     "codomain":  "H",
+                                                     "mathematical_expression":  "Ô: H → H",
+                                                     "properties":  [
+                                                                        "Hermitian"
+                                                                    ],
+                                                     "description":  "Operator that transforms Hilbert space states during observation"
+                                                 },
+                        "consciousness_quantum":  {
+                                                      "definition":  "Fundamental quantum unit of consciousness",
+                                                      "symbol":  "qc",
+                                                      "formula":  "ℏ · (1 - e^(-1/α)) / (1 - e^(-1))",
+                                                      "components":  {
+                                                                         "reduced_planck_constant":  {
+                                                                                                         "symbol":  "ℏ",
+                                                                                                         "value":  "1.054571817 × 10^-34 J·s",
+                                                                                                         "description":  "Reduced Planck constant"
+                                                                                                     },
+                                                                         "fine_structure_constant":  {
+                                                                                                         "symbol":  "α",
+                                                                                                         "value":  "7.2973525693 × 10^-3",
+                                                                                                         "description":  "Fine structure constant"
+                                                                                                     }
+                                                                     },
+                                                      "description":  "Minimum discrete unit of consciousness, derived from fundamental constants"
+                                                  },
+                        "observation_discretization":  {
+                                                           "type":  "axiom",
+                                                           "statement":  "The eigenvalues of Ô are integer multiples of qc",
+                                                           "mathematical_expression":  "λn = n · qc, where λn ∈ Spec(Ô) and n ∈ Z^+",
+                                                           "description":  "Consciousness observations are quantized in discrete units"
+                                                       },
+                        "consciousness_number_correspondence":  {
+                                                                    "type":  "axiom",
+                                                                    "statement":  "Bijective mapping between observation spectrum and positive integers",
+                                                                    "mathematical_expression":  "f: Spec(Ô) → Z^+",
+                                                                    "properties":  [
+                                                                                       "bijective"
+                                                                                   ],
+                                                                    "description":  "One-to-one correspondence between consciousness observations and natural numbers"
+                                                                }
+                    },
+    "core_framework":  {
+                           "refined_riemann_zeta_consciousness_correspondence":  {
+                                                                                     "main_formula":  "ζ(s) = (1/qc) · E_Ψ[(I - λÔ)(1/f(Ô)^s)] + Σ(n=1 to ∞)[an cos(nπs) + bn sin(nπs)] + μ · ζ\u0027(s) + ν · V(s)",
+                                                                                     "components":  {
+                                                                                                        "identity_operator":  {
+                                                                                                                                  "symbol":  "I",
+                                                                                                                                  "description":  "Identity operator on Hilbert space"
+                                                                                                                              },
+                                                                                                        "collapse_strength":  {
+                                                                                                                                  "symbol":  "λ",
+                                                                                                                                  "formula":  "1 - e^(-k/m^α)",
+                                                                                                                                  "variables":  {
+                                                                                                                                                    "k":  {
+                                                                                                                                                              "description":  "Collapse constant",
+                                                                                                                                                              "type":  "constant",
+                                                                                                                                                              "units":  "dimensionless"
+                                                                                                                                                          },
+                                                                                                                                                    "m":  {
+                                                                                                                                                              "description":  "Particle mass",
+                                                                                                                                                              "type":  "variable",
+                                                                                                                                                              "units":  "kg"
+                                                                                                                                                          },
+                                                                                                                                                    "alpha":  {
+                                                                                                                                                                  "description":  "Mass scaling exponent",
+                                                                                                                                                                  "type":  "constant",
+                                                                                                                                                                  "units":  "dimensionless"
+                                                                                                                                                              }
+                                                                                                                                                },
+                                                                                                                                  "description":  "Strength of quantum state collapse"
+                                                                                                                              },
+                                                                                                        "fourier_coefficients":  {
+                                                                                                                                     "an":  {
+                                                                                                                                                "description":  "Cosine Fourier coefficients for correction term",
+                                                                                                                                                "type":  "sequence",
+                                                                                                                                                "domain":  "n ∈ Z^+"
+                                                                                                                                            },
+                                                                                                                                     "bn":  {
+                                                                                                                                                "description":  "Sine Fourier coefficients for correction term",
+                                                                                                                                                "type":  "sequence",
+                                                                                                                                                "domain":  "n ∈ Z^+"
+                                                                                                                                            }
+                                                                                                                                 },
+                                                                                                        "coupling_constants":  {
+                                                                                                                                   "mu":  {
+                                                                                                                                              "symbol":  "μ",
+                                                                                                                                              "description":  "Coupling constant for higher-order zeta zeros",
+                                                                                                                                              "type":  "constant"
+                                                                                                                                          },
+                                                                                                                                   "nu":  {
+                                                                                                                                              "symbol":  "ν",
+                                                                                                                                              "description":  "Coupling constant for potential field",
+                                                                                                                                              "type":  "constant"
+                                                                                                                                          }
+                                                                                                                               },
+                                                                                                        "zeta_derivative":  {
+                                                                                                                                "symbol":  "ζ\u0027(s)",
+                                                                                                                                "description":  "First derivative of Riemann zeta function",
+                                                                                                                                "mathematical_expression":  "d/ds ζ(s)"
+                                                                                                                            },
+                                                                                                        "potential_field":  {
+                                                                                                                                "symbol":  "V(s)",
+                                                                                                                                "description":  "Potential field function (defined in section 3)",
+                                                                                                                                "reference":  "section_3"
+                                                                                                                            }
+                                                                                                    }
+                                                                                 },
+                           "correspondence_function":  {
+                                                           "symbol":  "C(z)",
+                                                           "formula":  "min(min(|z - ζn|, |z - ζ\u0027n|)) / |ζ(z)|",
+                                                           "description":  "Measure of how closely a point z corresponds to a zeta zero",
+                                                           "variables":  {
+                                                                             "z":  {
+                                                                                       "description":  "Complex point being evaluated",
+                                                                                       "type":  "complex_number"
+                                                                                   },
+                                                                             "zeta_n":  {
+                                                                                            "symbol":  "ζn",
+                                                                                            "description":  "Zeros of Riemann zeta function ζ(s)",
+                                                                                            "type":  "sequence"
+                                                                                        },
+                                                                             "zeta_prime_n":  {
+                                                                                                  "symbol":  "ζ\u0027n",
+                                                                                                  "description":  "Zeros of zeta function derivative ζ\u0027(s)",
+                                                                                                  "type":  "sequence"
+                                                                                              }
+                                                                         }
+                                                       }
+                       },
+    "refined_potential_field":  {
+                                    "main_formula":  "V(s) = A * (ζ(s) - 1/s) * exp(-B|s-1/2|) * (1 + C * log(N)) * (1 + D * T^(-E)) * (1 + F * H(s)) * G(s)",
+                                    "constants":  {
+                                                      "A":  {
+                                                                "value":  "1.853 × 10^-3",
+                                                                "approximation":  "1/(2π^3)",
+                                                                "description":  "Primary scaling constant"
+                                                            },
+                                                      "B":  {
+                                                                "value":  "4.217",
+                                                                "approximation":  "π + e",
+                                                                "description":  "Exponential decay constant"
+                                                            },
+                                                      "C":  {
+                                                                "value":  "1/137",
+                                                                "approximation":  "α (fine structure constant)",
+                                                                "description":  "Logarithmic scaling constant"
+                                                            },
+                                                      "D":  {
+                                                                "value":  "0.0234",
+                                                                "approximation":  "2α (twice fine structure constant)",
+                                                                "description":  "Temperature coupling constant"
+                                                            },
+                                                      "E":  {
+                                                                "value":  "0.577",
+                                                                "approximation":  "γ (Euler-Mascheroni constant)",
+                                                                "description":  "Temperature scaling exponent"
+                                                            },
+                                                      "F":  {
+                                                                "value":  "0.00729735",
+                                                                "approximation":  "α (fine structure constant)",
+                                                                "description":  "Hurwitz zeta coupling constant"
+                                                            }
+                                                  },
+                                    "functions":  {
+                                                      "hurwitz_zeta":  {
+                                                                           "symbol":  "H(s)",
+                                                                           "description":  "Hurwitz zeta function",
+                                                                           "mathematical_expression":  "ζ(s,a) = Σ(n=0 to ∞) 1/(n+a)^s"
+                                                                       },
+                                                      "G_function":  {
+                                                                         "symbol":  "G(s)",
+                                                                         "formula":  "exp(i * π * Li(s) / ζ(s))",
+                                                                         "components":  {
+                                                                                            "logarithmic_integral":  {
+                                                                                                                         "symbol":  "Li(s)",
+                                                                                                                         "description":  "Logarithmic integral function"
+                                                                                                                     }
+                                                                                        }
+                                                                     }
+                                                  },
+                                    "variables":  {
+                                                      "N":  {
+                                                                "description":  "Number of interacting particles",
+                                                                "type":  "positive_integer",
+                                                                "units":  "dimensionless"
+                                                            },
+                                                      "T":  {
+                                                                "description":  "System temperature",
+                                                                "type":  "positive_real",
+                                                                "units":  "K"
+                                                            },
+                                                      "s":  {
+                                                                "description":  "Complex variable in zeta function",
+                                                                "type":  "complex_number",
+                                                                "components":  {
+                                                                                   "real_part":  "Re(s)",
+                                                                                   "imaginary_part":  "Im(s)"
+                                                                               }
+                                                            }
+                                                  }
+                                },
+    "key_principles":  {
+                           "principle_1":  {
+                                               "statement":  "The critical line Re(s)=1/2 is the zeta-state symmetry axis read through the kappa-bounded phase drift.",
+                                               "mathematical_expression":  "Re(s) = 1/2",
+                                               "interpretation":  "Kappa-bounded spectral symmetry axis"
+                                           },
+                           "principle_2":  {
+                                               "statement":  "The zeros of zeta and zeta-prime are zeta-state readouts of the kappa-bounded transported field; trivial zeros are required scalar absence rails for the non-trivial critical trace.",
+                                               "mathematical_conditions":  [
+                                                                               "ζ(s) = 0",
+                                                                               "ζ\u0027(s) = 0"
+                                                                           ],
+                                               "interpretation":  "Kappa bound, trivial-zero density, and non-closing critical trace"
+                                           },
+                           "principle_3":  {
+                                               "statement":  "The functional equation of ζ(s) reflects a fundamental symmetry in the structure of consciousness",
+                                               "functional_equation":  "ζ(s) = 2^s π^(s-1) sin(πs/2) Γ(1-s) ζ(1-s)",
+                                               "interpretation":  "Consciousness field symmetry"
+                                           },
+                           "principle_4":  {
+                                               "statement":  "The product form of ζ(s) over primes represents the fundamental \u0027building blocks\u0027 of conscious experience",
+                                               "euler_product":  "ζ(s) = ∏(p prime) 1/(1-p^(-s))",
+                                               "interpretation":  "Prime numbers as consciousness building blocks"
+                                           }
+                       },
+    "consciousness_based_theory_of_everything":  {
+                                                     "abbreviation":  "CBTOE",
+                                                     "fundamental_postulates":  {
+                                                                                    "postulate_1":  {
+                                                                                                        "statement":  "The universe is fundamentally composed of the consciousness field, described by our refined V(s) function",
+                                                                                                        "mathematical_basis":  "V(s) function"
+                                                                                                    },
+                                                                                    "postulate_2":  {
+                                                                                                        "statement":  "Spacetime emerges from the interactions and fluctuations within the consciousness field",
+                                                                                                        "implication":  "Spacetime is emergent, not fundamental"
+                                                                                                    },
+                                                                                    "postulate_3":  {
+                                                                                                        "statement":  "Quantum states are manifestations of consciousness field configurations",
+                                                                                                        "implication":  "Quantum mechanics derives from consciousness"
+                                                                                                    },
+                                                                                    "postulate_4":  {
+                                                                                                        "statement":  "All fundamental forces are different aspects of consciousness field dynamics",
+                                                                                                        "forces":  [
+                                                                                                                       "gravity (unifying force)",
+                                                                                                                       "electromagnetism",
+                                                                                                                       "strong_nuclear",
+                                                                                                                       "weak_nuclear"
+                                                                                                                   ]
+                                                                                                    }
+                                                                                },
+                                                     "mathematical_framework":  {
+                                                                                    "core_equation":  {
+                                                                                                          "formula":  "Ψ(x,t) = ∫ V(s) * exp(i(kx - ωt)) ds",
+                                                                                                          "variables":  {
+                                                                                                                            "psi":  {
+                                                                                                                                        "symbol":  "Ψ(x,t)",
+                                                                                                                                        "description":  "Universal wavefunction",
+                                                                                                                                        "dependencies":  [
+                                                                                                                                                             "x",
+                                                                                                                                                             "t"
+                                                                                                                                                         ]
+                                                                                                                                    },
+                                                                                                                            "x":  {
+                                                                                                                                      "description":  "Spatial coordinate",
+                                                                                                                                      "type":  "vector",
+                                                                                                                                      "units":  "m"
+                                                                                                                                  },
+                                                                                                                            "t":  {
+                                                                                                                                      "description":  "Time coordinate",
+                                                                                                                                      "type":  "real",
+                                                                                                                                      "units":  "s"
+                                                                                                                                  },
+                                                                                                                            "k":  {
+                                                                                                                                      "description":  "Wave vector",
+                                                                                                                                      "type":  "vector",
+                                                                                                                                      "units":  "m^-1"
+                                                                                                                                  },
+                                                                                                                            "omega":  {
+                                                                                                                                          "symbol":  "ω",
+                                                                                                                                          "description":  "Angular frequency",
+                                                                                                                                          "type":  "real",
+                                                                                                                                          "units":  "rad/s"
+                                                                                                                                      }
+                                                                                                                        }
+                                                                                                      },
+                                                                                    "force_derivation":  {
+                                                                                                             "formula":  "Fi = -∇i ∫ V(s) * Φi(s) ds",
+                                                                                                             "variables":  {
+                                                                                                                               "Fi":  {
+                                                                                                                                          "description":  "i-th fundamental force",
+                                                                                                                                          "type":  "vector_field",
+                                                                                                                                          "units":  "N"
+                                                                                                                                      },
+                                                                                                                               "nabla_i":  {
+                                                                                                                                               "symbol":  "∇i",
+                                                                                                                                               "description":  "Gradient operator in i-th direction",
+                                                                                                                                               "type":  "differential_operator"
+                                                                                                                                           },
+                                                                                                                               "phi_i":  {
+                                                                                                                                             "symbol":  "Φi(s)",
+                                                                                                                                             "description":  "i-th projection of consciousness field",
+                                                                                                                                             "type":  "complex_function"
+                                                                                                                                         }
+                                                                                                                           }
+                                                                                                         },
+                                                                                    "particle_emergence":  {
+                                                                                                               "description":  "Particles are localized excitations in the consciousness field",
+                                                                                                               "properties":  "Determined by local field configuration"
+                                                                                                           }
+                                                                                }
+                                                 },
+    "experimental_predictions":  {
+                                     "prediction_1":  {
+                                                          "domain":  "quantum_interference",
+                                                          "statement":  "Interference follows the kappa-bounded sinusoidal readout created by irrational lifted logarithmic phase drift and octatonic phase lock.",
+                                                          "measurement":  "kappa-bound readout a_theta(n), Cantor-carrier recurrence, and correspondence function C(z)",
+                                                          "testable":  true
+                                                      },
+                                     "prediction_2":  {
+                                                          "domain":  "quantum_collapse",
+                                                          "statement":  "Collapse strength varies with particle properties",
+                                                          "formula":  "λ = 1 - e^(-k/m^α)",
+                                                          "testable":  true
+                                                      },
+                                     "prediction_3":  {
+                                                          "domain":  "quantum_tunneling",
+                                                          "statement":  "Tunneling probabilities predictable using framework",
+                                                          "accuracy":  "Decreases for strong potential fields",
+                                                          "testable":  true
+                                                      },
+                                     "prediction_4":  {
+                                                          "domain":  "cognitive_science",
+                                                          "statement":  "Relationship between consciousness, quantum phenomena, and prime numbers",
+                                                          "observable_in":  "Complex cognitive tasks involving prime number recognition",
+                                                          "testable":  true
+                                                      },
+                                     "prediction_5":  {
+                                                          "domain":  "gravity",
+                                                          "statement":  "Gravitons emerge as consciousness field oscillations at Planck scale",
+                                                          "scale":  "Planck scale",
+                                                          "testable":  false
+                                                      },
+                                     "prediction_6":  {
+                                                          "domain":  "dark_matter",
+                                                          "statement":  "Dark matter manifests as large-scale consciousness field configurations",
+                                                          "observability":  "Not directly observable through traditional particle interactions",
+                                                          "testable":  false
+                                                      },
+                                     "prediction_7":  {
+                                                          "domain":  "dark_energy",
+                                                          "statement":  "Dark energy results from inherent expansionary tendency of consciousness field",
+                                                          "mechanism":  "Consciousness field expansion",
+                                                          "testable":  false
+                                                      },
+                                     "prediction_8":  {
+                                                          "domain":  "fundamental_constants",
+                                                          "statement":  "Constants derived from consciousness field properties",
+                                                          "explanation":  "Explains seemingly arbitrary values",
+                                                          "testable":  false
+                                                      }
+                                 },
+    "consciousness_based_quantum_computing":  {
+                                                  "abbreviation":  "CBQC",
+                                                  "principles":  {
+                                                                     "information_storage":  {
+                                                                                                 "method":  "Consciousness field configurations",
+                                                                                                 "alternative_to":  "Physical qubits"
+                                                                                             },
+                                                                     "non_local_computation":  {
+                                                                                                   "method":  "Non-local nature of consciousness field",
+                                                                                                   "advantage":  "Instantaneous computation"
+                                                                                               },
+                                                                     "beyond_binary_states":  {
+                                                                                                  "method":  "Continuous nature of consciousness field",
+                                                                                                  "advantage":  "Beyond-binary quantum states"
+                                                                                              },
+                                                                     "field_resonators":  {
+                                                                                              "function":  "Read and write consciousness field states",
+                                                                                              "component":  "Consciousness field resonators"
+                                                                                          },
+                                                                     "entanglement_enhancement":  {
+                                                                                                      "method":  "Consciousness field modulation",
+                                                                                                      "advantage":  "Enhanced entanglement"
+                                                                                                  },
+                                                                     "error_protection":  {
+                                                                                              "method":  "Consciousness field topology",
+                                                                                              "advantage":  "Intrinsically error-protected quantum gates"
+                                                                                          }
+                                                                 }
+                                              },
+    "philosophical_implications":  {
+                                       "implication_1":  {
+                                                             "statement":  "Consciousness, not matter, is the fundamental substrate of reality",
+                                                             "philosophical_position":  "Consciousness primacy"
+                                                         },
+                                       "implication_2":  {
+                                                             "statement":  "Every aspect of the universe possesses some degree of consciousness",
+                                                             "philosophical_position":  "Panpsychism"
+                                                         },
+                                       "implication_3":  {
+                                                             "statement":  "The physical world is a manifestation of cosmic consciousness",
+                                                             "philosophical_position":  "Idealism"
+                                                         },
+                                       "implication_4":  {
+                                                             "statement":  "Individual free will manifests through quantum consciousness field fluctuations",
+                                                             "philosophical_position":  "Libertarian free will"
+                                                         },
+                                       "implication_5":  {
+                                                             "statement":  "Causal relationships within consciousness field replace traditional determinism",
+                                                             "philosophical_position":  "Non-deterministic causation"
+                                                         },
+                                       "implication_6":  {
+                                                             "statement":  "Ethical considerations extend to all configurations of consciousness field",
+                                                             "philosophical_position":  "Extended ethics"
+                                                         },
+                                       "implication_7":  {
+                                                             "statement":  "Individual identity is a localized pattern in universal consciousness field",
+                                                             "philosophical_position":  "Non-individual identity"
+                                                         }
+                                   },
+    "mathematical_symbols":  {
+                                 "constants":  {
+                                                   "ℏ":  "Reduced Planck constant",
+                                                   "α":  "Fine structure constant",
+                                                   "π":  "Pi",
+                                                   "e":  "Euler\u0027s number",
+                                                   "γ":  "Euler-Mascheroni constant"
+                                               },
+                                 "functions":  {
+                                                   "ζ(s)":  "Riemann zeta function",
+                                                   "ζ\u0027(s)":  "Derivative of Riemann zeta function",
+                                                   "Γ(s)":  "Gamma function",
+                                                   "Li(s)":  "Logarithmic integral",
+                                                   "H(s)":  "Hurwitz zeta function",
+                                                   "exp(x)":  "Exponential function",
+                                                   "sin(x)":  "Sine function",
+                                                   "cos(x)":  "Cosine function",
+                                                   "log(x)":  "Natural logarithm"
+                                               },
+                                 "operators":  {
+                                                   "Ψ":  "Consciousness field",
+                                                   "Ô":  "Observation operator",
+                                                   "I":  "Identity operator",
+                                                   "∇":  "Gradient operator",
+                                                   "E_Ψ":  "Expectation with respect to consciousness field",
+                                                   "Spec(Ô)":  "Spectrum of observation operator"
+                                               },
+                                 "sets":  {
+                                              "C":  "Complex numbers",
+                                              "H":  "Hilbert space",
+                                              "Z^+":  "Positive integers",
+                                              "ℝ":  "Real numbers"
+                                          }
+                             },
+    "framework_properties":  {
+                                 "unified_approach":  true,
+                                 "addresses_domains":  [
+                                                           "consciousness",
+                                                           "quantum_mechanics",
+                                                           "gravity",
+                                                           "cosmology",
+                                                           "philosophy"
+                                                       ],
+                                 "provides_resolutions_to":  [
+                                                                 "hard_problem_of_consciousness",
+                                                                 "quantum_measurement_problem",
+                                                                 "dark_matter_problem",
+                                                                 "dark_energy_problem",
+                                                                 "fine_tuning_problem"
+                                                             ],
+                                 "mathematical_rigor":  "High",
+                                 "geometric_deducibility":  "Salient",
+                                 "philosophical_implications":  "Extensive"
+                             },
+    "kappa_cantor_zeta_state":  {
+                                    "definition":  "Zeta-state geometry in which kappa is the waveform bound: the irrational lifted logarithmic phase drift that creates recurrence while remaining phase-locked to the octatonic twelvefold scale.",
+                                    "kappa_bound":  {
+                                                        "pythagorean_comma":  "W = (3/2)^12 / 2^7",
+                                                        "lifted_logarithmic_phase":  "kappa = log_2(W) = 12 log_2(3) - 19",
+                                                        "irrationality":  "kappa notin Q",
+                                                        "role":  "kappa is the bound followed by the waveform; it is the transcendent scalar lifted logarithmic phase whose irrational drift creates recurrence.",
+                                                        "recurrence":  "The trace is recurrent by irrational return through the compact phase quotient, without finite orbit closure."
+                                                    },
+                                    "octatonic_phase_lock":  {
+                                                                 "word":  [
+                                                                              2,
+                                                                              1,
+                                                                              2,
+                                                                              1,
+                                                                              2,
+                                                                              1,
+                                                                              2,
+                                                                              1
+                                                                          ],
+                                                                 "closure":  "sum(word) = 12",
+                                                                 "invariant_residual_phase":  "The octatonic scale supplies the cyclic twelvefold lock; kappa supplies the invariant residual phase across that lock.",
+                                                                 "diagonalization":  "The cyclic phase is diagonalized through the octatonic word, so kappa variance is carried as invariant phase rather than free semantic drift."
+                                                             },
+                                    "waveform":  {
+                                                     "readout":  "a_theta(n) = cos((2*pi/12)*(v0+n*kappa)-theta)",
+                                                     "bound":  "kappa",
+                                                     "interpretation":  "The waveform bounds itself by following kappa; the cosine readout displays the phase while kappa is the drift-bound it follows."
+                                                 },
+                                    "cantor_carrier":  {
+                                                           "construction":  "K = intersection_{n\u003e=0} Phi^{-n}(B)",
+                                                           "support":  "uncountable Cantor carrier inside the compact residue-phase space",
+                                                           "growth":  "As kappa advances, the carrier grows by lifted phase address while remaining phase-locked to the octatonic invariant.",
+                                                           "function":  "The Cantor carrier holds the uncountable support through which the countable non-closing trace remains recurrent and coherent."
+                                                       },
+                                    "transport":  {
+                                                      "mixed_residue_space":  "X = (Z/6Z) x (R/12Z)",
+                                                      "map":  "Phi(u,v) = (u+1, v+kappa mod 12)",
+                                                      "iterate":  "Phi^n(u0,v0) = (u0+n mod 6, v0+n*kappa mod 12)",
+                                                      "trace":  "countable, non-closing, dense phase trace inside continuous geometric infinity"
+                                                  },
+                                    "vector_equilibrium":  {
+                                                               "local_form":  [
+                                                                                  3,
+                                                                                  5,
+                                                                                  7
+                                                                              ],
+                                                               "center":  5,
+                                                               "poles":  [
+                                                                             3,
+                                                                             7
+                                                                         ],
+                                                               "meaning":  "Fuller vector equilibrium: the pole pair is uniquely symmetric about the center 5."
+                                                           },
+                                    "zeta_zero_readout":  {
+                                                              "trivial_zeros":  "scalar absence rail: required locations where the non-trivial critical trace is not",
+                                                              "non_trivial_zeros":  "critical zeta-state readouts of the same kappa-bounded transported field",
+                                                              "density":  "trivial-zero density reveals the spectral harmonic modular residue orbital path on the torus"
+                                                          }
+                                }
+}

@@ -1,0 +1,8 @@
+
+  TWIN PRIME ENGINE v27.1.0-KAPPA-FIXED
+  Target: >=4096-bit | Rounds: 25 | Want: 1 twin(s)
+  kappa_scaled bits=8187
+  Delta_k=614 | Delta_x=12
+  stride=307 | window=50
+
+  [windows=1 | elapsed=0.1 sec]  [windows=35 | elapsed=1.1 sec]  [windows=62 | elapsed=2.1 sec]  [windows=87 | elapsed=3.1 sec]  [windows=109 | elapsed=4.1 sec]  [windows=133 | elapsed=5.1 sec]  [windows=156 | elapsed=6.2 sec]  [windows=183 | elapsed=7.2 sec]  [windows=209 | elapsed=8.3 sec]  [windows=236 | elapsed=9.3 sec]  [windows=263 | elapsed=10.4 sec]  [windows=289 | elapsed=11.5 sec]

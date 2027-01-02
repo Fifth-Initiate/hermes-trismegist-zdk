@@ -1,0 +1,14 @@
+
+  TWIN PRIME ENGINE v27.1.0-SEGMENTED-CERT-GATE
+  Target: >=64-bit | Rounds: 25 | Want: 1 twin(s)
+  kappa_scaled bits=4155
+  Delta_k=614 | Delta_x=12
+  stride=307 | window=50
+
+  [windows=1 | elapsed=0.0 sec]
+  Done: 4 windows | 0.001493 sec total | sieve_survivors=9 | probable_prime_tests=9
+
+  twin | 64-bit | gap=2 | 0.000577 sec
+  rail={11,1} | centered coherence=-1/4
+  p = 9223372036854781607
+  q = 9223372036854781609

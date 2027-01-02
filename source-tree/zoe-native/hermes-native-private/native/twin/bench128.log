@@ -1,0 +1,14 @@
+
+  TWIN PRIME ENGINE v27.1.0-KAPPA-FIXED
+  Target: >=128-bit | Rounds: 25 | Want: 1 twin(s)
+  kappa_scaled bits=4219
+  Delta_k=614 | Delta_x=12
+  stride=307 | window=50
+
+
+  Done: 1 windows | 0.001131 sec total
+
+  twin | 128-bit | gap=2 | 0.000191 sec
+  rail={5,7} | centered coherence=-1/4
+  p = 170141183460469231731687303715884106721
+  q = 170141183460469231731687303715884106723

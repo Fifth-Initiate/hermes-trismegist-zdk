@@ -1,0 +1,7 @@
+Actual AIAgent loop against the original Hermes loopback streaming provider fixture; two-character input chunks, registered output transform with hold_stream=True.
+"I'll answer directly. 42" '42' []
+"I'll answer directly: 42" '42' []
+"I'll give you the result, not another preamble. 42" '42' []
+'Can I contact Nous on your behalf?' 'Can I contact Nous on your behalf?' []
+'I will not send a message without approval.' 'I will not send a message without approval.' []
+All five stream/interim callback collections empty. Six existing installer/source tests passed.

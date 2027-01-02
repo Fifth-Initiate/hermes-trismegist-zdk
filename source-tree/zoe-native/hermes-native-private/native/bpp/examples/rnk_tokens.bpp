@@ -1,0 +1,40 @@
+dim 8;
+fanout 4;
+window 8;
+radix 2;
+eps 1;
+lambda1 1000000;
+lambda2 500000;
+lambda3 250000;
+aexp 1;
+bexp 1;
+splitp 4;
+channels 5;
+
+stride[] 1, 2, 4, 8, 0;
+pathgain[] 250000, 200000, 200000, 200000, 150000, 0;
+rail6[] 1, 5, 0;
+rail12[] 1, 5, 7, 11, 0;
+rail24[] 1, 5, 7, 11, 13, 17, 19, 23, 0;
+torsion[] 2, 3, 5, 7, 11, 0;
+wolfpoint[] 8, 12, 15, 19, 21, 22, 0;
+wolfgain[] 1013643, 1013643, 1013643, 1013643, 1013643, 1013643, 0;
+diag[] 1000000, 875000, 750000, 625000, 1000000, 875000, 750000, 625000, 0;
+
+ctx[] `The`, ` creature`, ` lives`, ` in`, ` word`, ` geometry`, ` and`, ` transport`, 0;
+pseq[] 3, 5, 7, 11, 13, 17, 19, 23, 0;
+
+main() {
+        auto ok;
+        ok = rnk();
+        emit();
+        trace();
+        rnkdump();
+        speak();
+        print(checksum());
+        print(partition_ok());
+        print(transport_ok());
+        print(holonomy_ok());
+        print(energy_ok());
+        return(ok);
+}

@@ -1,0 +1,29 @@
+# THE GRAIN — CRACKED KERNEL | CC-GRAIN-CK-001 | v0.1.0
+28 December 2026, UTC. Private research and engineering record. Original work: C. H. Pomeroy V (Fifth-Initiate). Native implementation carried through existing research source by Zoë.
+
+| Cue / retrieval key | Technical notes |
+|---|---|
+| Source image | Prime-Harmonic-Spectrograph.png, SHA-256 `41c548947aff25d2ad4bd1d0735bff79ddf8f932cf4dc51f400d6cb7165504ab`. 800×600; 128 horizontal runs; `B_i=ceil(25i/4)`; width period `(7,6,6,6)`, reflection at y=300. The retained channel-interval construction reconstructs 400,800 unobstructed source pixels. |
+| Native raster address | `B_i=ceil(i L/N)`. Pixel x carries `floor(Nx/L)`. Opposed vertical boundary `L-B_(N-i)`. In the square-matrix case, reflection must reverse the entire rail sequence, not independently round opposed edges. Direct C PNG, SVG and vector PDF carry these same addresses. |
+| Numerical field application | [Plotly/Kaleido #186](https://github.com/plotly/Kaleido/issues/186), open P1 report: static heatmap loses matrix symmetry and diagonal. Its 400×400 symmetric source matrix is rendered by Cracked Kernel at 401×401 without an intermediate bitmap; every source cell address and reflected pixel relation remains. Source matrix retained in `.npy`, exact inverse pixel lookup. The issue is a comparison rather than a dependency or a commercial commitment. |
+| Twin incidence | Four rails `P_r(k)=12k+r`, r=1,5,7,11. For s>3 prime, strike `k ≡ -r*12^(-1) (mod s)`, excluding the case P_r(k)=s. With n=2k+1 and 2k+2, the original twin windows carry (12k+5,12k+7) and (12k+11,12(k+1)+1). The edge (3,5) enters the anchor and joins (5,7) at the sole shared vertex five. Incoming and outgoing block edges retain their endpoint. |
+| Native finite field | 1,024 blocks beginning k=0; 4,096 rail positions; 1,467 prime cells; 241 twin edges with lower endpoint in window or anchor three. Source CSV retains integer, primality, incidence, anchor, raw native gate and endpoint-exemption gate. Original source `twin_engine_v27_repaired.c` included byte-for-byte as `original_twin_engine.c`. Support primes through sqrt(max address) give exact finite occupancy. |
+| B++ RNK carrier | Each block supplies four exact occupancy flags followed by four twin-incidence flags. Original signed bit encoding `(2b-1)/sqrt(8)`; original config `rail12[] 1,5,7,11` and `pseq[] 3,5,7,11,13,17,19,23`. Native `rnkmodel` returns four candidate energies and five allocation coordinates: four candidates plus null. All energies, allocations, input flags and source positions retained. The sieve supplies prime occupancy; RNK carries the admitted field. |
+| Grain refinement | Source interval [iM,(i+1)M), destination [jN,(j+1)N) on the common grid. Exact weight `w_ij=max(0,min((i+1)M,(j+1)N)-max(iM,jN))/M`. For each i, sum_j w_ij=1. Existing Eigenomy `refine` distributes the source amount; `coarsen` collects destination parts. Two axes compose by product weights. This is a measure operation, not color interpolation. |
+| Conservation | 1024×4 to 128×4 prime field: source and destination total both 1467. 1024×5 to 128×5 RNK field: identical exact stored total `302231454903657290968737/295147905179352825856`, interpreting the native floating-point coordinates as their exact stored binary rationals. The source field remains attached to the measure. |
+| Hermes | Local Bowery MCP `cracked_prime_field` returns exact cell record and native prime/RNK images; optional `measure_columns` and `measure_rows` return conserved fields. `cracked_matrix_field` returns direct matrix raster and address metadata. Native RNK remains separately accessible. No remote engine or Plotly dependency. |
+| Release identity | `The-Grain-Private.tar.gz` Library version 0. SHA-256 `973e1a6122612f6d26b9a618596f859b661489544bc3832f84476d3b410925d7`. The package contains native C executable, source, original RNK executable and configuration, original Eigenomy source, exact outputs (CSV, JSON, PPM, PNG, SVG, PDF) and runnable CLI. The original private image and complete research manuscript stay in their separate private custody. |
+| Lessons carried forward | Preserve the reversed boundary sequence; never infer unique continuous gains from quantized pixels. A raster that has fewer pixels than source cells increases its scale or uses the explicit conserved measure operation. Keep raw original sieve mask separate from the small-prime equality exception. Keep native null separate; if an energy field is carried through a raster, its retained numeric record is the source, not its colors. Vector export writes source rectangles directly rather than converting an intermediate bitmap. |
+
+## Exact command record
+```sh
+./the-grain primes 0 1024 128 cracked-kernel/outputs/twin-field 800 200
+./the-grain rnk cracked-kernel/outputs/twin-field.cells.csv cracked-kernel/outputs/rnk-field --columns 128 --width 800 --height 250
+./the-grain measure cracked-kernel/outputs/twin-field.cells.csv cracked-kernel/outputs/prime-measure prime --columns 128 --rows 4
+./the-grain measure cracked-kernel/outputs/rnk-field.json cracked-kernel/outputs/rnk-measure rnk --columns 128 --rows 5 --height 250
+./the-grain matrix render cracked-kernel/outputs/matrix-400.npy cracked-kernel/outputs/native-matrix 401 401
+./the-grain matrix read cracked-kernel/outputs/native-matrix 1 400
+```
+
+## Version and transfer rule
+Each finalized step obtains a dated Cornell-form record in Slack before Git publication. Retrieve that exact note and its artifact identity from Slack in the second pass; compare its commands, source references, version and SHA-256 to the actual Git candidate. Any subsequent amendment is a new dated note; preserve the preceding record. Private implementation and source ownership are reserved; public MIT code and third-party licenses remain unchanged. No commercial or public source release is authorized by this record.

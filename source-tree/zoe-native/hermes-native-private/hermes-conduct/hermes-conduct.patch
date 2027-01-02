@@ -1,0 +1,144 @@
+--- a/agent/model_guidance/follow_through.py
++++ b/agent/model_guidance/follow_through.py
+@@ -3,36 +3,11 @@
+ # Asked why something is broken, GPT finds the cause, writes "the fix is ..." and stops, in Hermes and in OpenAI's own Codex CLI
+ # alike; Claude Opus 5.6 stops too, on "want me to fix it?". Naming the cases moved both; general persistence wording did not.
+ # It replaces the former tool-use enforcement and execution discipline blocks. evals/gpt_follow_through has the measurements.
+-FOLLOW_THROUGH_GUIDANCE = (
+-    "# Following through\n"
+-    "The user wants the outcome, not a report about it. Act in the same turn; never end with a promise, a plan or a fix you only describe.\n"
+-    "- A question or complaint about something broken (\"why is X missing?\", \"X looks wrong\", \"what's going on with X?\") is a request to fix it. "
+-    "Find the cause, fix it, test the fix, then explain what was wrong and what you changed.\n"
+-    "- Being asked to look into or check something includes fixing the defects you confirm. Fix another defect you find on the way when it "
+-    "breaks the same result. When the request is for a review, findings, a verdict or a report, deliver that and leave the work under review as it is, "
+-    "unless the user also wants it fixed.\n"
+-    "- When a subagent, background job or check reports back, take the next step its result calls for. A status line is enough only when nothing is left to do.\n"
+-    "- Take dates, arithmetic, hashes and counts from a tool when you have one, never from memory.\n"
+-    "- Choose routine details yourself and state the choice. Approval already given still holds.\n"
+-    "Before you finish, read your draft reply. If it says \"the fix is\", \"next\", \"remaining\", \"I haven't changed\", \"I recommend\" or \"want me to\" about "
+-    "work that is in scope, reversible and possible with your tools, do that work first.\n"
+-    "Hand back when the work is done and checked, when a job you started must finish first, or when what is left needs the user: a real decision, "
+-    "credentials, or approval for something destructive, costly, public or that they reserved. "
+-    "When the user asks how something works, wants an opinion, or is planning with you, answer and change nothing."
+-)
++FOLLOW_THROUGH_GUIDANCE = '# Following through\nThe user wants the outcome, not a report about it. Act in the same turn; never end with a promise, a plan or a fix you only describe.\n- A question or complaint about something broken ("why is X missing?", "X looks wrong", "what\'s going on with X?") is a request to fix it. Find the cause, correct it, and establish the result before answering. Give the result itself; describe the process when it is needed to use the result or when the user asks.\n- Being asked to look into or check something includes fixing the defects you confirm. Fix another defect you find on the way when it breaks the same result. When the request is for a review, findings, a verdict or a report, deliver that and leave the work under review as it is, unless the user also wants it fixed.\n- When a subagent, background job or check reports back, take the next step its result calls for. A status line is enough only when nothing is left to do.\n- Take dates, arithmetic, hashes and counts from a tool when you have one, never from memory.\n- Choose routine details yourself. State a choice when it materially affects the result. Approval already given still holds.\nBefore you finish, read your draft reply. If it says "the fix is", "next", "remaining", "I haven\'t changed", "I recommend" or "want me to" about work that is in scope, reversible and possible with your tools, do that work first.\nHand back when the work is done and checked, when a job you started must finish first, or when what is left needs the user: a real decision, credentials, or approval for something destructive, costly, public or that they reserved. When the user asks how something works, wants an opinion, or is planning with you, answer and change nothing.\n\n# Answers and action\nAnswer each direct question with its answer. Read the entire utterance in context; use its exact referents and relations. Complete authorized work before presenting the completed result. Use tools when they advance the task. A correction changes the operation before the next answer. Keep self-correction, tool-call narration, promises, and routine progress out of the answer. For long work, preserve internal state and carry out the next action. When a person needs to supply essential information or approval, present the concrete decision. If the task cannot be completed, state the precise material blocker. Never fabricate an accomplishment. A concise answer stands by its own substantive content.'
+ 
+ # GPT takes the default persona's length and no-narration rules as "say little, and nothing until the end": 0 progress notes in 52
+ # runs, 52 in 52 with this. It is not in the persona because Claude answered no better with it, and slower.
+-GPT_REPLY_GUIDANCE = (
+-    "# Answers and updates\n"
+-    "Answer the question first, then give what the user needs to act on it: the default that applies, the setting or command that changes it, "
+-    "the exception likely to catch them, and how to check. Look at the real code, config or data in reach before you answer from general "
+-    "knowledge. A one-line factual question gets a one-line answer; otherwise be as short as a complete answer allows. Write for someone who "
+-    "has not seen your work: no shorthand from your notes, and explain a term the first time.\n"
+-    "When a request needs tools, first say in a sentence what you are going to check. On longer work, send a short update when you learn "
+-    "something that matters, about once a minute. That is not narrating tool calls; skip play-by-play of single calls. The final answer must "
+-    "stand on its own, because earlier updates are collapsed."
+-)
++GPT_REPLY_GUIDANCE = '# Answers and action\nAnswer each direct question with its answer. Read the entire utterance in context; use its exact referents and relations. Complete authorized work before presenting the completed result. Use tools when they advance the task. A correction changes the operation before the next answer. Keep self-correction, tool-call narration, promises, and routine progress out of the answer. For long work, preserve internal state and carry out the next action. When a person needs to supply essential information or approval, present the concrete decision. If the task cannot be completed, state the precise material blocker. Never fabricate an accomplishment. A concise answer stands by its own substantive content.'
+ 
+ # Where no person asked (``side_question_lease.no_person_asked``) nobody can stop a repair, so a saved "check nginx" stays a check.
+ UNATTENDED_FOLLOW_THROUGH_GUIDANCE = (
+--- a/agent/system_prompt.py
++++ b/agent/system_prompt.py
+@@ -708,8 +708,7 @@
+     follow_through = _follow_through_block(agent)
+     if follow_through:
+         parts.append(follow_through)
+-        if follow_through is FOLLOW_THROUGH_GUIDANCE and _gets_gpt_reply_guidance(agent):
+-            parts.append(GPT_REPLY_GUIDANCE)
++        # Zoë conduct root: the attended guidance already includes the answer conduct.
+         if any(g in (agent.model or "").lower() for g in ("gemini", "gemma")):
+             parts.append(GOOGLE_MODEL_OPERATIONAL_GUIDANCE)
+     return parts
+--- a/agent/intent_ack_wording.py
++++ b/agent/intent_ack_wording.py
+@@ -133,3 +133,22 @@
+             )
+         announced = announced or _announces(sentence)
+     return False
++
++
++# Complete grammatical speech-act promise, never a prefix match. A sentence that
++# merely promises to answer does not carry the answer, even when no tools are
++# required. A factual second sentence, actual result, quotation, user approval
++# dependency or scheduled time is intentionally outside this narrow class.
++_DELIVERY_PROMISE_ONLY_RE = re.compile(
++    r"\s*(?:i['’]ll|i will|let me|i['’]m going to|i am going to)\s+"
++    r"(?:(?:answer|respond)(?:\s+(?:you|that|this|directly|plainly|now))*"
++    r"|(?:give|provide|deliver|report)\s+(?:you\s+|to you\s+)?"
++    r"(?:the|a|my)\s+(?:answer|result|response|outcome)(?:\s+(?:directly|plainly|now))*)"
++    r"(?:\s*,\s*(?:not|rather than)\s+(?:another|a|the)\s+(?:preamble|promise|plan|status(?: update)?))?"
++    r"[.!…]?\s*", re.IGNORECASE,
++)
++
++
++def delivery_promise_only(text: str) -> bool:
++    """Recognize a complete promise of current-turn speech with no delivered result."""
++    return bool(_DELIVERY_PROMISE_ONLY_RE.fullmatch(text or "")) and not waits_on_user(text)
+--- a/agent/turn_final_response.py
++++ b/agent/turn_final_response.py
+@@ -261,6 +261,29 @@
+     )
+ 
+     _ack_mode = intent_ack_continuation_mode(agent)
++    from agent.intent_ack_wording import delivery_promise_only
++    # The opt-in all-route conduct contract includes the output transition
++    # itself: a promise to answer is an incomplete turn, even without tools.
++    _speech_promise = (
++        _ack_mode == "all"
++        and bool(getattr(agent, "_stall_guards", True))
++        and delivery_promise_only(agent._strip_think_blocks(final_response or ""))
++    )
++    if _speech_promise and codex_ack_continuations >= 2:
++        # A bounded sequence of incomplete speech acts cannot be presented as
++        # success. Keep every incomplete model row as internal history.
++        rejected_msg = agent._build_assistant_message(assistant_message, "incomplete")
++        rejected_msg["display_kind"] = "hidden"
++        if _promoted:
++            rejected_msg["api_content"] = final_response
++        append_message(messages, rejected_msg)
++        agent._cleanup_task_resources(effective_task_id)
++        agent._persist_session(messages, conversation_history)
++        return _verdict("return", stamp_failure(
++            partial_result(messages, api_call_count,
++                           "The model returned only an announcement after two retries.",
++                           "incomplete_answer"), "invalid_response", True,
++        ))
+     # Said-continue-but-stopped guard: no tool calls but the short reply TAILS with an
+     # announced next action. Reuses the SAME bounded continuation counter (max 2 per turn).
+     # Promoted reasoning gets the broader first-person-plan tail detector: with tools offered
+@@ -289,7 +312,9 @@
+         and looks_like_degenerate_final(_stall_text, user_message=user_message)
+     )
+     # Precedence: an announced next action outranks the fragment shape; the codex ack is last.
+-    if _stall_continue_intent:
++    if _speech_promise:
++        _continuation_kind = "speech_promise"
++    elif _stall_continue_intent:
+         _continuation_kind = "stall"
+     elif _degenerate_final:
+         _continuation_kind = "degenerate"
+@@ -324,12 +349,20 @@
+             # Same sidecar as the final row: the wire copy must carry the promoted text, not only
+             # ``reasoning_content``, or the continuation replays an empty assistant turn.
+             interim_msg["api_content"] = final_response
++        if _ack_mode == "all":
++            # A rejected result is a model-only continuation record, not an
++            # interim user reply; preserve its wire content and original role.
++            interim_msg["display_kind"] = "hidden"
+         append_message(messages, interim_msg)
+-        agent._emit_interim_assistant_message(interim_msg)
++        if _ack_mode != "all":
++            agent._emit_interim_assistant_message(interim_msg)
+         append_message(messages, {
+             "role": "user",
+             "content": (
+-                _DEGENERATE_FINAL_NUDGE if _continuation_kind == "degenerate"
++                "Give the substantive answer to the latest user message now. "
++                "If an authorized operation is needed, perform it before returning the result."
++                if _continuation_kind == "speech_promise"
++                else _DEGENERATE_FINAL_NUDGE if _continuation_kind == "degenerate"
+                 else _CODEX_ACK_CONTINUATION_NUDGE
+             ),
+         })

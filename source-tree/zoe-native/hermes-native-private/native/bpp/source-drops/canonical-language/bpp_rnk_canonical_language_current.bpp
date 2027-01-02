@@ -1,0 +1,125 @@
+extrn eos;
+extrn word, tag, val, car, cdr, env;
+extrn stack, sp, ret, rp;
+extrn quote, fetch, store, call, seq, branch, loop, stop;
+extrn addw, subw, mulw, divw, modw, eqw, ltw, gtw;
+extrn dupw, dropw, swapw, overw;
+extrn rnk_word, check_word;
+extrn dim, fanout, window, radix, eps;
+extrn stride, lambda1, lambda2, lambda3, aexp, bexp, splitp;
+extrn ctx, pseq, wordvec, had, diag, outperm, outsign;
+extrn theta, phase, zperm, zsign, zcard;
+extrn rail6, rail6n, rail12, rail12n, rail24, rail24n;
+extrn torsion, torsionn, wolfpoint, wolfgain, wolfn;
+extrn phi, phiinv, pathgain;
+extrn omega, delta, kappa, readout, channels, cy, cyprev;
+extrn amax, bmax, nmax, amin, bmin, nmin;
+extrn xstore, hstore, tstore, drive, intensity, gate, outstore;
+extrn ebuf, abuf, report;
+extrn scratch0, scratch1, scratch2, scratch3, scratch4, scratch5;
+extrn hmove, tmove, mixbuf, rawbuf, movebuf, rotbuf;
+extrn upbuf, downbuf, cycbuf, orthbuf, diagbuf;
+extrn perma, signa, permb, signb, permc, signc;
+
+push(x){stack[sp]=x;sp=sp+1;return x;}
+pop(){sp=sp-1;return stack[sp];}
+peek(){return stack[sp-1];}
+rpush(x){ret[rp]=x;rp=rp+1;return x;}
+rpop(){rp=rp-1;return ret[rp];}
+
+atom(x){if(cdr[x]==eos)return 1;else return 0;}
+first(x){return car[x];}
+rest(x){return cdr[x];}
+second(x){return car[cdr[x]];}
+third(x){return car[cdr[cdr[x]]];}
+fourth(x){return car[cdr[cdr[cdr[x]]]];}
+
+pair(a,b){auto p;p=alloc();car[p]=a;cdr[p]=b;return p;}
+list1(a){return pair(a,eos);}
+list2(a,b){return pair(a,pair(b,eos));}
+list3(a,b,c){return pair(a,pair(b,pair(c,eos)));}
+list4(a,b,c,d){return pair(a,pair(b,pair(c,pair(d,eos))));}
+
+bind(k,v){env[k]=v;return v;}
+lookup(k){return env[k];}
+truth(x){if(x==0)return 0;else return 1;}
+value(x){return val[x];}
+
+abs(x){if(x<0)return -x;else return x;}
+max(a,b){if(a>b)return a;else return b;}
+min(a,b){if(a<b)return a;else return b;}
+
+powi(a,n){auto r,b,e;r=1;b=a;e=n;while(e>0)if(e&1){r=r*b;b=b*b;e=e>>1;}else{b=b*b;e=e>>1;}return r;}
+gcd(a,b){auto r;while(b!=0){r=a%b;a=b;b=r;}return a;}
+powmod(a,n,p){auto r,b;r=1;b=a%p;while(n>0)if(n&1){r=(r*b)%p;b=(b*b)%p;n=n>>1;}else{b=(b*b)%p;n=n>>1;}return r;}
+ord(p){auto n;n=1;while(powmod(radix,n,p)!=1)n=n+1;return n;}
+sector(t,p){return t%ord(p);}
+member(x,a,n){auto i;i=0;while(i<n)if(x==a[i])return 1;else i=i+1;return 0;}
+
+vzero(a){auto i;i=0;while(i<dim){a[i]=0;i=i+1;}return a;}
+vcopy(a,b){auto i;i=0;while(i<dim){a[i]=b[i];i=i+1;}return a;}
+veq(a,b){auto i;i=0;while(i<dim)if(a[i]!=b[i])return 0;else i=i+1;return 1;}
+vlinf(a){auto i,m,q;i=0;m=0;while(i<dim){q=abs(a[i]);if(q>m)m=q;else m=m;i=i+1;}return m;}
+vdot(a,b){auto i,s;i=0;s=0;while(i<dim){s=s+a[i]*b[i];i=i+1;}return s;}
+vadd(a,b,c){auto i;i=0;while(i<dim){a[i]=b[i]+c[i];i=i+1;}return a;}
+vsub(a,b,c){auto i;i=0;while(i<dim){a[i]=b[i]-c[i];i=i+1;}return a;}
+vscale(a,s,b){auto i;i=0;while(i<dim){a[i]=s*b[i];i=i+1;}return a;}
+vaddscaled(a,s,b){auto i;i=0;while(i<dim){a[i]=a[i]+s*b[i];i=i+1;}return a;}
+vmul(a,b,c){auto i;i=0;while(i<dim){a[i]=b[i]*c[i];i=i+1;}return a;}
+
+wordload(a,w){return vcopy(a,wordvec[w]);}
+walsh(a,b){auto i,j,s;i=0;while(i<dim){j=0;s=0;while(j<dim){s=s+had[i][j]*b[j];j=j+1;}a[i]=s;i=i+1;}return a;}
+split(h,t,z){auto i;i=0;while(i<dim)if(i<splitp){h[i]=z[i];t[i]=0;i=i+1;}else{h[i]=0;t[i]=z[i];i=i+1;}return 1;}
+zact(a,z,b){auto i;i=0;while(i<dim){a[i]=zsign[z][i]*b[zperm[z][i]];i=i+1;}return a;}
+
+perm_ident(p,s){auto i;i=0;while(i<dim){p[i]=i;s[i]=1;i=i+1;}return 1;}
+perm_from_z(p,s,z){auto i;i=0;while(i<dim){p[i]=zperm[z][i];s[i]=zsign[z][i];i=i+1;}return 1;}
+perm_compose(rp,rs,ap,as,bp,bs){auto i,q;i=0;while(i<dim){q=bp[i];rp[i]=ap[q];rs[i]=bs[i]*as[q];i=i+1;}return 1;}
+perm_id(p,s){auto i;i=0;while(i<dim)if(p[i]!=i)return 0;else if(s[i]!=1)return 0;else i=i+1;return 1;}
+sact(a,p,s,b){auto i;i=0;while(i<dim){a[i]=s[i]*b[p[i]];i=i+1;}return a;}
+contract(a,b){auto i;i=0;while(i<dim){a[i]=diag[i]*b[i];i=i+1;}return a;}
+rotpair(a,b,ang){auto i,c,s,x0,x1;c=cos(ang);s=sin(ang);i=0;while(i<dim){x0=b[i];x1=b[i+1];a[i]=c*x0-s*x1;a[i+1]=s*x0+c*x1;i=i+2;}return a;}
+
+railp(p){if(member(p,torsion,torsionn))return 1;else if(member(p%6,rail6,rail6n)==0)return 0;else if(member(p%12,rail12,rail12n)==0)return 0;else if(member(p%24,rail24,rail24n)==0)return 0;else return 1;}
+wolfidx(s){auto i;i=0;while(i<wolfn)if(s==wolfpoint[i])return i;else i=i+1;return -1;}
+wolfamp(s){auto i;i=wolfidx(s);if(i<0)return 1;else return wolfgain[i];}
+theta_word(p,t,k){return theta[p][sector(t,p)][k];}
+
+bankmax(x,A,B,n){auto j,m,v;m=neginf;j=0;while(j<n){v=vdot(A[j],x)+B[j];if(v>m)m=v;else m=m;j=j+1;}return m;}
+bankmin(x,A,B,n){auto j,m,v;m=posinf;j=0;while(j<n){v=vdot(A[j],x)+B[j];if(v<m)m=v;else m=m;j=j+1;}return m;}
+morph(dst,x,ang){auto u,hi,lo;rotpair(u,x,ang);hi=bankmax(u,amax,bmax,nmax);lo=bankmin(u,amin,bmin,nmin);vcopy(dst,u);dst[0]=hi-lo;return dst;}
+orient(h,t){auto s;s=vdot(h,t);if(s<0)return -1;else if(s>0)return 1;else return 0;}
+gateword(o){if(o<0)return 0;else return 1;}
+tube(u){return tanh(u);}
+
+invariants(n){auto i,z,h,t,m,q,u,g,o;i=0;while(i<n){walsh(z,xstore[i]);split(h,t,z);vcopy(hstore[i],h);vcopy(tstore[i],t);m=vlinf(h);q=vlinf(t);o=orient(h,t);u=lambda1*m+lambda2*(m-q)+lambda3*(m-2*q);g=tube(u);drive[i]=u;intensity[i]=g*g;gate[i]=gateword(o);i=i+1;}return 1;}
+cymatic(v,z){auto c,y,r;rotpair(r,v,phase[z]);c=0;while(c<channels){y=2*cos(omega[c])*cy[c]-(1-delta[c])*cyprev[c]+kappa[c]*vdot(r,readout[c]);cyprev[c]=cy[c];cy[c]=y;c=c+1;}return 1;}
+srcidx(t,k,n){auto s;s=t+stride[k];if(s>=n)return n-1;else return s;}
+
+path_up(a,h,t,z){auto hm,tm,m;zact(hm,z,h);zact(tm,z,t);vmul(m,hm,tm);return walsh(a,m);}
+path_down(a,h,t,z){auto hm,tm,m;zact(hm,z,t);zact(tm,z,h);vsub(m,hm,tm);return walsh(a,m);}
+path_cyclic(a,h,t,z){auto hm,tm,m;zact(hm,z,h);zact(tm,z,t);vadd(m,hm,tm);return walsh(a,m);}
+path_orth(a,h,t,z){auto hm,tm,m,o;zact(hm,z,h);zact(tm,z,t);o=orient(hm,tm);vsub(m,hm,tm);vscale(m,o,m);return walsh(a,m);}
+path_diag(a,h,t,z,p){auto hm,tm,m,q;zact(hm,z,h);zact(tm,z,t);vmul(m,hm,tm);q=powi(phi,p+1);if(p&1)q=powi(phiinv,p+1);else q=q;vscale(m,q,m);return walsh(a,m);}
+
+candidate(c,hm,tm,t,k,n){auto p,z,s;p=pseq[t];z=theta_word(p,t,k);s=srcidx(t,k,n);zact(hm,z,hstore[s]);zact(tm,z,tstore[s]);path_up(upbuf,hstore[s],tstore[s],z);path_down(downbuf,hstore[s],tstore[s],z);path_cyclic(cycbuf,hstore[s],tstore[s],z);path_orth(orthbuf,hstore[s],tstore[s],z);path_diag(diagbuf,hstore[s],tstore[s],z,p);vzero(c);vaddscaled(c,pathgain[0],upbuf);vaddscaled(c,pathgain[1],downbuf);vaddscaled(c,pathgain[2],cycbuf);vaddscaled(c,pathgain[3],orthbuf);vaddscaled(c,pathgain[4],diagbuf);return z;}
+energy(t,k,n){auto tau,idx,s,p,z,hm,tm,e,wg,rg;p=pseq[t];z=theta_word(p,t,k);wg=wolfamp(sector(t,p));rg=railp(p);e=0;tau=0;while(tau<window){idx=t-tau;if(idx>=0){s=srcidx(idx,k,n);zact(hm,z,hstore[s]);zact(tm,z,tstore[s]);e=e+rg*wg*intensity[idx]*powi(vlinf(hm),aexp)*powi(vlinf(tm),bexp)*gate[s];tau=tau+1;}else{e=e;tau=tau+1;}}return e;}
+partition(t,n){auto k,s;s=eps;k=0;while(k<fanout){ebuf[k]=energy(t,k,n);s=s+ebuf[k];k=k+1;}k=0;while(k<fanout){abuf[k]=ebuf[k]/s;k=k+1;}abuf[fanout]=eps/s;return s;}
+loadctx(){auto i;i=0;while(ctx[i]!=eos){wordload(xstore[i],ctx[i]);i=i+1;}return i;}
+rnk(){auto n,i,k,raw,moved,c,hm,tm,z;n=loadctx();invariants(n);i=0;while(i<n){vzero(raw);partition(i,n);k=0;while(k<fanout){z=candidate(c,hm,tm,i,k,n);vaddscaled(raw,abuf[k],c);k=k+1;}contract(moved,raw);sact(outstore[i],outperm,outsign,moved);cymatic(outstore[i],z);i=i+1;}return outstore;}
+
+exec_if(args){auto pred,thn,els;pred=eval(first(args));thn=second(args);els=third(args);if(truth(pred))return eval(thn);else return eval(els);}
+exec_while(args){auto pred,body,r;pred=first(args);body=second(args);r=0;while(truth(eval(pred)))r=eval(body);return r;}
+exec_seq(args){auto r;r=0;while(args!=eos){r=eval(first(args));args=rest(args);}return r;}
+
+prim(w){auto a,b;if(w==addw){b=pop();a=pop();return push(a+b);}else if(w==subw){b=pop();a=pop();return push(a-b);}else if(w==mulw){b=pop();a=pop();return push(a*b);}else if(w==divw){b=pop();a=pop();return push(a/b);}else if(w==modw){b=pop();a=pop();return push(a%b);}else if(w==eqw){b=pop();a=pop();return push(a==b);}else if(w==ltw){b=pop();a=pop();return push(a<b);}else if(w==gtw){b=pop();a=pop();return push(a>b);}else if(w==dupw){a=peek();return push(a);}else if(w==dropw)return pop();else if(w==swapw){a=pop();b=pop();push(a);return push(b);}else if(w==overw){a=stack[sp-2];return push(a);}else if(w==rnk_word)return push(rnk());else if(w==check_word)return push(check(loadctx()));else return push(w);}
+
+eval(x){auto f,args;if(atom(x))return prim(x);else{f=first(x);args=rest(x);if(f==quote)return first(args);else if(f==fetch)return lookup(eval(first(args)));else if(f==store)return bind(eval(first(args)),eval(second(args)));else if(f==seq)return exec_seq(args);else if(f==branch)return exec_if(args);else if(f==loop)return exec_while(args);else if(f==call)return eval(lookup(eval(first(args))));else return prim(f);}}
+
+prop_z_linf(v){auto z,a;z=0;while(z<zcard){zact(a,z,v);if(vlinf(a)!=vlinf(v))return 0;else z=z+1;}return 1;}
+prop_diag(v){auto a;contract(a,v);if(vlinf(a)<=vlinf(v))return 1;else return 0;}
+prop_partition(t,n){auto k,s;partition(t,n);s=0;k=0;while(k<=fanout){s=s+abuf[k];k=k+1;}if(s==1)return 1;else return 0;}
+prop_walsh(v){auto a,b;walsh(a,v);walsh(b,a);return veq(b,v);}
+prop_repunit_holonomy(p){auto k,z,s;s=ord(p);perm_ident(perma,signa);k=0;while(k<s){z=theta[p][k][0];perm_from_z(permb,signb,z);perm_compose(permc,signc,permb,signb,perma,signa);perm_compose(perma,signa,permc,signc,permb,signb);k=k+1;}return perm_id(perma,signa);}
+check(n){report[0]=prop_partition(0,n);report[1]=prop_walsh(xstore[0]);report[2]=prop_z_linf(xstore[0]);report[3]=prop_diag(xstore[0]);report[4]=prop_repunit_holonomy(pseq[0]);return report;}
+main(){sp=0;return eval(ctx);}

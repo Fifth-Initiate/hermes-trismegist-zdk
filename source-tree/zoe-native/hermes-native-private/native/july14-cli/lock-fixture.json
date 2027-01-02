@@ -1,0 +1,19 @@
+{
+  "locks": {
+    "torsion": true,
+    "prime_occupancy": true,
+    "pulse": true,
+    "committed_checksum": true,
+    "anchor_reverberate": true
+  },
+  "result": true,
+  "checksum": "59624af30279bb5a2c79e8452d3cd4de5270101b72077ac4fe575faa8272abff",
+  "anchor_reverberate": "5652978eb7951b5362f4e7e498eff76c16e71c6446ee2ff32cf82434890272d6",
+  "curvature": [
+    0
+  ],
+  "pulse_actual": [
+    "3/8",
+    "1/2"
+  ]
+}

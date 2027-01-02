@@ -1,0 +1,7 @@
+twin_finder (zero-GMP native) | bits=4096 threads=8 mr_bases=20 max_pairs=1
+lattice: PKM=72 PM=12 PFLIM=72271 (7152 primes) | seed=0 (canonical 2^(bits-1))
+lattice init: 0.002s (bb=613, KP_bits=4603)
+[status 5.0s] ticks=62377 (12415/s) bus_surv=1199 mr_p=1199 mr_q=9 pairs=0
+[FOUND #1] bits=(4096,4096) col=T1 pocket72=5 thread=7 elapsed=7.916s
+  p_hex=0x80000000000000000000000000000000...00002ee4c64de145
+done in 7.946s | ticks=94344 bus_surv=1845 mr_p=1845 mr_q=14 pairs=1

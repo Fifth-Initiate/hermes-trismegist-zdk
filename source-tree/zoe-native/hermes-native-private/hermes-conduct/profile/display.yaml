@@ -1,0 +1,36 @@
+display:
+  show_reasoning: false
+  show_commentary: false
+  interim_assistant_messages: false
+  tool_progress: 'off'
+  streaming: false
+  turn_summary: false
+  suppress_warning_notifications: false
+  platforms:
+    telegram:
+      streaming: false
+      interim_assistant_messages: false
+      tool_progress: 'off'
+      show_reasoning: false
+    discord:
+      streaming: false
+      interim_assistant_messages: false
+      tool_progress: 'off'
+      show_reasoning: false
+    slack:
+      streaming: false
+      interim_assistant_messages: false
+      tool_progress: 'off'
+      show_reasoning: false
+streaming:
+  enabled: false
+stt:
+  echo_transcripts: false
+agent:
+  tool_use_enforcement: true
+  stall_guards: true
+  intent_ack_continuation: true
+  task_completion_guidance: true
+tools:
+  tool_search:
+    enabled: 'off'

@@ -1,0 +1,5 @@
+{"question": "What is six times seven?", "calls": 2, "final": "42", "completed": true, "failure": null, "hidden": [["I'll give you the result, not another preamble.", "hidden"]], "interim_calls": 0}
+{"question": "What is one thousand divided by ten?", "calls": 3, "final": "The model returned only an announcement after two retries.", "completed": false, "failure": "invalid_response", "hidden": [["I'll answer directly.", "hidden"], ["I'll answer directly.", "hidden"], ["I'll answer directly.", "hidden"]], "interim_calls": 0}
+{"question": "Open that file.", "calls": 1, "final": "Which file should I open?", "completed": true, "failure": null, "hidden": [], "interim_calls": 0}
+{"question": "Is 2+2=4?", "calls": 1, "final": "Yes.", "completed": true, "failure": null, "hidden": [], "interim_calls": 0}
+Actual Hermes conversation loop with scripted provider boundary: completed response, bounded failure, user decision, direct answer preserved.

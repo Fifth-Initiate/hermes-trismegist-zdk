@@ -1,0 +1,113 @@
+[
+  {
+    "name": "phasor_twin_transduction",
+    "description": "Carry the original Grok zero-seed run incidences through the existing exact rotor, preserving each native source address and RNK reciprocal partition.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "quarter_turns": {
+          "type": "integer"
+        },
+        "bits": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 4096
+        },
+        "threads": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "phasor_inheritance",
+    "description": "Read original Brassica chromosome lineage and source Citrus hybrid ancestry, with exact reciprocal common/difference coordinates.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "phasor_card_carrier",
+    "description": "Read the exact nested two-angle Clifford/Walsh carrier for the existing 19-bit inherited card selector. No state mutation.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "selector": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 524287
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "phasor_rotor",
+    "description": "Read the Hamiltonian quarter-period flow, exact reciprocal return and local Chebyshev admissibility.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string"
+        },
+        "p": {
+          "type": "string"
+        },
+        "quarter_turns": {
+          "type": "integer"
+        },
+        "epsilon": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "q",
+        "p",
+        "quarter_turns",
+        "epsilon"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "phasor_oriented_neighbors",
+    "description": "Read axial local neighbors, quaternion orientation and Chebyshev residual admissibility in their own frame; exact rational inputs.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "i": {
+          "type": "integer"
+        },
+        "j": {
+          "type": "integer"
+        },
+        "quaternion": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "epsilon": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "i",
+        "j",
+        "quaternion",
+        "epsilon"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

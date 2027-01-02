@@ -1,0 +1,7 @@
+# Prime-Harmonic Spectrograph — source geometry
+
+Original PNG, 800 × 600, no modification. Its horizontal boundaries are exactly B_i = ceil(25i/4). The observed widths 7, 6, 6, 6 close to 25 for each tetrad, with 32 tetrads. The image's interior has exact y ↔ 600−y symmetry and a common triangular gain. The channel gain intervals and 128 original runs appear in source-geometry.json and CSV. The rational interval reconstruction reproduces all 400,800 unobstructed pixels, excluding the text overlay.
+
+For any positive integers a,b, B_i=ceil(ai/b) and r_i=(-ai) mod b. Thus bB_i=ai+r_i, and b(B_{i+1}−B_i)=a+r_{i+1}−r_i. The increment rule depends on the carried remainder rather than cumulative rounding; r_{i+b}=r_i, so B_{i+b}−B_i=a exactly. When a and b are coprime, the remainder cycle has period b. The boundary error is r_i/b in [0,1). This is a general fixed-point pixel address construction, independent of resolution. In two orthogonal dimensions the rectangle counts multiply and each complete period carries the exact area. It does not identify unrelated GPU hardware algorithms or recover prime labels from color alone.
+
+The source's unique twin-prime intersection distinguishes 5 intrinsically: among all consecutive three positions with spacing two, one occupies the zero vertex of the threefold circle. For all three to be prime that vertex is 3, yielding 3–5–7. The entire map has exactly one shared twin-prime vertex, independent of enumeration.
