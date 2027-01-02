@@ -24,6 +24,36 @@ jobs:
       - name: Apply foreground launcher integration
         run: |
           python3 zoe-native/phone/launcher/apply-bundle-launcher.py upstream
+      - name: Select upstream pre-iOS-27 UI paths for the installed SDK
+        working-directory: upstream
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          def fallback(path, start, end, replacement):
+              p = Path(path)
+              s = p.read_text()
+              assert s.count(start) == 1, path
+              a = s.index(start)
+              b = s.index(end, a) + len(end)
+              p.write_text(s[:a] + replacement + s[b:])
+          fallback("Platform/iOS/VMWindowView.swift",
+                   '        if #available(iOS 27, *) {\n            content.dismissalConfirmationDialog',
+                   '        } else {\n            content\n        }',
+                   '        content')
+          fallback("Platform/iOS/UTMExternalSceneDelegate.swift",
+                   '        if #available(iOS 27, *) {\n            sceneAccessory',
+                   '        } else {\n            self\n        }',
+                   '        self')
+          fallback("Platform/Shared/VMToolbarModifier.swift",
+                   '        if #available(iOS 27, *) {\n            content.toolbar {\n                prioritizedToolbarContent',
+                   '        } else {\n            content.toolbar {\n                groupedToolbarContent\n            }\n        }',
+                   '        content.toolbar {\n            groupedToolbarContent\n        }')
+          # Exclude the unreferenced, SDK-27-only toolbar declaration.
+          fallback("Platform/Shared/VMToolbarModifier.swift",
+                   '    #if os(iOS)\n    /// Separate items so that a bar too short',
+                   '    }\n    #endif',
+                   '')
+          PY
       - name: Obtain exact upstream iOS interpreter sysroot
         id: official-sysroot
         continue-on-error: true
