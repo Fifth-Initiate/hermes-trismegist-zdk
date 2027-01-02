@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import {ukcs,publicAnnounce} from "./ukcs.ts";
+const s='{"gain":prep["of"],"colour":#ff8800,"signal":[1,2,3,prep["through"]]}';
+let a=ukcs(s,"source-june1"),b=ukcs(s);
+assert.equal(a.tag,"ok");assert.equal(b.tag,"ok");
+assert.equal(a.value.signal[3],0.223606797749979);assert.equal(b.value.signal[3],1.2240917092519585);
+assert.ok(Math.abs(a.value.colour[0]-8*Math.PI/45)<1e-15);assert.deepEqual(a.value.colour.slice(1),[1,1]);
+assert.equal(a.ast.span.end.offset,s.length);assert.deepEqual(a.value.signal[0],{decimal:"1"});
+let x=ukcs('{"x":-0.0100e+3,"str":"a\\\"b","big":900719925474099312345,"null":null,"bool":true,"__proto__":1}');assert.equal(x.tag,"ok");assert.equal(x.value.x.decimal,"-0.0100e+3");assert.equal(x.value.big.decimal,"900719925474099312345");assert.equal(x.value.str,'a"b');assert.equal(Object.hasOwn(x.value,"__proto__"),true);assert.equal(x.value.null,null);
+for(let bad of ['{"a":1,}','[1,]','[1 2]','{"a":1,"a":2}','1 2','{"a":prep["not-a-preposition"]}','{bad:1}','"bad\\q"','01'])assert.equal(ukcs(bad).tag,"err",bad);
+assert.equal(ukcs('prep["among"]',"source-june1").tag,"err");assert.equal(ukcs('prep["among"]').tag,"ok");
+let y=ukcs('{"a":\n  prep["through"]}');assert.equal(y.ast.members[0][1].span.start.line,2);assert.equal(y.ast.members[0][1].span.start.col,3);assert.equal(y.ast.members[0][1].span.end.offset,y.source.length-1);
+let K={W:["a","b","c"],R:{p:[["a","a"],["a","b"],["c","b"]]},V:{x:["a","b"],y:["c","a"]}};assert.deepEqual(publicAnnounce(K,"x"),{W:["a","b"],R:{p:[["a","a"],["a","b"]]},V:{x:["a","b"],y:["a"]}});
+console.log("PASS: source and canonical variants; HVC, spans, exact decimals, full consumption, malformed grammar, duplicate keys, color, retained null, announcement");

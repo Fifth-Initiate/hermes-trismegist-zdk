@@ -1,0 +1,13 @@
+{
+  "states": 6000,
+  "dimensions": 16,
+  "accepted": 1500,
+  "rejected": 4500,
+  "ref_residual_evaluations": 4507500,
+  "cached_residual_evaluations": 6000,
+  "reference_median_ms": 401.2920759996632,
+  "cached_median_ms": 72.20981200225651,
+  "measured_ratio": 5.557306754754092,
+  "same_admissions": true,
+  "repetitions": 5
+}

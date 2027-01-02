@@ -15,7 +15,20 @@ def install(home,checkout=None,apply_conduct=False):
  import numpy
  for component in ('rnkprefix','rnkfields','rnkmodel','holocron'):
   subprocess.run(['go','build','-buildvcs=false','-o',component,'./cmd/'+component],cwd=rnk,check=True)
+ node=shutil.which('node')
+ if not node:raise RuntimeError('Node 24 is required for Bowery')
+ integrations=ROOT/'integrations';(integrations/'bin').mkdir(exist_ok=True)
+ subprocess.run(['go','build','-buildvcs=false','-o',str(integrations/'bin/bpp-session-linux-amd64'),'./cmd/bpp-session'],cwd=rnk,check=True)
+ for engine,source in [('repaired','twin_engine_v27_repaired.c'),('direct','twin_engine_direct_fixed.c')]:
+  subprocess.run(['gcc','-O3','-o',str(integrations/'bin'/('twin-engine-'+engine+'-linux-amd64')),str(integrations/'native/twin'/source),'-lgmp','-lm'],check=True)
+ cracked=integrations/'cracked-kernel'
+ subprocess.run(['gcc','-O3','-o',str(cracked/'cracked'),str(cracked/'src/cracked.c'),'-lgmp','-lz','-lm'],check=True)
+ twin=ROOT/'geometric-carrier/twin-source'
+ source=twin/'twin_finder_2026-12-30/twin_finder'
+ subprocess.run(['make','-C',str(source)],check=True)
+ (twin/'build').mkdir(exist_ok=True);shutil.copy2(source/'twin_finder',twin/'build/twin_finder')
  entries={
+ 'bowery':{'command':node,'args':[str(integrations/'bowery/mcp.mjs'),'--db',str(home/'bowery-carrier.sqlite'),'--read-only']},
  'native-rnk':{'command':py,'args':[str(rnk/'rnk_mcp.py')]},
  'magic-punch':{'command':py,'args':[str(PUNCH/'mcp.py'),'--state-dir',str(home/'magic-punch-state')]},
  'geometric-carrier':{'command':py,'args':[str(ROOT/'geometric-carrier/mcp.py')]}
@@ -45,6 +58,14 @@ def install(home,checkout=None,apply_conduct=False):
   if len(state_paths)>1 or any(not p for p in state_paths):
    raise ValueError('Ambiguous or empty magic-punch state directory')
   if state_paths:entries['magic-punch']['args'][-1]=state_paths[0]
+ # Retain an already configured local Bowery store and explicit owner/read-only choice.
+ previous_bowery=mcp.get('bowery')
+ if previous_bowery is not None:
+  if not isinstance(previous_bowery,dict):raise ValueError('Invalid Bowery configuration')
+  oldargs=previous_bowery.get('args',[])
+  if not isinstance(oldargs,list) or not all(isinstance(x,str) for x in oldargs):raise ValueError('Invalid Bowery arguments')
+  if oldargs and oldargs[0].endswith('mcp.mjs'):
+   entries['bowery']['args']=[str(integrations/'bowery/mcp.mjs'),*oldargs[1:]]
  # Existing provider credentials, approval settings, unrelated services and plugins are left intact.
  for key,value in entries.items():
   old=mcp.get(key,{})

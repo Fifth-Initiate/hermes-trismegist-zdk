@@ -1,0 +1,60 @@
+\subsection{The exact cargo--comma field}
+One tempered eighth-cent multiplies by $2^{1/9600}$; one just fifth multiplies by $3/2$. Both inhabit
+\[
+ \mathcal L=\{2^{m/9600}3^n:m,n\in\Z\}.
+\]
+Raising an equality of two such ratios to $9600$ and applying prime factorization proves equality of their integer coordinates. The group product adds $(m,n)$ and the reciprocal negates them. Its two readings are the lifted measure
+\[
+ \ell(m,n)=m+9600n\log_2 3
+\]
+and its phase $e^{2\pi i\ell/9600}$. The twelve fifths and seven inverse octaves give $(-19\cdot9600,12)$. Thus the eightfold carrier and the twelvefold fifth transport retain the same signed comma without rounding it to a grain-bit. The kernel of the phase is precisely $(9600k,0)$, since an integral value of $m/9600+n\log_23$ forces $n=0$. The quotient is $(\Z/9600\Z)\times\Z$, whose phase image is dense by irrational rotation. No integer eighth-cent count equals $9600\kappa$; the residual belongs to the lift and returns under the inverse.
+
+For pitch reference $f_0=432=2^4\cdot3^3$, define octave position $\log_2(f/f_0)$ and chroma as its class modulo one. The fortieth octave is $432\cdot2^{40}=474989023199232\ \mathrm{Hz}=474.989023199232\ \mathrm{THz}$. With $H_n=n f_0$, the first three partials are $f_0,2f_0,3f_0$; measuring the third against the second gives $H_3/H_2=3/2$. The third, fifth and seventh prime partials have reduced ratios $3/2,5/4,7/4$. The $n$-th harmonic has chroma $\log_2n\bmod1$. For any positive prime degree $p$, the lifted octave--prime torsion is
+\[
+ \tau_p(a,b)=b\log_2p-a=\log_2(p^b/2^a).
+\]
+Its additive law is $\tau_p(a+a',b+b')=\tau_p(a,b)+\tau_p(a',b')$. At $p=3$, $(a,b)=(19,12)$ gives precisely $\kappa$. If $p$ is odd and $b\ne0$, the equation $\tau_p(a,b)=0$ would identify the distinct prime supports of $p^b$ and $2^a$; clearing reciprocals if necessary reduces to unique factorization. Therefore each nonzero repeated odd-prime advance retains its phase displacement in the lift. Octave multiplication changes only the full winding, while the prime harmonic supplies the fractional phase. A complex amplitude $a_n$ at each harmonic gives the waveform $\Re\sum_n a_n\exp(2\pi i n f_0 t)$ and the amplitudes and phases determine timbre. Multiplying every frequency by $2^k$ retains the octave-reduced coordinate of every partial. This geometric frequency rescaling permits a correspondence with visible frequencies; pressure waves and electromagnetic waves retain their respective physical propagation laws. The normalized chromatic character of a pentatonic set $P=\{0,2,4,7,9\}$ is $\frac15\sum_{k\in P}\omega^{\ell k}$. Transposition by $a$ multiplies by $\omega^{a\ell}$ and leaves the magnitude invariant. The five rotations through its own starts have gap words
+\[
+ (2,2,3,2,3),\ (2,3,2,3,2),\ (3,2,3,2,2),\ (2,3,2,2,3),\ (3,2,2,3,2).
+\]
+These retain the actual five modes. The phase plate below displays their shared pitch-class orbit and the octatonic control; each cell is the indicated finite character sum, with hue for directed phase and saturation for magnitude, white at a null. A just realization has frequency ratios $(1,9/8,81/64,3/2,27/16)$. After $j$ fifths the signed displacement from equal temperament is $j\log_2(3/2)-7j/12=j\kappa/12$. The other octatonic alternator has the same fourfold orbit and distinct phases; it is obtained by replacing $1+\omega^\ell$ with $1+\omega^{2\ell}$ in the alternating character sum.
+
+\begin{figure}[htbp]\centering\input{figures/pentatonic-phase.tex}\caption{Pentatonic transposition and octatonic phase control on the twelvefold clock.}\end{figure}
+The pentagonal chord and the twelvefold phase generate the sixtieth roots: if $\zeta_{12}=\zeta_{60}^5$ and $\zeta_5=\zeta_{60}^{12}$, then $5\cdot5-2\cdot12=1$ yields $\zeta_{60}=\zeta_{12}^5\zeta_5^{-2}$. The Gaussian quarter-turn remains inside this common field.
+The golden subdivision $\varphi^{-n}$ acts on an integer winding degree $m$ by the phase
+\[
+ e^{2\pi i m/\varphi^{-n}}=e^{2\pi i m\varphi^n}.
+\]
+Define the two conjugate powers $\varphi^n$ and $(-\varphi^{-1})^n$. Their sum $L_n$ is integral: $L_0=2,L_1=1$ and both roots of $x^2-x-1=0$ satisfy the same recursion $L_{n+2}=L_{n+1}+L_n$. Therefore
+\[
+ e^{2\pi i m\varphi^n}=e^{-2\pi i m(-1)^n\varphi^{-n}}.
+\]
+The integral part of the winding is removed by its own return, leaving the exact signed reciprocal golden step. The sign alternates with the conjugate power while the magnitude contracts through the stated geometric ratio. The formula holds for every winding degree; prime labels identify particular occupied degrees within the geometry.
+
+For a finite family of addresses $m_j$ and nonnegative interior weights $a_j$ with $\sum a_j=1$, carry the common golden step through the weighted contraction
+\[
+ F_n=\sum_j a_j\exp(-2\pi i m_j(-1)^n\varphi^{-n}).
+\]
+Each individual character has modulus one, so $-\log|f(m_j)|^2=0$ for every address. The phase comparison resides in the contraction, whose exact expanded norm is
+\[
+ 1-|F_n|^2=2\sum_{j<k}a_ja_k\left(1-\cos\big(2\pi(m_j-m_k)\varphi^{-n}\big)\right) .
+\]
+Each term follows by pairing the two directed cross-products. The right side is nonnegative and records relative motion only. Its null is exact agreement of all phases with positive weights; after common rotation it remains unchanged. For fixed addresses, $1-\cos x\le x^2/2$ yields
+\[
+ 0\le 1-|F_n|^2\le 4\pi^2\varphi^{-2n}\sum_{j<k}a_ja_k(m_j-m_k)^2 .
+\]
+This is a contraction of the golden step itself. It establishes coherence of a fixed finite family without assuming a prime distribution or an entropy minimum. Extending the family as the step contracts requires retaining the weighted difference sum in the bound.
+
+
+
+\subsection{Two distinct helical addresses}
+The product grid $(\Z/6\Z)\times(\Z/12\Z)$ contains $72$ addresses, whereas one integer occupies only the twelve addresses satisfying congruence of its coordinates modulo six. In the continuous quotient $\R^2/(12\Z\times6\Z)$ give the lower twin rails the directed paths
+\[
+ \widetilde H_a(t)=(a+t\bmod12,6\kappa t\bmod6),\quad a=5,11.
+\]
+An equality of their images as orbits would require a real parameter difference $t=6+12j$ and $\kappa t\in\Z$, impossible because $\kappa$ is irrational. They are distinct dense helices: for any specified first coordinate, the parameter repeats at increments of twelve, under which the second coordinate undergoes an irrational circle rotation. Their density is a geometric property of the flow; primality at the integral positions is a separate occupancy within it. In the equal-even-step triple $(p-h,p,p+h)$ with $3\nmid h$, the three residues exhaust the classes modulo three. If all three are positive odd primes then the least member must be three, giving $(3,3+h,3+2h)$. At $h=2$ the unique intersection of the two gap-two rails returns.
+
+\subsection{The pentagonal and hexagonal envelope}
+The twelve icosahedral vertices are $(0,\pm1,\pm\varphi)$, $(\pm1,\pm\varphi,0)$ and $(\pm\varphi,0,\pm1)$. For each directed edge from $v$ to $w$ at distance two, construct $(2v+w)/3$. Each old vertex has five neighbors (by direct evaluation of the squared distances using $\varphi^2=\varphi+1$), yielding thirty undirected edges and sixty directed points. Each old triangular face yields a six-sided face; around each old vertex the five directed points form a pentagon. Both the shortened old edge and the new edge between two adjacent directed points have length $2/3$. Thus there are twelve pentagons, twenty hexagons, ninety edges and sixty vertices. The face incidence gives $60-90+32=2$. The construction and its metric are independent of prime occupancy.
+\begin{figure}[htbp]\centering\input{figures/buckyball.tex}\caption{Directed-edge truncation: the twelve pentagons and twenty hexagons of the same envelope.}\end{figure}
+The reciprocal horn of radius $1/x$ for $x\ge1$ has volume $\pi\int_1^\infty x^{-2}dx=\pi$ and surface area $2\pi\int_1^\infty x^{-1}\sqrt{1+x^{-4}}dx=\infty$. The former closes under the squared radial measure while the latter retains the unbounded traversal. A compactification to the torus requires a specified change of coordinates; compact volume alone does not supply that map.

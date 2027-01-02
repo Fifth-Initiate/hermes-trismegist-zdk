@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
+import {openCarrier,call} from './storage.mjs';
+import {address,recover} from './worker/index.js';
+const dir=mkdtempSync(join(tmpdir(),'bowery-check-')),path=join(dir,'carrier.sqlite');
+try{
+ for(let i=0;i<9240;i++)assert.equal(recover(address(i)),i);
+ assert.throws(()=>recover([0,0,1,0,0,0]));
+ let db=openCarrier(path);
+ const p=await call(db,'alpha','write','POST',{kind:'person',name:'A',ability:'geometry',work:'Example',visibility:'private',url:''});
+ assert.equal((await call(db,'beta','read')).records.length,0);
+ await assert.rejects(call(db,'beta','write','POST',{kind:'person',id:p.id,name:'B',ability:'geometry',work:'Example',visibility:'directory'}));
+ await call(db,'alpha','write','POST',{kind:'person',id:p.id,name:'A',ability:'geometry',work:'Example',visibility:'directory',url:''});
+ let r=(await call(db,'beta','read')).records[0];assert.equal(r.body.name,'A');assert.equal((await call(db,'beta','address/'+r.address.join(':'))).id,p.id);
+ const c=await call(db,'beta','write','POST',{kind:'connection',target:p.id,note:'Discuss geometry'});
+ await assert.rejects(call(db,'beta','write','POST',{kind:'message',target:c.id,note:'Not yet permitted'}));
+ await assert.rejects(call(db,'beta','state','POST',{id:c.id,state:'accepted'}));
+ await call(db,'alpha','state','POST',{id:c.id,state:'accepted'});
+ await call(db,'beta','write','POST',{kind:'message',target:c.id,note:'Hello'});
+ assert((await call(db,'alpha','read')).records.some(x=>x.kind==='message'&&x.body.note==='Hello'));
+ assert(!(await call(db,'gamma','read')).records.some(x=>x.kind==='message'));
+ db.close();db=openCarrier(path);assert((await call(db,'alpha','read')).records.some(x=>x.kind==='message'));db.close();
+ const input=[{jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2024-11-05'}},{jsonrpc:'2.0',method:'notifications/initialized'},{jsonrpc:'2.0',id:2,method:'tools/list'},{jsonrpc:'2.0',id:3,method:'tools/call',params:{name:'bowery_read',arguments:{}}},{jsonrpc:'2.0',id:4,method:'tools/call',params:{name:'bowery_get',arguments:{phase:r.address}}}].map(x=>JSON.stringify(x)).join('\n')+'\n';
+ const child=spawnSync(process.execPath,[join(dirname(fileURLToPath(import.meta.url)),'mcp.mjs'),'--db',path,'--owner','alpha','--read-only'],{input,encoding:'utf8'});assert.equal(child.status,0,child.stderr);
+ const output=child.stdout.trim().split('\n').map(JSON.parse);assert.equal(output.length,4);assert.equal(output[0].result.serverInfo.name,'bowery-local');assert(!output[1].result.tools.some(t=>t.name==='bowery_message'));assert(JSON.parse(output[2].result.content[0].text).records.some(x=>x.kind==='message'));assert.equal(JSON.parse(output[3].result.content[0].text).id,p.id);
+ console.log('Local SQLite persistence, exact phase return, identity-scoped visibility, consent, private messages, and actual MCP stdio round trip pass.');
+}finally{rmSync(dir,{recursive:true,force:true})}

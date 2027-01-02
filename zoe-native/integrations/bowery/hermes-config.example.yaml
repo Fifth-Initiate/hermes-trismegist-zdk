@@ -1,0 +1,16 @@
+# Merge this entry into your existing ~/.hermes/config.yaml.
+mcp_servers:
+  bowery:
+    command: node
+    args:
+      - /absolute/path/to/hermes-agent/bowery/mcp.mjs
+      - --read-only
+    # Remove --read-only only if you want Hermes to write to your local directory.
+  native-rnk:
+    command: /absolute/path/to/hermes-native-private/native-rnk/.venv/bin/python
+    args:
+      - /absolute/path/to/hermes-native-private/native-rnk/rnk_mcp.py
+  magic-punch:
+    command: node
+    args:
+      - /absolute/path/to/hermes-native-private/magic-punch/mcp.cjs
