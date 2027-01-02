@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mycelial Prime Resonance V17 - Feldspathoid Cockpit</title>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#00020a; --fg:#d7fff0;
+      --green:#00ff88; --cyan:#00e5ff; --mag:#ff006a;
+      --red:#ff4444; --blue:#224488; --yellow:#ffd600;
+      --violet:#7c4dff; --orange:#ff6d00;
+      --panel:rgba(2, 6, 16, 0.45); --edge:rgba(0,229,255,.15);
+      --btn:rgba(0,0,0,0.6);
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body {
+      width:100%; height:100%; overflow:hidden;
+      background:var(--bg); color:var(--fg);
+      font-family:'Share Tech Mono', monospace;
+    }
+    body::before {
+      content:''; position:fixed; inset:0; pointer-events:none; z-index:1000; opacity:0.15;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    }
+    #particleCanvas { position:fixed; inset:0; z-index:0; }
+    
+    .ui-layer { position:absolute; inset:0; z-index:10; pointer-events:none; display:flex; flex-direction:column; padding:12px; gap:10px; }
+    .ui-layer > * { pointer-events:auto; transition:opacity 0.3s ease, transform 0.3s ease; }
+    .hidden-ui { opacity:0 !important; pointer-events:none !important; transform:scale(0.98); }
+
+    .top-bar { text-align:center; flex-shrink:0; background:rgba(0,0,0,0.55); padding:12px; border-radius:8px; border:1px solid var(--edge); backdrop-filter:blur(8px); }
+    h1 { font-family:'Orbitron',sans-serif; font-weight:900; font-size:clamp(0.9rem, 2vw, 1.4rem); letter-spacing:0.25em; color:#fff; text-transform:uppercase; text-shadow:0 0 15px var(--cyan), 0 0 30px var(--cyan); }
+    .sub { font-size:0.58rem; letter-spacing:0.3em; color:var(--violet); margin-top:4px; text-transform:uppercase; text-shadow:0 0 10px var(--violet); }
+    
+    .ctrl { display:flex; justify-content:center; gap:8px; margin-top:12px; flex-wrap:wrap; align-items:center; }
+    .btn { padding:6px 14px; background:var(--btn); border:1px solid var(--lime); border-radius:4px; color:var(--lime); cursor:pointer; transition:.15s; font-size:0.65rem; font-family:'Share Tech Mono', monospace; text-transform:uppercase; letter-spacing:0.12em; }
+    .btn:hover { background:rgba(57,255,20,0.15); box-shadow:0 0 12px rgba(57,255,20,0.4); }
+    .btn.on { background:var(--lime); color:#000; box-shadow:0 0 20px rgba(57,255,20,0.6); border-color:#fff; }
+    .btn-y { border-color:var(--yellow); color:var(--yellow); } .btn-y:hover { background:rgba(255,214,0,0.15); box-shadow:0 0 12px rgba(255,214,0,0.4); }
+    .btn-c { border-color:var(--cyan); color:var(--cyan); } .btn-c:hover { background:rgba(0,229,255,0.15); box-shadow:0 0 12px rgba(0,229,255,0.4); }
+    .btn-m { border-color:var(--mag); color:var(--mag); } .btn-m:hover { background:rgba(255,0,106,0.15); box-shadow:0 0 12px rgba(255,0,106,0.4); }
+    .btn-o { border-color:var(--orange); color:var(--orange); } .btn-o:hover { background:rgba(255,109,0,0.15); box-shadow:0 0 12px rgba(255,109,0,0.4); }
+    
+    .spd { border-color:var(--cyan); color:var(--cyan); box-shadow:0 0 5px rgba(0,229,255,0.08); }
+    .spd.active { background:rgba(0,229,255,0.25); color:#fff; box-shadow:0 0 14px rgba(0,229,255,0.4); border-color:#fff; }
+    .bits-in { width:85px; background:rgba(0,0,0,0.7); border:1px solid var(--cyan); color:var(--cyan); font-family:'Share Tech Mono', monospace; font-size:0.65rem; padding:6px 8px; outline:none; text-align:center; border-radius:4px; }
+
+    .cockpit-body { display:flex; flex:1; justify-content:space-between; gap:15px; min-height:0; pointer-events:none; }
+    .side-col { width:340px; display:flex; flex-direction:column; gap:10px; overflow-y:auto; pointer-events:auto; padding-right:4px; }
+    .side-col::-webkit-scrollbar { width:4px; } 
+    .side-col::-webkit-scrollbar-thumb { background:var(--cyan); border-radius:2px; }
+    
+    .center-view { flex:1; pointer-events:none; }
+
+    .bottom-bar { flex-shrink:0; pointer-events:auto; }
+
+    .panel {
+      background:var(--panel); border:1px solid rgba(0,229,255,0.25); border-top:2px solid var(--cyan); padding:12px; position:relative; overflow:hidden;
+      border-radius:6px; backdrop-filter:blur(6px); box-shadow:0 10px 30px rgba(0,0,0,0.6); flex-shrink:0; display:flex; flex-direction:column;
+    }
+    .panel::after { content:''; position:absolute; inset:0; background:repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.12) 2px, rgba(0,0,0,0.12) 4px); pointer-events:none; z-index:5; }
+    .panel.mag { border-top-color:var(--mag); border-color:rgba(255,0,106,0.25); } 
+    .panel.ylw { border-top-color:var(--yellow); border-color:rgba(255,214,0,0.25); }
+    .panel.vio { border-top-color:var(--violet); border-color:rgba(124,77,255,0.25); } 
+    .panel.full { border-top-color:var(--lime); border-color:rgba(57,255,20,0.25); }
+    
+    .ph { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid rgba(255,255,255,0.15); padding-bottom:5px; margin-bottom:8px; position:relative; z-index:10; }
+    .pt { font-family:'Orbitron', sans-serif; font-weight:700; font-size:0.55rem; letter-spacing:0.18em; text-transform:uppercase; color:#fff; text-shadow:0 0 6px rgba(255,255,255,0.4); }
+    .pb { font-size:0.52rem; letter-spacing:0.1em; font-weight:bold; }
+    
+    canvas.data-cv { width:100%; height:110px; display:block; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.1); border-radius:4px; position:relative; z-index:10; }
+    canvas.data-cv-full { height:120px; }
+    
+    .codon-line { font-family:'Orbitron', sans-serif; font-size:0.8rem; text-align:center; color:var(--yellow); padding:4px 0; letter-spacing:0.12em; text-shadow:0 0 10px var(--yellow); position:relative; z-index:10; min-height:1.5em; }
+    .irow { display:flex; gap:10px; flex-wrap:wrap; margin-top:6px; font-size:0.5rem; letter-spacing:0.06em; color:#aaa; position:relative; z-index:10; }
+    .irow.ctr { justify-content:center; }
+    .iv { font-weight:bold; color:#fff; }
+    
+    .c-c { color:var(--cyan); text-shadow:0 0 4px var(--cyan); } .c-m { color:var(--mag); text-shadow:0 0 4px var(--mag); }
+    .c-l { color:var(--lime); text-shadow:0 0 4px var(--lime); } .c-y { color:var(--yellow); text-shadow:0 0 4px var(--yellow); }
+    .c-v { color:var(--violet); text-shadow:0 0 4px var(--violet); } .c-o { color:var(--orange); text-shadow:0 0 4px var(--orange); }
+
+    .btn-grid { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:6px; position:relative; z-index:10; }
+    .btn-sm { background:rgba(0,0,0,0.6); color:#888; border:1px solid #333; padding:5px; font-size:0.45rem; cursor:pointer; border-radius:4px; text-transform:uppercase; transition:all 0.2s; font-family:'Share Tech Mono', monospace; }
+    .btn-sm.active { background:rgba(0,229,255,0.25); color:#fff; border-color:var(--cyan); text-shadow:0 0 5px var(--cyan); box-shadow:inset 0 0 8px rgba(0,229,255,0.3); }
+    .btn-sm:hover { border-color:var(--cyan); color:#fff; }
+
+    .slider-row { display:flex; align-items:center; gap:8px; margin:6px 0; position:relative; z-index:10; }
+    .slider-row label { flex:1; font-size:0.45rem; color:#bbb; text-transform:uppercase; }
+    .slider-row input { flex:1.5; height:3px; appearance:none; background:#333; outline:none; border-radius:2px; }
+    .slider-row input::-webkit-slider-thumb { appearance:none; width:10px; height:10px; background:var(--cyan); border-radius:50%; cursor:pointer; box-shadow:0 0 5px var(--cyan); }
+    .slider-row span { width:28px; text-align:right; font-size:0.45rem; color:#fff; }
+    
+    .agrid { display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; margin-top:4px; position:relative; z-index:10; }
+    .acell { border:1px solid rgba(255,255,255,0.05); padding:4px; font-size:0.45rem; letter-spacing:0.05em; background:rgba(124,77,255,0.05); transition:all 0.3s; text-align:center; border-radius:3px; }
+    .acell.hit { background:rgba(57,255,20,0.15); border-color:var(--lime); box-shadow:0 0 8px rgba(57,255,20,0.2); }
+    .acell .ap { color:var(--cyan); margin-bottom:2px; } .acell .ad { color:var(--yellow); }
+  </style>
+</head>
+<body>
+  <!-- 3D Topological Layer -->
+  <div id="particleCanvas"></div>
+
+  <!-- Heads Up Display Layer -->
+  <div class="ui-layer" id="uiLayer">
+    <div class="top-bar">
+      <header>
+        <h1>Mycelial Prime Resonance V17</h1>
+        <div class="sub">Feldspathoid Solid State Solution · Geometric Eigenvector Nash Equilibrium</div>
+      </header>
+      <div class="ctrl">
+        <button id="engBtn" class="btn btn-c">▶ Engage Auto-Sieve</button>
+        <button id="bnStart" class="btn btn-o">▶ Launch BigNum Worker</button>
+        <button id="pauseBtn" class="btn btn-m">⏸ Pause Engine</button>
+        <button id="restartBtn" class="btn btn-v">↻ Reset State</button>
+        <button id="dlPrimes" class="btn btn-y">⬇ Primes CSV</button>
+        <button id="dlTwins" class="btn">⬇ Twins CSV</button>
+        <button id="toggleUiBtn" class="btn" style="border-color:#aaa; color:#aaa;">👁 Toggle HUD</button>
+        
+        <label style="font-size:0.5rem;color:#888;letter-spacing:0.1em;margin-left:8px;">BITS</label>
+        <input id="bitsIn" class="bits-in" type="number" value="4096" min="4096" step="4096">
+        
+        <label style="font-size:0.5rem;color:#888;letter-spacing:0.1em;margin-left:4px;">SPEED</label>
+        <button class="spd btn" data-s="64">×64</button>
+        <button class="spd btn" data-s="1024">×1K</button>
+        <button class="spd btn active" data-s="8192">×8K</button>
+        <button class="spd btn" data-s="16384">×16K</button>
+      </div>
+    </div>
+
+    <div class="cockpit-body">
+      <!-- Left Column -->
+      <div class="side-col">
+        <div class="panel">
+          <div class="ph"><span class="pt">I · Liquidus Phase Sieve</span><span class="pb c-l" id="l-scan">SCAN: 2</span></div>
+          <canvas id="cvS" class="data-cv"></canvas>
+          <div class="irow">
+            <span>Primes: <span class="iv c-l" id="l-pc">0</span></span>
+            <span>Twins: <span class="iv c-c" id="l-tc">0</span></span>
+            <span>Rate: <span class="iv c-y" id="l-rate">0/s</span></span>
+          </div>
+        </div>
+        
+        <div class="panel mag">
+          <div class="ph"><span class="pt">II · Torus Φ(u,v) Target Lift</span><span class="pb c-m" id="l-u">u: 0</span></div>
+          <canvas id="cvT" class="data-cv"></canvas>
+          <div class="irow">
+            <span>Rails U₁₂: <span class="c-c">5</span> <span class="c-m">11</span></span>
+            <span>Phase: <span class="iv c-y" id="l-phase">0.000</span></span>
+          </div>
+        </div>
+
+        <div class="panel ylw">
+          <div class="ph"><span class="pt">Geometry Matrix</span><span class="pb c-y">Topology</span></div>
+          <div class="btn-grid" id="shapeModes">
+            <button class="btn-sm active" data-mode="primeResonance">Resonance</button>
+            <button class="btn-sm" data-mode="entanglement">Hopf Link</button>
+            <button class="btn-sm" data-mode="torus">Torus</button>
+            <button class="btn-sm" data-mode="klein">Klein</button>
+            <button class="btn-sm" data-mode="tesseract">Tesseract</button>
+            <button class="btn-sm" data-mode="lattice">Lattice</button>
+          </div>
+          <div class="btn-grid" id="colorModes" style="margin-top:8px;">
+            <button class="btn-sm active" data-mode="default">Feldspathoid</button>
+            <button class="btn-sm" data-mode="quantum">Quantum</button>
+            <button class="btn-sm" data-mode="fire">Thermal</button>
+            <button class="btn-sm" data-mode="ice">Cryo</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="ph"><span class="pt">Lattice Kinematics</span><span class="pb c-l">Settings</span></div>
+          <div id="slidersMotion"></div>
+        </div>
+      </div>
+
+      <!-- Center Viewport -->
+      <div class="center-view"></div>
+
+      <!-- Right Column -->
+      <div class="side-col">
+        <div class="panel ylw">
+          <div class="ph"><span class="pt">III · Riemann ζ(s)</span><span class="pb c-y" id="l-zn">N: 0</span></div>
+          <canvas id="cvZ" class="data-cv"></canvas>
+          <div class="irow ctr"><span class="c-v" id="l-brun" style="font-size:0.5rem;">Brun B₂: accumulating…</span></div>
+        </div>
+
+        <div class="panel vio">
+          <div class="ph"><span class="pt">IV · Catalan e^(i2π)</span><span class="pb c-v">k=7</span></div>
+          <canvas id="cvC" class="data-cv"></canvas>
+          <div class="irow ctr"><span>y²=x³+7 <span class="c-o">(secp256k1)</span></span></div>
+        </div>
+
+        <div class="panel full">
+          <div class="ph"><span class="pt">V · Anchor Constraints</span><span class="pb c-o" id="l-res">Pairs: 0</span></div>
+          <div class="agrid" id="agrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Transcription Bar -->
+    <div class="bottom-bar panel full">
+      <div class="ph"><span class="pt">VI · Universal Genetic Transduction</span><span class="pb c-o">Sequence</span></div>
+      <div class="codon-line" id="l-codon">[ AWAITING TRANSCRIPTION ]</div>
+      <canvas id="cvG" class="data-cv data-cv-full"></canvas>
+      <div class="irow ctr">
+        <span>U₁₂: <span class="iv c-m">1→C</span> <span class="iv c-c">5→A</span> <span class="iv c-l">7→G</span> <span class="iv c-y">11→U</span></span>
+        <span>The Feldspathoid Solution streams deterministic vectors traversing the exact continuous flow.</span>
+      </div>
+    </div>
+  </div>
+
+<script type="module">
+  import * as THREE from 'three';
+
+  // ── STATE FOR MODULE SCOPE ──
+  let wRun = false;
+  let curBits = 4096;
+  let curSpd = 8192;
+  let zetaN = 0; 
+  let globalStartedAt = Date.now();
+  let stepsPerFrame = 8192;
+
+  // ── BIGNUM WORKER (IN-THREAD ASYNC) ──
+  const BigNumWorker = (() => {
+    const D=2n, T=3n, TM=D*T, PM=D*TM, PKM=TM*PM;
+    const CT1=1, CT2=2, CS={[CT1]:5n,[CT2]:11n};
+    const KD="0.0195500086538741774448673273737981051177728923097727254690318544931787335323027502673656990170589057160802913904119341131074660644480347009632898185349509087342738283600734394092969361024470062049205101624981449494802853588174081207879451465051785433830615718767859225532511386064315801076944528192887588397196193896451988135271654437888521450808088487613551340962151353607523743557752417384725679053134656023586552964823841205307341244306208620025337072096693456374475880893002432463010441196713101694346773727808897539258106115717653032149737626645736010733963719041835555714224501253940630139235311695877792302995107124947943737024254199096437730992119919580468178659551491124684903141311011115581438001020023141463474249727250118019673904762608023932834271401966478030414457044346415463372778930245789671888960475859802666035032074635206261307213133879248697996992049837857148452089782854354914947274144561694167401033562741182082094685641113507820375001518433854873223112113872125009513467273126210183566616231115913211263855363929072961816839846677404536211733657022437960855965545628181896691543213047786647987756718475507875552730220801569366450317007943863778347967682705914102943010533673652021378757223073185580847517827573770212202037674463357393255271465877633838199673763520457091972193755506950559977390269921767280958208420529924646508874333897054302118866549978995104079196378595272555511793259217032010884708589596898177099057737243752870005338100031386887073323968822294408822510254107391173806536646132366279239359138265051284012743698375552397634891245823593600801409836111835844223388443148121701279546408594684242739606482071025086777924900783367974059277379612453920771362623389133094016395976219863142056977607947113856343564495760682739625629782920461008114128965921893458700450013424720716704359016478040665581773557479031406907917451221319164488704340983461303945085922935769106590946955736847876985195978276923155750180218696023351036808306053876733637903323541747683518405233442413376297270652823722894029262555977005874935665525778842109353081405411681653303285957044901947608000720112933369011814934807038728872589428489072313242116165023522502410048645301290591658267096865078218526593396231860587040006145581817546697156995388291118745676078781033451160372903605146810388886536";
+    const KPAD=2048,KSGUARD=96,PFLIM=72271;
+    const MR_BASES=[2n,3n,5n,7n,11n,13n,17n];
+    let running=false,speed=256,startedAt=0,bits=4096,ctx_=null,lanes_=null,blocked_=null,wTicks=0;
+    let onPairCb=null, onTelCb=null;
+
+    function bPP(lim){const c=new Uint8Array(lim+1),p=[];for(let n=2;n<=lim;n++){if(c[n])continue;if(n>=5)p.push(n);if(n*n<=lim)for(let m=n*n;m<=lim;m+=n)c[m]=1;}return p;}
+    const SP=bPP(PFLIM);
+
+    function dFB(d){const pt=d.indexOf(".");return pt<0?0:Math.floor((d.length-pt-1)*Math.log2(10));}
+    function bSD(d,b){const pt=d.indexOf(".");const dg=d.replace(".","");const fd=pt<0?0:d.length-pt-1;return(BigInt(dg)<<BigInt(b))/(10n**BigInt(fd));}
+    function lAU(q,b){const sc=1n<<BigInt(b);let qp=q,s=0n;for(let i=0;;i++){const t=sc/(BigInt(2*i+1)*qp);if(!t)break;s+=t;qp*=q*q;}return 2n*s;}
+    function lR(n,dn,b){const sc=1n<<BigInt(b);const yn=n-dn,yd=n+dn;let pn=yn,pd=yd,s=0n;for(let i=0;;i++){const t=(sc*pn)/(BigInt(2*i+1)*pd);if(!t)break;s+=t;pn*=yn*yn;pd*=yd*yd;}return 2n*s;}
+    function bKS(b){const wb=b+KSGUARD;return((lR(T**PM,D**19n,wb)*(1n<<BigInt(wb)))/lAU(3n,wb))>>BigInt(KSGUARD);}
+    function bKSc(b){return b+32<=dFB(KD)?bSD(KD,b):bKS(b);}
+    function cD(v,d){return v<=0n?0n:(v+d-1n)/d;}
+    function fS(v,sc,dg=8){const w=v/sc;let f=v%sc;if(f<0n)f+=sc;return w+"."+((f*(10n**BigInt(dg)))/sc).toString().padStart(dg,"0");}
+
+    function bCtx(nb){
+      const pr=nb+KPAD, P=1n<<BigInt(pr), KP=bKSc(pr);
+      return {bits:nb, P, KP, bb:(PM*P)/KP, bf:PM*P-((PM*P)/KP)*KP };
+    }
+
+    function mI(a,mod){let t=0,nt=1,r=mod,nr=a%mod;while(nr){const q=Math.floor(r/nr);[t,nt]=[nt,t-q*nt];[r,nr]=[nr,r-q*nr];}return t<0?t+mod:t;}
+    function bBR(){
+      const bP=new Uint32Array(SP.length),bQ=new Uint32Array(SP.length),cP=new Uint32Array(SP.length),cQ=new Uint32Array(SP.length);
+      for(let i=0;i<SP.length;i++){const sp=SP[i],inv=mI(12,sp);bP[i]=((sp-(5%sp))*inv)%sp;bQ[i]=((sp-(7%sp))*inv)%sp;cP[i]=((sp-(11%sp))*inv)%sp;cQ[i]=((sp-(13%sp))*inv)%sp;}
+      return {bP,bQ,cP,cQ};
+    }
+
+    function iLane(col){
+      const c=CS[col], lower=1n<<BigInt(ctx_.bits-1), nT=cD(lower>c?lower-c:0n,12n), num=ctx_.KP*nT-c*ctx_.P;
+      let j=cD(num,12n*ctx_.P), s=c*ctx_.P+12n*ctx_.P*j, n=s/ctx_.KP, frac=s-n*ctx_.KP, p=12n*n+c, q=p+2n;
+      while(p<lower){const a=adv({j,n,frac,col,p,q}); j=a.j;n=a.n;frac=a.frac;p=a.p;q=a.q;}
+      return {j,n,frac,col,p,q};
+    }
+
+    function adv(lane){
+      let step=ctx_.bb, frac=lane.frac+ctx_.bf;
+      if(frac>=ctx_.KP){frac-=ctx_.KP;step+=1n;}
+      const n=lane.n+step, c=CS[lane.col];
+      return {j:lane.j+1n, n, frac, col:lane.col, p:12n*n+c, q:12n*n+c+2n};
+    }
+
+    function mPow(b,e,m){let r=1n,v=b%m,x=e;while(x>0n){if(x&1n)r=(r*v)%m;v=(v*v)%m;x>>=1n;}return r;}
+    function mPass(n,a,d,r){if(a>=n)return true;let x=mPow(a,d,n);if(x===1n||x===n-1n)return true;for(let i=1n;i<r;i++){x=(x*x)%n;if(x===n-1n)return true;}return false;}
+    function isPP(n){
+      let d=n-1n,r=0n;while(!(d&1n)){d>>=1n;r+=1n;}
+      for(const a of MR_BASES)if(!mPass(n,a,d,r))return false;
+      return true;
+    }
+
+    function pfLane(lane){
+      const tp=lane.col===CT1?blocked_.bP:blocked_.cP, tq=lane.col===CT1?blocked_.bQ:blocked_.cQ;
+      for(let i=0;i<SP.length;i++){const r=Number(lane.n%BigInt(SP[i]));if(r===tp[i]||r===tq[i])return false;}
+      return true;
+    }
+
+    function tick(){
+      if(!running) return;
+      const end = Date.now() + 15; 
+      while(Date.now() < end) {
+        const lane=lanes_[wTicks&1], next=adv(lane); lanes_[wTicks&1]=next;
+        wTicks++;
+        if(!pfLane(next)) continue;
+        if(isPP(next.p) && isPP(next.q)){
+          if(onPairCb) onPairCb({p:next.p.toString(), q:next.q.toString(), column:next.col===CT1?'T1':'T2', phase:fS(next.frac,ctx_.P,8), K:ctx_.KP.toString(), P:ctx_.P.toString(), rho:next.frac.toString(), ms:Date.now()-startedAt, bits});
+        }
+      }
+      if(onTelCb) onTelCb({phase: fS(lanes_[0].frac,ctx_.P,8)});
+      setTimeout(tick, 0);
+    }
+
+    return {
+      start: (b, s, pairCb, telCb) => {
+        bits = Math.max(4096, Number(b)||4096); speed = s||128;
+        onPairCb = pairCb; onTelCb = telCb;
+        ctx_ = bCtx(bits); blocked_ = bBR(); lanes_ = [iLane(CT1), iLane(CT2)];
+        wTicks = 0; startedAt = Date.now(); running = true; tick();
+      },
+      stop: () => { running = false; },
+      setSpeed: (s) => { speed = s||128; }
+    };
+  })();
+
+  // ── GLOBALS ────────────────────────────────
+  const phi = (1 + Math.sqrt(5)) / 2;
+  const criticalLine = 0.5;
+  const wolfFifth = 1.0136432647705078;
+  const KAPPA = 12 * Math.log2(3) - 19;
+  const WR = 531441 / 524288;
+  const PM = 12;
+  const BRUN_K = 1.902160583104;
+
+  const CLR = {cyan:'#00e5ff', mag:'#ff006a', lime:'#39ff14', yellow:'#ffd600', violet:'#7c4dff', orange:'#ff6d00'};
+  const RCOL = {5:'#00e5ff', 7:'#39ff14', 11:'#ff006a', 1:'#7c4dff'};
+  const DIPOLE = {5:7, 7:5, 11:1, 1:11};
+
+  const ANCHORS = [
+    { p:[3,5,7],           d:2,     lbl:'Δ2 · overlapping twin' },
+    { p:[3,7,11],          d:4,     lbl:'Δ4 · sym gap-4' },
+    { p:[5,11,17],         d:6,     lbl:'Δ6 · BASE-TUPLE of 6' },
+    { p:[3,11,19],         d:8,     lbl:'Δ8 · sym gap-8' },
+    { p:[3,13,23],         d:10,    lbl:'Δ10 · sym gap-10' },
+    { p:[5,17,29],         d:12,    lbl:'Δ12 · sym gap-12' },
+    { p:[3,17,31],         d:14,    lbl:'Δ14 · sym gap-14' },
+    { p:[5,23,41],         d:18,    lbl:'Δ18 · sym gap-18' },
+    { p:[3,23,43],         d:20,    lbl:'Δ20 · sym gap-20' },
+    { p:[3,67,131],        d:64,    lbl:'Δ64 · sym gap-64' },
+    { p:[43,811,1579],     d:768,   lbl:'Δ768 · sym gap-768' },
+    { p:[3,32771,65539],   d:32768, lbl:'Δ32768=2¹⁵' },
+  ];
+  const AMAP = new Map();
+  ANCHORS.forEach((a,i)=>a.p.forEach(q=>{if(!AMAP.has(q))AMAP.set(q,[]);AMAP.get(q).push(i);}));
+
+  const CODON_TABLE = {
+    'CAG':'Glutamine (Polar)', 'AGU':'Serine (α-Helix)', 'UCA':'Serine (α-Helix)', 
+    'AGC':'Serine (α-Helix)', 'UCG':'Serine (α-Helix)', 'GAC':'Aspartate (-Charge)',
+    'GUC':'Valine (Hydro)', 'CGA':'Arginine (+Charge)', 'GCA':'Alanine (Backbone)', 'UAG':'STOP'
+  };
+
+  function getNuc(p){ const m=Number(BigInt(p)%12n); return m===1?'C':m===5?'A':m===7?'G':m===11?'U':'C'; }
+  function fT(s,k=12){ s=s.toString(); return s.length<=k*2 ? s : s.slice(0,k)+'…'+s.slice(-k); }
+
+  class Ring {
+    constructor(c){this.c=c;this.b=new Array(c);this.h=0;this.s=0;}
+    push(v){this.b[this.h]=v;this.h=(this.h+1)%this.c;if(this.s<this.c)this.s++;}
+    forEach(fn){if(!this.s)return;const st=this.s<this.c?0:this.h;for(let i=0;i<this.s;i++)fn(this.b[(st+i)%this.c],i);}
+    toArr(){const a=[];this.forEach(v=>a.push(v));return a;}
+    last(){return this.s?this.b[(this.h-1+this.c)%this.c]:null;}
+    clear(){this.h=0;this.s=0;}
+    get size(){return this.s;}
+  }
+
+  class SW {
+    constructor(h, chunkCap=10000){
+      this.h=h;
+      this.chunks=[];
+      this.buf=[h+'\n'];
+      this.chunkCap=chunkCap;
+    }
+    write(l){
+      this.buf.push(l+'\n');
+      if(this.buf.length >= this.chunkCap){
+        this.chunks.push(new Blob(this.buf, {type:'text/csv'}));
+        this.buf=[];
+      }
+    }
+    download(fn){
+      const bl = new Blob([...this.chunks, ...this.buf], {type:'text/csv;charset=utf-8'});
+      const u = URL.createObjectURL(bl);
+      const a = document.createElement('a'); a.href = u; a.download = fn;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(()=>URL.revokeObjectURL(u), 1500);
+    }
+    reset(){
+      this.chunks=[];
+      this.buf=[this.h+'\n'];
+    }
+  }
+
+  // ── APP STATE ────────────────────────────────
+  let engineRunning = false, scanN = 2, totalPrimes = 0, pairCount = 0, lastP = null;
+  let brunSum = 0;
+  // The large pair retains both integer divisions and reciprocal contribution.
+  const bigTorusR = new Ring(600);
+  function liftPrime(p, K, P) {
+    const u=p/6n, rail=p%12n, M=12n*P, t=u*K, h=t%M;
+    return {u, rail:Number(rail), h, w:(t-h)/M, K, P,
+      v:Number((h<<48n)/M)/2**48*12, isBigNum:true};
+  }
+  function admitBigPair(pair) {
+    const p=BigInt(pair.p), q=BigInt(pair.q), K=BigInt(pair.K), P=BigInt(pair.P);
+    const a=liftPrime(p,K,P), b=liftPrime(q,K,P);
+    bigTorusR.push(a); bigTorusR.push(b);
+    torusR.push(a); torusR.push(b);
+    return {a,b, numerator:p+q, denominator:p*q, third:q+2n};
+  }
+  let rateAccum = 0, rateTs = Date.now(), displayRate = 0;
+  
+  const sievePrimes = [];
+  const primSet = new Set();
+  const torusR = new Ring(600), codonR = new Ring(200), brunR = new Ring(240), zetaR = new Ring(200);
+  const pCSV = new SW('i,p,bits,column,p_mod12,phase,is_bignum,time_sec');
+  const tCSV = new SW('i,p,q,bits,column,p_mod12,q_mod12,phase,is_bignum,time_sec,K,P,rho,p_u,p_h,p_w,q_u,q_h,q_w,reciprocal_numerator,reciprocal_denominator');
+
+  const ZZ = [14.1347,21.022,25.0109,30.4249,32.9351,37.5862,40.9187,43.3271,48.0052,49.7738];
+  let zZI=0, zT=ZZ[0], zRe=0, zIm=0;
+  function zStep(){const n=zetaN+1,m=Math.pow(n,-0.5),a=-zT*Math.log(n);zRe+=m*Math.cos(a);zIm+=m*Math.sin(a);zetaN++;zetaR.push([zRe,zIm]);}
+  function zRebuild(){zRe=0;zIm=0;zetaN=0;zetaR.clear();const N=Math.min(totalPrimes, 400);for(let i=0;i<N;i++)zStep();}
+
+  const anchorHit = new Array(ANCHORS.length).fill(false);
+  const anchorCount = new Array(ANCHORS.length).fill(0);
+  function checkAnchors(p) {
+    const indices = AMAP.get(p);
+    if (!indices) return null;
+    for (const i of indices) {
+      if (anchorHit[i]) continue;
+      anchorCount[i]++;
+      if (anchorCount[i] === ANCHORS[i].p.length) {
+        if (ANCHORS[i].p.every(q => primSet.has(q))) {
+          anchorHit[i] = true;
+          return ANCHORS[i];
+        }
+      }
+    }
+    return null;
+  }
+
+  function isPrime(x) {
+    if (x < 2) return false;
+    if (x === 2 || x === 3) return true;
+    if (x % 2 === 0 || x % 3 === 0) return false;
+    const lim = Math.sqrt(x);
+    for (let i=0; i<sievePrimes.length; i++) {
+      if (sievePrimes[i] > lim) break;
+      if (x % sievePrimes[i] === 0) return false;
+    }
+    return true;
+  }
+
+  // ── AUDIO ───────────────────────────────────
+  let AC=null, mGain=null, lastAMs=0;
+  const BH = 256.87;
+  const FQ = {C:BH, A:BH*5/4, G:BH*3/2, Gw:BH*WR/8, U:BH*15/8};
+  
+  function initAudio(){
+    if(AC)return; const Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx)return;
+    AC=new Ctx(); mGain=AC.createGain(); mGain.gain.value=0.15;
+    const comp=AC.createDynamicsCompressor(); comp.threshold.value=-20; comp.ratio.value=8; comp.attack.value=0.005; comp.release.value=0.25;
+    const rLen = AC.sampleRate * 1.5; const rBuf = AC.createBuffer(2, rLen, AC.sampleRate);
+    for(let c=0; c<2; c++) { const d = rBuf.getChannelData(c); for(let i=0; i<rLen; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / rLen, 2.5); }
+    const conv = AC.createConvolver(); conv.buffer = rBuf;
+    const revGain = AC.createGain(); revGain.gain.value = 0.2;
+    mGain.connect(comp); comp.connect(conv); conv.connect(revGain); revGain.connect(AC.destination); comp.connect(AC.destination);
+    [{f:BH*0.5,g:0.04},{f:BH,g:0.04},{f:FQ.G,g:0.03}].forEach(x=>{ const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=x.f;g.gain.value=x.g;o.connect(g);g.connect(mGain);o.start(); });
+  }
+
+  function audioCodon(codon, isTwin, isBigNum){
+    if(!AC)return; const now=Date.now();
+    // 30ms universal throttle to prevent AudioContext crash from 80k/sec Sieve speed
+    if(now-lastAMs < 30) return;
+    lastAMs=now;
+    const t0 = AC.currentTime + 0.01, dur = isBigNum ? 2.5 : isTwin ? 1.5 : 0.4, pk = isBigNum ? 0.6 : isTwin ? 0.4 : 0.15;
+    codon.split('').forEach((b,i)=>{
+      const f = (FQ[b]||BH) * Math.pow(2, i-1), o=AC.createOscillator(), g=AC.createGain();
+      o.type = i===1?'triangle':'sine'; o.frequency.value=f;
+      g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(pk, t0+0.04); g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+      o.connect(g); g.connect(mGain); o.start(t0); o.stop(t0+dur+0.1);
+    });
+    if(isBigNum){
+      const o=AC.createOscillator(), g=AC.createGain(); o.type='sawtooth'; o.frequency.value=BH * 0.25;
+      g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(0.8, t0+0.05); g.gain.exponentialRampToValueAtTime(0.0001, t0+3.0);
+      o.connect(g); g.connect(mGain); o.start(t0); o.stop(t0+3.5);
+    }
+  }
+
+  // ── THREE.JS ENGINE ─────────────────────────
+  const settings = { particleCount:4000, pSize:0.45, sRad:16, mov:0.04, damp:0.965, turb:0.002 };
+  let shapeMode='primeResonance', colorMode='default', time=0, frame=0, lastTs=performance.now();
+  let lineDirty = true, lastLineBuild = -999;
+  let currentResP = 11;
+
+  const scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(0x000105,0.015);
+  const camera=new THREE.PerspectiveCamera(65, window.innerWidth/window.innerHeight, 0.1, 1000); 
+  camera.position.z=65; 
+
+  const renderer=new THREE.WebGLRenderer({antialias:true, alpha:true, powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); renderer.setSize(window.innerWidth, window.innerHeight);
+  const pc = document.getElementById('particleCanvas');
+  if(pc) pc.appendChild(renderer.domElement);
+
+  window.addEventListener('resize', () => {
+    if (camera && renderer) {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+  });
+
+  let pts=null, lines=null;
+  let pGeo=null, lineGeometry=null, pMat=null, lineMaterial=null;
+  let pos=null, vel=null, tgt=null, col=null, phs=null;
+  let pAttr=null, cAttr=null, linePosAttr=null, lineColorAttr=null;
+
+  const paletteCache = {
+    default: [[0,1,0.53], [0,0.53,1], [1,0,0.53], [1,0.53,0], [0.53,0,1]],
+    spectrum: [[1,0,0], [1,1,0], [0,1,0], [0,1,1], [0,0,1], [1,0,1]],
+    quantum: [[0,1,1], [1,0,1], [1,1,0], [0,1,0.53], [1,0.53,0], [0,0.53,1]],
+    fire: [[1,0,0], [1,0.2,0], [1,0.4,0], [1,0.6,0], [1,0.8,0], [1,1,0]],
+    ice: [[0,1,1], [0,0.8,1], [0,0.6,1], [0,0.4,1], [0,0.2,1], [0,0,1]],
+    hvc: [[1,0,0], [0,1,0], [0,0,1], [1,1,0], [0,1,1], [1,0,1]]
+  };
+
+  function hslToRgb(h, s, l) {
+    h = ((h % 1) + 1) % 1; s = Math.max(0, Math.min(1, s)); l = Math.max(0, Math.min(1, l));
+    if (s === 0) return [l,l,l];
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+    const h2r = (pp, qq, t) => {
+      if (t < 0) t += 1; if (t > 1) t -= 1;
+      if (t < 1/6) return pp + (qq - pp) * 6 * t;
+      if (t < 1/2) return qq;
+      if (t < 2/3) return pp + (qq - pp) * (2/3 - t) * 6;
+      return pp;
+    };
+    return [h2r(p,q,h+1/3), h2r(p,q,h), h2r(p,q,h-1/3)];
+  }
+
+  function colorFromMode(i, phase) {
+    const t = time * 0.3; let rgb;
+    switch (colorMode) {
+      case 'spectrum': rgb = hslToRgb((i / settings.particleCount + t * 0.06) % 1, 0.95, 0.55); break;
+      case 'quantum': rgb = hslToRgb((phase * 0.15 + t * 0.03) % 1, 1, 0.55); break;
+      case 'fire': rgb = hslToRgb(0.02 + 0.08 * Math.sin(phase + t), 1, 0.45 + 0.12 * Math.sin(phase * 2 + t)); break;
+      case 'ice': rgb = hslToRgb(0.55 + 0.05 * Math.sin(phase + t), 0.95, 0.55); break;
+      case 'hvc': const h = ((i % 12) * (7 / 12) + 0.02 * Math.sin(phase) + 0.03 * Math.sin(t + i * 0.01)) % 1; rgb = hslToRgb(h, 0.8, 0.35 + 0.28 * Math.sin(phase * 0.7 + t)); break;
+      default: rgb = paletteCache.default[i % paletteCache.default.length];
+    }
+    return rgb;
+  }
+
+  function allocArrays(count) {
+    pos = new Float32Array(count * 3); vel = new Float32Array(count * 3);
+    tgt = new Float32Array(count * 3); col = new Float32Array(count * 3);
+    phs = new Float32Array(count);
+  }
+
+  function makeSlider(labelTxt, min, max, step, key, onChg=null) {
+    const cont = document.getElementById('slidersMotion');
+    if (!cont) return;
+    const row = document.createElement('div'); row.className = 'slider-row';
+    const lbl = document.createElement('label'); lbl.textContent = labelTxt;
+    const inp = document.createElement('input'); inp.type = 'range'; inp.min = min; inp.max = max; inp.step = step; inp.value = settings[key];
+    const sp = document.createElement('span'); sp.textContent = Number(settings[key]).toFixed(step >= 1 ? 0 : 2);
+    inp.addEventListener('input', () => { settings[key] = parseFloat(inp.value); sp.textContent = Number(settings[key]).toFixed(step >= 1 ? 0 : 2); if (onChg) onChg(); });
+    row.appendChild(lbl); row.appendChild(inp); row.appendChild(sp); cont.appendChild(row);
+  }
+
+  function edgeTarget(i, edges, verts, count) {
+    const edge = edges[i % edges.length];
+    const t = ((i / (count / edges.length)) % 1 + 1) % 1;
+    const a = verts[edge[0]], b = verts[edge[1]];
+    return [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]), a[2] + t * (b[2] - a[2])];
+  }
+
+  function rebuildParticleSystem() {
+    if (pts) { scene.remove(pts); pGeo.dispose(); pMat.dispose(); }
+    if (lines) { scene.remove(lines); lineGeometry.dispose(); lineMaterial.dispose(); }
+    const count = settings.particleCount | 0;
+    allocArrays(count);
+
+    pGeo = new THREE.BufferGeometry();
+    pAttr = new THREE.BufferAttribute(pos, 3); cAttr = new THREE.BufferAttribute(col, 3);
+    pAttr.setUsage(THREE.DynamicDrawUsage); cAttr.setUsage(THREE.DynamicDrawUsage);
+    pGeo.setAttribute('position', pAttr); pGeo.setAttribute('color', cAttr);
+
+    pMat = new THREE.ShaderMaterial({
+      uniforms:{ pSize:{ value:settings.pSize }, time:{ value:0 }, wolfFifth:{ value:wolfFifth } },
+      vertexColors: true,
+      vertexShader:`
+        varying vec3 vC;
+        uniform float pSize;
+        uniform float time;
+        uniform float wolfFifth;
+        void main(){
+          vC = color;
+          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+          float p = 1.0 + 0.15 * sin(time * 2.0 + length(position) * 0.2);
+          gl_PointSize = pSize * p * (250.0 / -mvPos.z);
+          gl_Position = projectionMatrix * mvPos;
+        }
+      `,
+      fragmentShader:`
+        varying vec3 vC;
+        void main(){
+          vec2 c = gl_PointCoord - vec2(0.5);
+          float d = length(c);
+          if (d > 0.5) discard;
+          float a = smoothstep(0.5, 0.0, d);
+          gl_FragColor = vec4(vC * (0.6 + 0.4 * a), a * 0.85);
+        }
+      `,
+      transparent:true, depthWrite:false, blending:THREE.AdditiveBlending
+    });
+    pts = new THREE.Points(pGeo, pMat); scene.add(pts);
+
+    lineGeometry = new THREE.BufferGeometry();
+    const maxVerts = Math.max(2, settings.maxConnections | 0) * 2;
+    linePosAttr = new THREE.BufferAttribute(new Float32Array(maxVerts * 3), 3); lineColorAttr = new THREE.BufferAttribute(new Float32Array(maxVerts * 3), 3);
+    linePosAttr.setUsage(THREE.DynamicDrawUsage); lineColorAttr.setUsage(THREE.DynamicDrawUsage);
+    lineGeometry.setAttribute('position', linePosAttr); lineGeometry.setAttribute('color', lineColorAttr); lineGeometry.setDrawRange(0, 0);
+    lineMaterial = new THREE.LineBasicMaterial({ vertexColors:true, transparent:true, opacity:settings.connectionOpacity, blending:THREE.AdditiveBlending });
+    lines = new THREE.LineSegments(lineGeometry, lineMaterial); scene.add(lines);
+
+    calcTgts();
+    for (let i = 0; i < count; i++) {
+      const i3 = i * 3;
+      pos[i3] = tgt[i3] + (Math.random() - 0.5) * 0.3; pos[i3+1] = tgt[i3+1] + (Math.random() - 0.5) * 0.3; pos[i3+2] = tgt[i3+2] + (Math.random() - 0.5) * 0.3;
+      vel[i3] = (Math.random() - 0.5) * 0.03; vel[i3+1] = (Math.random() - 0.5) * 0.03; vel[i3+2] = (Math.random() - 0.5) * 0.03;
+      phs[i] = Math.random() * Math.PI * 2;
+      const rgb = colorFromMode(i, phs[i]);
+      col[i3] = rgb[0]; col[i3+1] = rgb[1]; col[i3+2] = rgb[2];
+    }
+    pAttr.needsUpdate = true; cAttr.needsUpdate = true; lineDirty = true;
+  }
+
+  function calcTgts() {
+    const count = settings.particleCount | 0;
+    const radius = settings.sRad;
+
+    switch (shapeMode) {
+      case 'free':
+        for (let i = 0; i < count; i++) {
+          const i3 = i * 3, u = Math.random(), v = Math.random(), theta = u * 2.0 * Math.PI, phiAng = Math.acos(2.0 * v - 1.0), r = Math.cbrt(Math.random()) * radius;
+          tgt[i3] = r * Math.sin(phiAng) * Math.cos(theta); tgt[i3+1] = r * Math.sin(phiAng) * Math.sin(theta); tgt[i3+2] = r * Math.cos(phiAng);
+        }
+        break;
+      case 'primeResonance':
+        for (let i = 0; i < count; i++) {
+          const t = i / count, theta = t * Math.PI * 2 * (currentResP % 17 + 1), phiA = Math.acos(2 * t - 1);
+          const res = Math.sin(theta) * Math.cos(theta/2) * Math.sin(2*Math.PI*((theta % 3)/3));
+          const rr = radius * (0.6 + 0.4 * Math.abs(res));
+          const i3 = i * 3;
+          tgt[i3] = rr * Math.sin(phiA) * Math.cos(theta); tgt[i3+1] = rr * Math.cos(phiA); tgt[i3+2] = rr * Math.sin(phiA) * Math.sin(theta);
+        }
+        break;
+      case 'sphere':
+      case 'fibonacciSphere':
+        for (let i = 0; i < count; i++) {
+          const y = 1 - (i / Math.max(1, count - 1)) * 2, rr = Math.sqrt(1 - y * y), theta = i * Math.PI * phi;
+          const i3 = i * 3;
+          tgt[i3] = Math.cos(theta) * rr * radius; tgt[i3+1] = y * radius; tgt[i3+2] = Math.sin(theta) * rr * radius;
+        }
+        break;
+      case 'entanglement':
+        for (let i = 0; i < count; i++) {
+          const t = (i / count) * Math.PI * 2, strand = i % 2 === 0 ? 1 : -1, i3 = i * 3, r_ent = radius * 0.7;
+          tgt[i3] = Math.cos(3*t) * (r_ent + strand * Math.cos(2*t)*r_ent*0.5); tgt[i3+1] = Math.sin(3*t) * (r_ent + strand * Math.cos(2*t)*r_ent*0.5); tgt[i3+2] = strand * Math.sin(2*t) * r_ent;
+        }
+        break;
+      case 'torus':
+        for (let i = 0; i < count; i++) {
+          const theta = i * Math.PI * 2 * phi, v = Math.acos(2 * (i / count) - 1), r1 = 12, r2 = 4, i3 = i * 3;
+          tgt[i3] = (r1 + r2 * Math.cos(v)) * Math.cos(theta); tgt[i3+1] = r2 * Math.sin(v); tgt[i3+2] = (r1 + r2 * Math.cos(v)) * Math.sin(theta);
+        }
+        break;
+      case 'helix':
+        for (let i = 0; i < count; i++) {
+          const t = i / count, a = i * Math.PI * 2 * phi, a_strand = t * Math.PI * 2 * 18, i3 = i * 3;
+          tgt[i3] = radius * Math.cos(a_strand + a * 0.1); tgt[i3+1] = (t - 0.5) * radius * 2; tgt[i3+2] = radius * Math.sin(a_strand + a * 0.1);
+        }
+        break;
+      case 'wave':
+        const side = Math.ceil(Math.sqrt(count));
+        for (let i = 0; i < count; i++) {
+          const row = i % side, col = Math.floor(i / side), gx = (row / side - 0.5) * radius * 2, gz = (col / side - 0.5) * radius * 2, i3 = i * 3;
+          tgt[i3] = gx; tgt[i3+2] = gz; tgt[i3+1] = Math.sin(gx * 0.5 + time * 0.5) * Math.cos(gz * 0.4 + time * 0.4) * radius * 0.5;
+        }
+        break;
+      case 'cylinder':
+        for (let i = 0; i < count; i++) {
+          const u = i * Math.PI * 2 * phi, t = i / count, i3 = i * 3;
+          tgt[i3] = Math.cos(u) * radius; tgt[i3+1] = (t - 0.5) * radius * 2; tgt[i3+2] = Math.sin(u) * radius;
+        }
+        break;
+      case 'lattice':
+        const lSide = Math.ceil(Math.cbrt(count)); let idx = 0; const spacing = (radius * 2) / Math.max(1, lSide - 1);
+        for (let x = 0; x < lSide && idx < count; x++) for (let y = 0; y < lSide && idx < count; y++) for (let z = 0; z < lSide && idx < count; z++) {
+          const i3 = idx * 3; tgt[i3] = (x - (lSide - 1) / 2) * spacing; tgt[i3+1] = (y - (lSide - 1) / 2) * spacing; tgt[i3+2] = (z - (lSide - 1) / 2) * spacing; idx++;
+        }
+        break;
+      case 'cube':
+        const sC = radius / Math.sqrt(3); const vertsC = [[-sC,-sC,-sC],[sC,-sC,-sC],[sC,sC,-sC],[-sC,sC,-sC],[-sC,-sC,sC],[sC,-sC,sC],[sC,sC,sC],[-sC,sC,sC]];
+        const edgesC = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+        for (let i = 0; i < count; i++) { const [x,y,z] = edgeTarget(i, edgesC, vertsC, count); const i3 = i * 3; tgt[i3] = x; tgt[i3+1] = y; tgt[i3+2] = z; }
+        break;
+      case 'icosahedron':
+        const sI = radius / Math.sqrt(phi * phi + 1); const sp = sI * phi;
+        const vertsI = [[0, sI, sp], [0, sI, -sp], [0, -sI, sp], [0, -sI, -sp], [sI, sp, 0], [sI, -sp, 0], [-sI, sp, 0], [-sI, -sp, 0], [sp, 0, sI], [sp, 0, -sI], [-sp, 0, sI], [-sp, 0, -sI]];
+        const edgesI = [[0,2], [0,4], [0,6], [0,8], [0,10], [1,3], [1,4], [1,6], [1,9], [1,11], [2,5], [2,7], [2,8], [2,10], [3,5], [3,7], [3,9], [3,11], [4,6], [4,8], [4,9], [5,7], [5,8], [5,9], [6,10], [6,11], [7,10], [7,11], [8,9], [10,11]];
+        for (let i = 0; i < count; i++) { const [x,y,z] = edgeTarget(i, edgesI, vertsI, count); const i3 = i * 3; tgt[i3] = x; tgt[i3+1] = y; tgt[i3+2] = z; }
+        break;
+      case 'dodecahedron':
+        const sD = radius / Math.sqrt(3); const sP = sD * phi, s_P = sD / phi;
+        const vertsD = [[sD,sD,sD],[sD,sD,-sD],[sD,-sD,sD],[sD,-sD,-sD],[-sD,sD,sD],[-sD,sD,-sD],[-sD,-sD,sD],[-sD,-sD,-sD],[0, s_P, sP], [0, s_P, -sP], [0, -s_P, sP], [0, -s_P, -sP], [s_P, sP, 0], [s_P, -sP, 0], [-s_P, sP, 0], [-s_P, -sP, 0], [sP, 0, s_P], [sP, 0, -s_P], [-sP, 0, s_P], [-sP, 0, -s_P]];
+        const edgesD = [[0,8],[0,12],[0,16],[1,9],[1,12],[1,17],[2,10],[2,13],[2,16],[3,11],[3,13],[3,17],[4,8],[4,14],[4,18],[5,9],[5,14],[5,19],[6,10],[6,15],[6,18],[7,11],[7,15],[7,19],[8,10],[9,11],[12,14],[13,15],[16,17],[18,19]];
+        for (let i = 0; i < count; i++) { const [x,y,z] = edgeTarget(i, edgesD, vertsD, count); const i3 = i * 3; tgt[i3] = x; tgt[i3+1] = y; tgt[i3+2] = z; }
+        break;
+      case 'tesseract':
+        const verts4D = [];
+        for (let i = 0; i < 16; i++) verts4D.push([(i&1)?1:-1, ((i>>1)&1)?1:-1, ((i>>2)&1)?1:-1, ((i>>3)&1)?1:-1]);
+        const edges4D = [];
+        for (let i = 0; i < 16; i++) for (let j = i + 1; j < 16; j++) {
+          let diff = 0; for (let d = 0; d < 4; d++) if (verts4D[i][d] !== verts4D[j][d]) diff++;
+          if (diff === 1) edges4D.push([i,j]);
+        }
+        const t4 = time * 0.5; const cw = Math.cos(t4), sw = Math.sin(t4);
+        const verts3D = verts4D.map(v4 => {
+          const xw = v4[0]*cw - v4[3]*sw; const ww = v4[0]*sw + v4[3]*cw;
+          const proj = radius / (2.5 - ww) * 0.6;
+          return [xw * proj, v4[1] * proj, v4[2] * proj];
+        });
+        for (let i = 0; i < count; i++) { const [x,y,z] = edgeTarget(i, edges4D, verts3D, count); const i3 = i * 3; tgt[i3] = x; tgt[i3+1] = y; tgt[i3+2] = z; }
+        break;
+      case 'torusKnot':
+        for (let i = 0; i < count; i++) {
+          const i3 = i * 3, t = i * Math.PI * 2 * phi, p = 3, q = 2, r = radius * 0.4, offset = (((i * phi) % 1) - 0.5) * radius * 0.4;
+          const bx = Math.cos(q*t) * (radius + r * Math.cos(p*t)), by = r * Math.sin(p*t), bz = Math.sin(q*t) * (radius + r * Math.cos(p*t));
+          tgt[i3] = bx + offset * Math.cos(t * p * q); tgt[i3+1] = by + offset * Math.sin(t * p * q); tgt[i3+2] = bz + offset * Math.cos(t * p * q);
+        }
+        break;
+      case 'klein':
+        for (let i = 0; i < count; i++) {
+          const i3 = i * 3, u = (i / count) * Math.PI * 2, v = ((i * phi) % 1) * Math.PI * 2, r = radius * 0.35;
+          tgt[i3] = (radius + r * Math.cos(u/2)*Math.sin(v) - r*Math.sin(u/2)*Math.sin(2*v)) * Math.cos(u);
+          tgt[i3+1] = r * Math.sin(u/2)*Math.sin(v) + r*Math.cos(u/2)*Math.sin(2*v);
+          tgt[i3+2] = (radius + r * Math.cos(u/2)*Math.sin(v) - r*Math.sin(u/2)*Math.sin(2*v)) * Math.sin(u);
+        }
+        break;
+      case 'mobius':
+        for (let i = 0; i < count; i++) {
+          const i3 = i * 3, u = (i / count) * Math.PI * 2, v = (((i * phi) % 1) - 0.5) * radius * 0.8;
+          tgt[i3] = (radius + v * Math.cos(u / 2)) * Math.cos(u); tgt[i3+1] = v * Math.sin(u / 2); tgt[i3+2] = (radius + v * Math.cos(u / 2)) * Math.sin(u);
+        }
+        break;
+    }
+  }
+
+  function rebuildLines() {
+    if (!lines || !pos) return;
+    const count = settings.particleCount | 0;
+    const cell = Math.max(1, settings.connectionDistance);
+    const grid = new Map();
+    for (let i = 0; i < count; i++) {
+      const i3 = i * 3; const gx = Math.floor(pos[i3] / cell), gy = Math.floor(pos[i3+1] / cell), gz = Math.floor(pos[i3+2] / cell);
+      const key = `${gx},${gy},${gz}`; let arr = grid.get(key); if (!arr) { arr = []; grid.set(key, arr); } arr.push(i);
+    }
+    let edgeCount = 0;
+    const maxEdges = settings.maxConnections | 0;
+    const maxDist2 = settings.connectionDistance * settings.connectionDistance;
+    const posOut = linePosAttr.array; const colOut = lineColorAttr.array;
+
+    for (let i = 0; i < count && edgeCount < maxEdges; i++) {
+      const i3 = i * 3; const gx = Math.floor(pos[i3] / cell), gy = Math.floor(pos[i3+1] / cell), gz = Math.floor(pos[i3+2] / cell);
+      for (let dx = -1; dx <= 1 && edgeCount < maxEdges; dx++) for (let dy = -1; dy <= 1 && edgeCount < maxEdges; dy++) for (let dz = -1; dz <= 1 && edgeCount < maxEdges; dz++) {
+        const arr = grid.get(`${gx+dx},${gy+dy},${gz+dz}`); if (!arr) continue;
+        for (let k = 0; k < arr.length && edgeCount < maxEdges; k++) {
+          const j = arr[k]; if (j <= i) continue; const j3 = j * 3;
+          const ddx = pos[i3] - pos[j3], ddy = pos[i3+1] - pos[j3+1], ddz = pos[i3+2] - pos[j3+2];
+          const d2 = ddx*ddx + ddy*ddy + ddz*ddz; if (d2 > maxDist2) continue;
+          const o = edgeCount * 6;
+          posOut[o] = pos[i3]; posOut[o+1] = pos[i3+1]; posOut[o+2] = pos[i3+2];
+          posOut[o+3] = pos[j3]; posOut[o+4] = pos[j3+1]; posOut[o+5] = pos[j3+2];
+          colOut[o] = col[i3]; colOut[o+1] = col[i3+1]; colOut[o+2] = col[i3+2];
+          colOut[o+3] = col[j3]; colOut[o+4] = col[j3+1]; colOut[o+5] = col[j3+2];
+          edgeCount++;
+        }
+      }
+    }
+    lineGeometry.setDrawRange(0, edgeCount * 2);
+    linePosAttr.needsUpdate = true; lineColorAttr.needsUpdate = true; lineDirty = false;
+    lastLineBuild = frame;
+  }
+
+  function tick3D(dt){
+    if(!pos)return; const count=settings.particleCount, br=1+0.05*Math.sin(time*0.8);
+    for(let i=0;i<count;i++){
+      const i3=i*3;
+      const tx=tgt[i3]*br, ty=tgt[i3+1]*br, tz=tgt[i3+2]*br;
+      const dx=tx-pos[i3], dy=ty-pos[i3+1], dz=tz-pos[i3+2];
+      
+      vel[i3]+=dx*settings.mov + (Math.random()-0.5)*settings.turb;
+      vel[i3+1]+=dy*settings.mov + (Math.random()-0.5)*settings.turb;
+      vel[i3+2]+=dz*settings.mov + (Math.random()-0.5)*settings.turb;
+
+      phs[i]+=dt*0.5;
+
+      vel[i3]*=settings.damp; vel[i3+1]*=settings.damp; vel[i3+2]*=settings.damp;
+      pos[i3]+=vel[i3]; pos[i3+1]+=vel[i3+1]; pos[i3+2]+=vel[i3+2];
+
+      const dist = Math.hypot(pos[i3], pos[i3+1], pos[i3+2]);
+      if (dist > settings.sRad * 2.15) {
+        const inv = 1 / (dist || 1);
+        vel[i3] -= pos[i3] * inv * 0.016 * dist;
+        vel[i3+1] -= pos[i3+1] * inv * 0.016 * dist;
+        vel[i3+2] -= pos[i3+2] * inv * 0.016 * dist;
+      }
+
+      const rgb=colorFromMode(i,phs[i]); col[i3]=rgb[0]; col[i3+1]=rgb[1]; col[i3+2]=rgb[2];
+    }
+    pAttr.needsUpdate=true; cAttr.needsUpdate=true;
+    pts.material.uniforms.time.value=time;
+    pts.rotation.y+=dt*0.15; pts.rotation.z+=dt*0.04;
+    lines.rotation.y=pts.rotation.y; lines.rotation.z=pts.rotation.z;
+
+    if (lineDirty || frame - lastLineBuild > 15) rebuildLines();
+  }
+
+  // ── 2D RENDERS ────────────────────────────────
+  function resizeCanvas(cv) {
+    if(!cv||!cv.parentElement) return {W:0,H:0};
+    const r=cv.parentElement.getBoundingClientRect(), w=Math.floor(r.width)-2, h=cv.classList.contains('data-cv-full')?120:110;
+    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;} return {W:w,H:h};
+  }
+
+  function dSieve(){
+    const cv=document.getElementById('cvS'); if(!cv) return;
+    const {W,H}=resizeCanvas(cv); if(!W)return;
+    const ctx=cv.getContext('2d'); ctx.clearRect(0,0,W,H);
+    const mid=H/2;
+    [5,7,11,13,17,19].forEach((b,i)=>{
+      ctx.beginPath(); ctx.lineWidth=1; ctx.strokeStyle=`hsla(${[190,120,330,50,260,20][i]},100%,60%,0.2)`;
+      for(let x=0;x<=W;x+=2){const t=(scanN+x)/(38+i*7), y=mid+Math.sin((Math.PI*2*t)/b)*(H*0.15); x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);} ctx.stroke();
+    });
+    torusR.toArr().slice(-30).forEach((pr,i)=>{
+      const x=W-15-i*18, y=pr.rail===5||pr.rail===7?H*0.3:H*0.7;
+      ctx.beginPath();ctx.arc(x,y,pr.isBigNum?6:4.5,0,Math.PI*2);ctx.fillStyle=pr.isBigNum?'#fff':pr.rail===5||pr.rail===7?CLR.yellow:CLR.orange;
+      ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=10;ctx.fill();ctx.shadowBlur=0;
+    });
+  }
+
+  function dTorus(){
+    const cv=document.getElementById('cvT'); if(!cv) return;
+    const {W,H}=resizeCanvas(cv); if(!W)return;
+    const ctx=cv.getContext('2d'); ctx.clearRect(0,0,W,H);
+    const DISP=150, ppU=(W-40)/DISP, R=H*0.25, cx0=20, cy=H*0.5, tilt=0.28;
+    const large = wRun && bigTorusR.size > 0;
+    const visible = large ? bigTorusR : torusR;
+    const last = large ? bigTorusR.last() : torusR.toArr().filter(x=>!x.isBigNum).at(-1);
+    const origin = large ? (last.u>125n ? last.u-125n : 0n) : 0n;
+    const su = large ? 0 : Math.max(0,(last?last.u:0)-DISP+25);
+    const initialV = large ? liftPrime(6n*origin,last.K,last.P).v : 0;
+    const localK = large ? Number((last.K<<48n)/last.P)/2**48 : KAPPA;
+    const lu=document.getElementById('l-u');
+    if(lu) lu.textContent='u: '+(large?fT(origin,12):su);
+    const prj=(u,v)=>{const th=(v/PM)*Math.PI*2, x3=(u-su)*ppU, y3=R*Math.cos(th), z3=R*Math.sin(th); return {x:cx0+x3,y:cy+y3*Math.cos(tilt)-z3*Math.sin(tilt)};};
+    
+    ctx.globalCompositeOperation='lighter';
+    [1,5,7,11].forEach(v=>{
+      ctx.beginPath(); ctx.lineWidth=1; ctx.strokeStyle=(RCOL[v]||'#666')+'66';
+      for(let i=0;i<=DISP;i++){const p=prj(su+i,v); i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);} ctx.stroke();
+    });
+    ctx.beginPath(); ctx.strokeStyle='rgba(255,214,0,0.8)'; ctx.lineWidth=1.5;
+    for(let i=0;i<=DISP*4;i++){const u=su+i/4, v=((initialV+u*localK)%PM+PM)%PM, p=prj(u,v); i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);} ctx.stroke();
+    
+    visible.forEach(h=>{
+      if(large!==h.isBigNum) return;
+      if(large && (h.K!==last.K || h.P!==last.P)) return;
+      const du=large?h.u-origin:0n;
+      if(large && (du<0n||du>BigInt(DISP))) return;
+      const u=large?Number(du):h.u;
+      if(u<su||u>su+DISP)return;
+      const pH=prj(u,h.v), pV=DIPOLE[h.rail];
+      if(pV!==undefined){const pP=prj(u,pV); ctx.beginPath();ctx.moveTo(pP.x,pP.y);ctx.lineTo(pH.x,pH.y);ctx.strokeStyle=h.anchor?'rgba(255,214,0,0.7)':'rgba(255,255,255,0.55)';ctx.lineWidth=h.anchor?2.2:1.5;ctx.stroke();}
+      const col=h.anchor?'#ffd600':(RCOL[h.rail]||'#888');
+      ctx.shadowColor=col;ctx.shadowBlur=12;ctx.beginPath();ctx.arc(pH.x,pH.y,h.anchor?5:4,0,Math.PI*2);ctx.fillStyle=col;ctx.fill();ctx.shadowBlur=0;
+    });
+    ctx.globalCompositeOperation='source-over';
+  }
+
+  function dZeta(){
+    const cv=document.getElementById('cvZ'); if(!cv) return;
+    const {W,H}=resizeCanvas(cv); if(!W)return;
+    const ctx=cv.getContext('2d'); ctx.clearRect(0,0,W,H);
+    const HW=Math.floor(W/2)-5, lcx=HW/2, lcy=H/2, SZ=HW*0.1;
+    ctx.strokeStyle='rgba(255,255,255,0.06)'; ctx.lineWidth=0.5;
+    for(let g=0;g<=HW;g+=HW/8){ctx.beginPath();ctx.moveTo(g,0);ctx.lineTo(g,H);ctx.stroke();}
+    for(let g=0;g<=H;g+=H/4){ctx.beginPath();ctx.moveTo(0,g);ctx.lineTo(HW,g);ctx.stroke();}
+    ctx.strokeStyle='rgba(255,255,255,0.2)'; ctx.lineWidth=1; ctx.beginPath();ctx.moveTo(lcx,0);ctx.lineTo(lcx,H);ctx.stroke(); ctx.beginPath();ctx.moveTo(0,lcy);ctx.lineTo(HW,lcy);ctx.stroke();
+    
+    let px=null,py=null,idx=0;
+    zetaR.forEach(([re,im])=>{
+      const x=lcx+re*SZ, y=lcy-im*SZ, f=idx/zetaR.size;
+      if(px!==null){ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.strokeStyle=`hsl(${200+f*120},100%,${40+f*30}%)`;ctx.lineWidth=1+f;ctx.stroke();}
+      px=x;py=y;idx++;
+    });
+    const zl=zetaR.last(); if(zl){ctx.beginPath();ctx.arc(lcx+zl[0]*SZ,lcy-zl[1]*SZ,4.5,0,Math.PI*2);ctx.fillStyle='#ffd600';ctx.shadowColor='#ffd600';ctx.shadowBlur=12;ctx.fill();ctx.shadowBlur=0;}
+    ctx.beginPath();ctx.arc(lcx,lcy,5,0,Math.PI*2);ctx.strokeStyle='rgba(255,100,0,0.6)';ctx.lineWidth=1.5;ctx.stroke();
+    
+    const RX=HW+10, RW=W-RX-4, rcx=RX+RW/2;
+    const bY=H*0.15; ctx.beginPath();ctx.setLineDash([4,4]);ctx.moveTo(RX,bY);ctx.lineTo(W,bY);ctx.strokeStyle='rgba(255,214,0,0.3)';ctx.stroke();ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(rcx,0);ctx.lineTo(rcx,H);ctx.strokeStyle='rgba(124,77,255,0.5)';ctx.lineWidth=1.5;ctx.setLineDash([3,3]);ctx.stroke();ctx.setLineDash([]);
+    
+    if(brunR.size>1){
+      const sc=(H*0.7)/(BRUN_K*1.3); let i=0;
+      ctx.beginPath(); ctx.lineWidth=2; ctx.strokeStyle='rgba(0,229,255,0.9)';
+      brunR.forEach(({s})=>{
+        const x=RX+3+(i/Math.max(brunR.size-1,1))*(RW-6), y=H-s*sc-H*0.05;
+        i===0?ctx.moveTo(x,y):ctx.lineTo(x,y); i++;
+      });
+      ctx.stroke();
+      const bl=brunR.last(); if(bl){ctx.beginPath();ctx.arc(RX+3+RW-6,Math.max(4,Math.min(H-4,H-bl.s*sc-H*0.05)),4,0,Math.PI*2);ctx.fillStyle='#00e5ff';ctx.shadowColor='#00e5ff';ctx.shadowBlur=10;ctx.fill();ctx.shadowBlur=0;}
+    }
+  }
+
+  function dCatalan(){
+    const cv=document.getElementById('cvC'); if(!cv) return;
+    const {W,H}=resizeCanvas(cv); if(!W)return;
+    const ctx=cv.getContext('2d'); ctx.clearRect(0,0,W,H);
+    const GW=Math.floor(W*0.35), cW=GW/6, cH=H/6;
+    for(let n=2;n<=7;n++)for(let m=2;m<=7;m++){
+      const g=Math.abs(Math.pow(n,m)-Math.pow(m,n)), iC=g===1, cx2=(n-2)*cW, cy2=(m-2)*cH, nr=Math.min(1,g/120);
+      ctx.fillStyle=iC?'rgba(57,255,20,0.5)':`rgba(${Math.floor(nr*140)},${Math.floor((1-nr)*40)},${Math.floor(nr*140+30)},0.28)`; ctx.fillRect(cx2,cy2,cW-1,cH-1);
+      ctx.fillStyle=iC?'#fff':'rgba(255,255,255,0.32)'; ctx.font=iC?'bold 7px Share Tech Mono':'7px Share Tech Mono'; ctx.textAlign='center'; ctx.fillText(`|${g}|`,cx2+cW/2,cy2+cH*0.48);
+    }
+    ctx.strokeStyle='#39ff14'; ctx.lineWidth=1.8; ctx.strokeRect(cW+1,cH*2+1,cW-2,cH-2);
+    
+    const RX=GW+10, RW=W-RX-4, xMn=-2.5, xMx=5.5, yMn=-12, yMx=12;
+    const tc=(x,y)=>({x:RX+(x-xMn)/(xMx-xMn)*RW, y:H/2-y/(yMx-yMn)*H});
+    ctx.strokeStyle='rgba(255,255,255,0.04)'; ctx.lineWidth=0.4;
+    ctx.beginPath();ctx.moveTo(tc(0,yMn).x,tc(0,yMn).y);ctx.lineTo(tc(0,yMx).x,tc(0,yMx).y);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(tc(xMn,0).x,tc(xMn,0).y);ctx.lineTo(tc(xMx,0).x,tc(xMx,0).y);ctx.stroke();
+    
+    [[2,2],[2,3],[2,4],[2,5],[3,2],[3,3],[3,4],[4,2],[4,3],[5,2]].forEach(([n,m])=>{
+      const k=Math.pow(n,m)-Math.abs(Math.pow(n,m)-Math.pow(m,n)), isM=(n===2&&m===3);
+      ctx.beginPath(); ctx.lineWidth=isM?2.5:0.8; ctx.strokeStyle=isM?'#ffd600':'rgba(124,77,255,0.2)';
+      let f=true; for(let px=xMn;px<=xMx;px+=0.04){const r=px*px*px+k;if(r<0){f=true;continue;}const pt=tc(px,Math.sqrt(r));f?(ctx.moveTo(pt.x,pt.y),f=false):ctx.lineTo(pt.x,pt.y);}
+      f=true; for(let px=xMx;px>=xMn;px-=0.04){const r=px*px*px+k;if(r<0){f=true;continue;}const pt=tc(px,-Math.sqrt(r));f?(ctx.moveTo(pt.x,pt.y),f=false):ctx.lineTo(pt.x,pt.y);}
+      ctx.stroke();
+      if(isM){const lp=tc(2.5,Math.sqrt(2.5**3+k));ctx.fillStyle='#ffd600';ctx.textAlign='left';ctx.fillText('y²=x³+7',lp.x+4,lp.y-4);}
+    });
+  }
+
+  function dGenetic(){
+    const cv=document.getElementById('cvG'); if(!cv) return;
+    const {W,H}=resizeCanvas(cv); if(!W)return;
+    const ctx=cv.getContext('2d'); ctx.clearRect(0,0,W,H);
+    const items=codonR.toArr(); if(!items.length)return;
+    const DISP=Math.min(50,items.length), slice=items.slice(-DISP), gOff=items.length-slice.length;
+    const ppA=W/Math.max(DISP,1), midY=H/2, amp=H*0.28;
+    const NC={C:CLR.mag,A:CLR.cyan,G:CLR.lime,U:CLR.yellow};
+    
+    ctx.beginPath(); ctx.lineWidth=3; ctx.strokeStyle='rgba(57,255,20,0.6)';
+    slice.forEach((ac,i)=>{
+      const gi=gOff+i, angle=(gi/3.6)*Math.PI*2, x=i*ppA+ppA/2, y=midY+Math.sin(angle)*amp;
+      if(i===0){ctx.moveTo(x,y);return;}
+      const pi=i-1, pa=((gOff+pi)/3.6)*Math.PI*2, px2=pi*ppA+ppA/2, py=midY+Math.sin(pa)*amp;
+      ctx.bezierCurveTo(px2+ppA/2,py, x-ppA/2,y, x,y);
+    });
+    ctx.stroke();
+    
+    slice.forEach((ac,i)=>{
+      const gi=gOff+i, angle=(gi/3.6)*Math.PI*2, x=i*ppA+ppA/2, y=midY+Math.sin(angle)*amp;
+      const col=ac.anchor?'#ffd600':ac.pair?.column==='T1'?CLR.yellow:CLR.orange;
+      ctx.beginPath();ctx.arc(x,y,ac.anchor?6.5:5,0,Math.PI*2);ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=12;ctx.fill();ctx.shadowBlur=0;
+      const yOff=Math.sin(angle)>0?amp*0.48:-amp*0.48-28;ctx.font='10px Share Tech Mono';ctx.textAlign='center';
+      ac.codon.split('').forEach((b,bi)=>{ctx.fillStyle=NC[b]||'#fff';ctx.fillText(b,x,y+yOff+bi*12);});
+    });
+  }
+
+  function drawAnchorGrid() {
+    const grid=document.getElementById('agrid');
+    if(!grid) return;
+    if(grid.children.length===0){
+      ANCHORS.forEach((a,i)=>{
+        const c=document.createElement('div'); c.className='acell'; c.id=`ac${i}`;
+        c.innerHTML=`<div class="ap">[${a.p.join(', ')}]</div><div class="ad">Δ=${a.d}</div><div class="al">${a.lbl}</div>`;
+        grid.appendChild(c);
+      });
+    }
+    anchorHit.forEach((h,i)=>{
+      const c=document.getElementById(`ac${i}`);
+      if(c){c.className='acell'+(h?' hit':'');}
+    });
+  }
+
+  // ── UPDATE TEXT LABELS ──────────────────────
+  function uLabels(){
+    const e = (id,txt) => { const el=document.getElementById(id); if(el)el.textContent=txt; };
+    
+    e('l-scan', `SCAN: ${scanN.toLocaleString()}`);
+    e('l-pc', totalPrimes.toLocaleString());
+    e('l-tc', pairCount.toLocaleString());
+    const now=Date.now(), dt=(now-rateTs)/1000;
+    if(dt>=1){ displayRate=Math.round(rateAccum/dt); rateAccum=0; rateTs=now; }
+    e('l-rate', `${displayRate.toLocaleString()}/s`);
+    e('l-zn', `N: ${zetaN}`);
+    
+    const lBrun = document.getElementById('l-brun');
+    if(lBrun) lBrun.textContent = `B₂ local = ${brunSum.toFixed(10)}; exact pair terms in CSV`;
+
+    const lp = codonR.last();
+    if(lp){
+      const cod = document.getElementById('l-codon');
+      if (cod) {
+        let primesText = '';
+        if (lp.primes) primesText = `[${fT(lp.primes[0],8)}, ${fT(lp.primes[1],8)}, ${fT(lp.primes[2] || (BigInt(lp.primes[1])+2n).toString(), 8)}]`;
+        cod.textContent = `${primesText}  →  ${lp.codon}  →  ${lp.acid}${lp.isBigNum?' 🚀 DEEP SPACE':lp.isTwin?' ✦':''}`;
+        cod.style.color = lp.isBigNum ? '#fff' : lp.isTwin ? CLR.yellow : CLR.cyan;
+        cod.style.textShadow = `0 0 10px ${cod.style.color}`;
+      }
+      e('l-res', `Residues: ${codonR.size} / total: ${totalPrimes.toLocaleString()}`);
+    }
+  }
+
+  // ── MAIN SCRIPT EXECUTION ───────────────────
+
+  function boot() {
+    makeSlider('Topology Scale', 4, 30, 0.5, 'sRad', calcTgts);
+    makeSlider('Link Distance', 1, 12, 0.1, 'connectionDistance', () => { lineDirty = true; });
+    makeSlider('Kinetic Flow', 0.005, 0.15, 0.001, 'mov');
+    makeSlider('Turbulence', 0, 0.01, 0.0005, 'turb');
+
+    // UI Buttons
+    const engBtn = document.getElementById('engBtn');
+    if (engBtn) engBtn.addEventListener('click', function() {
+      initAudio(); if(AC&&AC.state==='suspended') AC.resume();
+      this.classList.add('on'); this.textContent = '⬛ ENGAGED';
+      engineRunning = true;
+    });
+
+    const bnStartBtn = document.getElementById('bnStart');
+    if (bnStartBtn) bnStartBtn.addEventListener('click', function() {
+      if(wRun) {
+        BigNumWorker.stop();
+        wRun = false; this.textContent = '▶ Launch BigNum Worker';
+        return;
+      }
+      this.textContent = '⚙ INIT κ…';
+      const b = Math.max(4096, parseInt(document.getElementById('bitsIn').value)||4096);
+      setTimeout(() => {
+        BigNumWorker.start(b, curSpd, (pair) => {
+          pairCount++; totalPrimes+=2;
+          const pMod = Number(BigInt(pair.p)%12n), qMod = Number(BigInt(pair.q)%12n);
+          const exact=admitBigPair(pair);
+          
+          const n1=getNuc(Number(BigInt(pair.p)%12n)), n2=getNuc(Number(BigInt(pair.q)%12n)), n3="-";
+          const codon = n1+n2+n3; const acid = "Unoccupied third address";
+          codonR.push({primes:[pair.p, pair.q, (BigInt(pair.q)+2n).toString()], codon, acid, isTwin:true, isBigNum:true, pair});
+          
+          pCSV.write([totalPrimes-1, pair.p, pair.bits, pair.column, pMod, pair.phase, 1, (pair.ms/1000).toFixed(4)].join(','));
+          pCSV.write([totalPrimes, pair.q, pair.bits, pair.column, qMod, pair.phase, 1, (pair.ms/1000).toFixed(4)].join(','));
+          tCSV.write([pairCount, pair.p, pair.q, pair.bits, pair.column, pMod, qMod, pair.phase, 1, (pair.ms/1000).toFixed(4), pair.K, pair.P, pair.rho, exact.a.u, exact.a.h, exact.a.w, exact.b.u, exact.b.h, exact.b.w, exact.numerator, exact.denominator].join(','));
+
+          audioCodon(codon.slice(0,2), true, true);
+          currentResP = Number(BigInt(pair.p)%17n); 
+          buildTargetsDebounced();
+        }, (tel) => {
+          const elp = document.getElementById('l-phase'); if(elp) elp.textContent = tel.phase;
+        });
+        wRun = true;
+        this.textContent = `⏹ Stop BigNum (${b}b)`;
+      }, 20);
+    });
+
+    const pauseBtn = document.getElementById('pauseBtn');
+    if(pauseBtn) pauseBtn.addEventListener('click', function() {
+      engineRunning = !engineRunning;
+      this.textContent = engineRunning ? '⏸ Pause Engine' : '▶ Resume Engine';
+    });
+
+    const restartBtn = document.getElementById('restartBtn');
+    if(restartBtn) restartBtn.addEventListener('click', () => {
+      engineRunning = false; scanN = 2; totalPrimes = 0; pairCount = 0; brunSum = 0; lastP = null;
+      codonR.clear(); torusR.clear(); bigTorusR.clear(); zetaR.clear(); zRe=0; zIm=0; zetaN=0; zZI=0; zT=ZZ[0];
+      pCSV.reset(); tCSV.reset();
+      
+      const lc = document.getElementById('l-codon'); if (lc) lc.textContent='[ AWAITING TRANSCRIPTION ]';
+      const lr = document.getElementById('l-res'); if (lr) lr.textContent='Pairs: 0';
+      const lb = document.getElementById('l-brun'); if (lb) lb.textContent='Brun B₂: accumulating…';
+
+      if(wRun) {
+        BigNumWorker.stop();
+        wRun = false; 
+        const bsBtn = document.getElementById('bnStart');
+        if(bsBtn) bsBtn.textContent = '▶ Launch BigNum Worker';
+      }
+      engineRunning = true;
+    });
+
+    const toggleUiBtn = document.getElementById('toggleUiBtn');
+    if(toggleUiBtn) toggleUiBtn.addEventListener('click', function() {
+      const body = document.querySelector('.cockpit-body');
+      const bottom = document.querySelector('.bottom-bar');
+      if (body) body.classList.toggle('hidden-ui');
+      if (bottom) bottom.classList.toggle('hidden-ui');
+      const hidden = body && body.classList.contains('hidden-ui');
+      this.textContent = hidden ? '👁 Show HUD' : '👁 Hide HUD';
+      this.style.color = hidden ? '#fff' : '#aaa';
+      this.style.borderColor = hidden ? '#fff' : '#aaa';
+    });
+
+    document.querySelectorAll('.spd').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.spd').forEach(b=>b.classList.remove('active')); this.classList.add('active');
+        curSpd = parseInt(this.dataset.s); stepsPerFrame = curSpd;
+        if(wRun) BigNumWorker.setSpeed(curSpd);
+      });
+    });
+
+    document.querySelectorAll('#shapeModes button').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('#shapeModes button').forEach(b=>b.classList.remove('active')); this.classList.add('active');
+        shapeMode = this.dataset.mode; calcTgts();
+      });
+    });
+
+    document.querySelectorAll('#colorModes button').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('#colorModes button').forEach(b=>b.classList.remove('active')); this.classList.add('active');
+        colorMode = this.dataset.mode;
+      });
+    });
+
+    const dlP = document.getElementById('dlPrimes'); 
+    if (dlP) dlP.addEventListener('click', () => {
+      const b = document.getElementById('bitsIn').value || 4096;
+      pCSV.download(`primes_${b}bit_${Date.now()}.csv`);
+    });
+    
+    const dlT = document.getElementById('dlTwins'); 
+    if (dlT) dlT.addEventListener('click', () => {
+      const b = document.getElementById('bitsIn').value || 4096;
+      tCSV.download(`twins_${b}bit_${Date.now()}.csv`);
+    });
+
+    // Initialize 3D Engine properly
+    rebuildParticleSystem();
+    drawAnchorGrid();
+
+    // Local Sieve & Render Loop
+    function loop() {
+      requestAnimationFrame(loop);
+      const now = performance.now();
+      const dt = Math.min(0.05, (now - lastTs)/1000); lastTs = now;
+      time += dt;
+
+      if (engineRunning) {
+        // Fast local sieve
+        const steps = stepsPerFrame * 10; // Scaled for continuous feel
+        for(let i=0; i<steps; i++) {
+          if(isPrime(scanN)) {
+            totalPrimes++; rateAccum++;
+            sievePrimes.push(scanN);
+            const rail = scanN % 12;
+            const colName = rail === 5 ? 'T1' : rail === 11 ? 'T2' : 'Gen';
+            const isTwin = lastP !== null && scanN - lastP === 2;
+            const u = Math.floor(scanN / 6), v = ((u * KAPPA) % PM + PM) % PM;
+            torusR.push({u, v, rail, isTwin, isBigNum:false});
+            
+            pCSV.write(totalPrimes + "," + scanN + "," + curBits + "," + colName + "," + rail + ",0.0,0," + time.toFixed(4));
+            
+            if(isTwin) { 
+              pairCount++; 
+              brunSum += 1/lastP + 1/scanN; 
+              tCSV.write(pairCount + "," + lastP + "," + scanN + "," + curBits + "," + colName + "," + (lastP%12) + "," + rail + ",0.0,0," + time.toFixed(4) + ",,,,,,,,,," + (lastP+scanN) + "," + (BigInt(lastP)*BigInt(scanN)));
+            }
+            
+            if(sievePrimes.length >= 3) {
+              const p1=sievePrimes[sievePrimes.length-3], p2=sievePrimes[sievePrimes.length-2], p3=sievePrimes[sievePrimes.length-1];
+              const codon = getNuc(p1)+getNuc(p2)+getNuc(p3);
+              const acid = CODON_TABLE[codon]||'Serine (α-Helix)';
+              codonR.push({primes:[p1,p2,p3], codon, acid, isTwin, isBigNum:false, pair:{column: p1%12===5?'T1':'T2'}});
+              audioCodon(codon, isTwin, false);
+            }
+            lastP = scanN;
+          }
+          scanN++;
+          if (zetaN < scanN) { zStep(); }
+        }
+        if (totalPrimes > 15*(zZI+1) && zZI < ZZ.length-1) { zZI++; zT=ZZ[zZI]; zRebuild(); }
+      }
+
+      tick3D(dt);
+      renderer.render(scene, camera);
+      if (frame % 3 === 0) { dSieve(); dTorus(); dZeta(); dCatalan(); dGenetic(); drawAnchorGrid(); uLabels(); }
+      frame++;
+    }
+    requestAnimationFrame(loop);
+  }
+
+  // Detect Mouse
+  window.addEventListener('mousemove', e => {
+    window.mouseNdc = { x: (e.clientX / window.innerWidth)*2-1, y: -(e.clientY / window.innerHeight)*2+1 };
+  });
+
+  let targetTimer = null;
+  function buildTargetsDebounced() {
+    if (targetTimer) clearTimeout(targetTimer);
+    targetTimer = setTimeout(() => { calcTgts(); }, 150);
+  }
+
+  boot();
+
+</script>
+</body>
+</html>

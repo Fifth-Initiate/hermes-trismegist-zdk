@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Read-only native geometry MCP; detached from the saved state writer."""
 import json,sys
-from carrier import card_carrier,oriented_neighbors,rotor
+from carrier import card_carrier,oriented_neighbors,rotor,twin_pair_coordinate
 from inheritance import census
 def tool(name,description,properties,required=()):
     return {"name":name,"description":description,"inputSchema":{"type":"object","properties":properties,"required":list(required),"additionalProperties":False}}
 TOOLS=[
+ tool("phasor_twin_pair","Exact reciprocal transport of supplied gap-two corridor coordinates with original fixed-point K/P. Returns hexadecimal integer coordinates, not a primality certificate.",{"p":{"type":"string"},"q":{"type":"string"},"K":{"type":"string"},"P":{"type":"string"}},("p","q","K","P")),
  tool("phasor_inheritance","Read original Brassica chromosome lineage and source Citrus hybrid ancestry, with exact reciprocal common/difference coordinates.",{}),
  tool("phasor_card_carrier","Transform an explicitly supplied 19-bit selector. The resident colony state supplies its live carrier.",{"selector":{"type":"integer","minimum":0,"maximum":524287}},("selector",)),
  tool("phasor_rotor","Read the Hamiltonian quarter-period flow, exact reciprocal return and local Chebyshev admissibility.",{"q":{"type":"string"},"p":{"type":"string"},"quarter_turns":{"type":"integer"},"epsilon":{"type":"string"}},("q","p","quarter_turns","epsilon")),
@@ -16,7 +17,7 @@ for line in sys.stdin:
         r=json.loads(line);id=r.get("id")
         if id is None:continue
         method=r.get("method");params=r.get("params",{})
-        if method=="initialize":out={"protocolVersion":params.get("protocolVersion","2024-11-05"),"capabilities":{"tools":{"listChanged":False}},"serverInfo":{"name":"zoe-geometric-carrier","version":"1.0.0"}}
+        if method=="initialize":out={"protocolVersion":params.get("protocolVersion","2024-11-05"),"capabilities":{"tools":{"listChanged":False}},"serverInfo":{"name":"zoe-geometric-carrier","version":"1.1.0"}}
         elif method=="ping":out={}
         elif method=="tools/list":out={"tools":TOOLS}
         elif method=="tools/call":
@@ -25,6 +26,7 @@ for line in sys.stdin:
                 if name=="phasor_inheritance":v=census()
                 elif name=="phasor_card_carrier":v=card_carrier(a["selector"])
                 elif name=="phasor_rotor":v=rotor(a["q"],a["p"],a["quarter_turns"],a["epsilon"])
+                elif name=="phasor_twin_pair":v=twin_pair_coordinate(a["p"],a["q"],a["K"],a["P"])
                 elif name=="phasor_oriented_neighbors":v=oriented_neighbors(a["i"],a["j"],a["quaternion"],a["epsilon"])
                 else:raise ValueError("Unknown geometry operation")
                 out={"content":[{"type":"text","text":json.dumps(v,separators=(",",":"))}],"isError":False}

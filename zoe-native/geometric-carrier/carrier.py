@@ -91,3 +91,38 @@ def rotor(q,p,quarter_turns,epsilon):
     assert sum(map(abs,start))==sum(map(abs,end)) and max(map(abs,start))==max(map(abs,end))
     return {"start":vec(start),"end":vec(end),"returned":vec((q,p)),"hamiltonian":str(energy),
             "l1":str(sum(map(abs,end))),"linfinity":str(max(map(abs,end))),"admitted":max(map(abs,end))<=eps}
+
+# Exact reciprocal pair coordinate, shared with the original V17/cockpit torus.
+def _address(value):
+    if not isinstance(value,str) or not value or len(value)>40000:
+        raise ValueError("address must be a bounded decimal or hexadecimal string")
+    if value.startswith("0x"):
+        if not value[2:] or any(c not in "0123456789abcdefABCDEF" for c in value[2:]):
+            raise ValueError("invalid hexadecimal address")
+        n=int(value,16)
+    else:
+        if any(c not in "0123456789" for c in value):
+            raise ValueError("invalid decimal address")
+        n=0
+        for i in range(0,len(value),9):
+            ch=value[i:i+9];n=n*10**len(ch)+int(ch)
+    if n.bit_length()>131072:raise ValueError("address exceeds carrier width")
+    return n
+
+def twin_pair_coordinate(p,q,K,P):
+    """Transport the two supplied addresses without rounding or asserting primality."""
+    p,q,K,P=map(_address,(p,q,K,P))
+    if q-p!=2 or p<3 or (p!=3 and p%12 not in (5,11)):
+        raise ValueError("gap-two corridor or the (3,5) seed required")
+    if P<=0 or P&(P-1) or not 0<K<P:
+        raise ValueError("positive fixed-point coefficient K/P with power-of-two P required")
+    def lift(x):
+        u,r=divmod(x,6);w,h=divmod(u*K,12*P)
+        rail=x%12
+        return {"u":hex(u),"rail":rail,"h":hex(h),"w":hex(w),
+                "returned":hex(6*u+rail%6)}
+    a,b=lift(p),lift(q)
+    return {"K":hex(K),"P":hex(P),"first":a,"second":b,
+            "reciprocal":{"numerator":hex(p+q),"denominator":hex(p*q)},
+            "third_address":hex(q+2),"third_divisible_by_three":(q+2)%3==0,
+            "gap":2,"primality_determined":False}
