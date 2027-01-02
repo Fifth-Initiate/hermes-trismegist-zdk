@@ -1,4 +1,6 @@
-# Hermes ARM64 phone appliance
+# Laufzeitgeist — Hermes ARM64 phone appliance
+
+**Laufzeitgeist** (coined by C. H. Pomeroy, V., 1 January 2027): the resident operating runtime built on Hermes. The original host is the physical substrate; the agent's local machine, state, repository and callable services constitute the operating environment. See [the resident ARM64 build](resident/README.md) for the separate full-root-filesystem and browser-contained Linux build. Its physical iPhone deployment remains to be demonstrated; this manual does not equate a guest or numerical interface with control of the host boot chain.
 
 Target A2172 / iPhone 12 (A14/T8101), iOS 17.2.1. This is an ARM64 Debian Linux guest running through the [UTM SE iOS emulator](https://docs.getutm.app/installation/ios/), not a native iPhone kernel or replacement bootloader. Nothing here touches the phone's partitions, firmware, signing, settings or Apple ID. UTM SE is available without jailbreak and interprets guest instructions, so full-model inference will be slower than on a native computer. Start with 1,536 MiB RAM and two CPUs; reduce to 1,024 MiB if iOS terminates the VM. Keep host firmware and storage intact.
 
