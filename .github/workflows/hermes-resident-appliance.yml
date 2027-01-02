@@ -1,0 +1,51 @@
+name: Laufzeitgeist preinstalled ARM64 appliance
+on:
+  push:
+    branches: [iphone12-arm64-hermes]
+    paths:
+      - 'zoe-native/phone/resident-appliance/**'
+      - '.github/workflows/hermes-resident-appliance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  boot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: zoe-native/phone/resident-appliance
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: Hermes-resident-arm64
+          run-id: 53258454765
+          github-token: ${{ github.token }}
+          path: rootfs
+      - name: Verify completed Hermes root filesystem
+        run: |
+          cd rootfs
+          expected=$(cut -d " " -f1 Hermes-resident-arm64.sha256)
+          printf "%s  %s\n" "$expected" Hermes-resident-arm64.tar.gz | sha256sum -c -
+      - name: Install boot-media tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libguestfs-tools qemu-system-arm qemu-efi-aarch64 qemu-utils
+      - name: Construct preinstalled Linux appliance and boot actual Hermes services
+        run: bash zoe-native/phone/resident-appliance/build-appliance.sh rootfs/Hermes-resident-arm64.tar.gz "$GITHUB_WORKSPACE/appliance"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Laufzeitgeist-guest-boot-log
+          path: appliance/guest-boot.log
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Laufzeitgeist-UTM-preinstalled
+          path: |
+            appliance/Laufzeitgeist.utm.zip
+            appliance/Laufzeitgeist.utm.sha256
+          compression-level: 0
+          retention-days: 14

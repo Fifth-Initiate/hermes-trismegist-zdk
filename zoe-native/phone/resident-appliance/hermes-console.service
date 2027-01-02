@@ -1,0 +1,19 @@
+[Unit]
+Description=Laufzeitgeist Hermes resident console
+After=local-fs.target
+Conflicts=serial-getty@ttyAMA0.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/hermes-console
+StandardInput=tty-force
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/ttyAMA0
+TTYReset=yes
+TTYVHangup=yes
+Restart=no
+KillMode=control-group
+
+[Install]
+WantedBy=multi-user.target
