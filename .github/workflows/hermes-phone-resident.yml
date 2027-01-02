@@ -1,0 +1,49 @@
+name: Hermes resident ARM64 package
+on:
+  push:
+    branches: [iphone12-arm64-hermes]
+    paths:
+      - 'zoe-native/phone/resident/**'
+      - '.github/workflows/hermes-phone-resident.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: zoe-native/phone
+          persist-credentials: false
+      - uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+      - name: Build original Hermes Agent and native service installation
+        run: |
+          docker build --platform linux/arm64 --build-arg HERMES_COMMIT="$GITHUB_SHA" -f zoe-native/phone/resident/Dockerfile -t hermes-resident:arm64 zoe-native/phone
+      - name: Execute the actual Agent and native service entrypoints
+        run: |
+          docker run --rm --platform linux/arm64 --entrypoint /bin/bash hermes-resident:arm64 -c 'runuser -u hermes -- env HOME=/home/hermes PATH=/home/hermes/.local/bin:/usr/bin:/bin hermes --version && runuser -u hermes -- env HOME=/home/hermes PATH=/home/hermes/.local/bin:/usr/bin:/bin python3 /home/hermes/hermes-native/zoe-native/phone/smoke.py /home/hermes/.hermes'
+      - name: Export the full ARM64 root filesystem
+        run: |
+          mkdir -p dist
+          cid=$(docker create --platform linux/arm64 hermes-resident:arm64)
+          docker export "$cid" | gzip -1 > dist/Hermes-resident-arm64.tar.gz
+          docker rm "$cid"
+          sha256sum dist/Hermes-resident-arm64.tar.gz > dist/Hermes-resident-arm64.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hermes-resident-arm64
+          path: dist/
+          compression-level: 0
+          retention-days: 7
+      - name: Build the real ARM64 browser kernel and filesystem
+        run: bash zoe-native/phone/resident/make-browser.sh hermes-resident:arm64 "$GITHUB_WORKSPACE/browser-runtime"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hermes-resident-browser-runtime
+          path: browser-runtime/
+          compression-level: 0
+          retention-days: 7
