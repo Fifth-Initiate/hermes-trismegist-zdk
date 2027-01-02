@@ -25,6 +25,7 @@ apt-get -y --no-install-recommends install ca-certificates curl git openssl xz-u
 # Node 24 binary from the official published release; pinned digest from its signed checksum table.
 node_version=24.24.0
 node_sha=1d72b6c0f94bed300f455af7a57c373b1b899cf6768c51176b336a200db5de31
+install -d -o hermes -g hermes "$home/.local" "$home/.local/opt" "$home/.local/bin" "$hhome"
 node_root=$home/.local/opt/node-v$node_version-linux-arm64
 if ! test -x "$node_root/bin/node"; then
     node_archive=$(mktemp)
