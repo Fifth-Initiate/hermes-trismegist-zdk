@@ -1,0 +1,196 @@
+name: Laufzeitgeist verified archive transfer
+on:
+  push:
+    branches: [iphone12-arm64-hermes]
+    paths: [.github/workflows/hermes-package-transfer.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Laufzeitgeist-UTM-preinstalled
+          run-id: 53287741395
+          github-token: ${{ github.token }}
+          path: original
+      - name: Split verified original archive without modifying its contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd original
+          sha256sum -c Laufzeitgeist.utm.sha256
+          mkdir ../parts
+          split -b 96M -d -a 2 Laufzeitgeist.utm.zip ../parts/Laufzeitgeist.utm.zip.part-
+          sha256sum ../parts/* > ../parts/SHA256SUMS
+          cp Laufzeitgeist.utm.sha256 ../parts/
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-00') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-00
+          path: parts/Laufzeitgeist.utm.zip.part-00
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-01') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-01
+          path: parts/Laufzeitgeist.utm.zip.part-01
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-02') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-02
+          path: parts/Laufzeitgeist.utm.zip.part-02
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-03') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-03
+          path: parts/Laufzeitgeist.utm.zip.part-03
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-04') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-04
+          path: parts/Laufzeitgeist.utm.zip.part-04
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-05') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-05
+          path: parts/Laufzeitgeist.utm.zip.part-05
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-06') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-06
+          path: parts/Laufzeitgeist.utm.zip.part-06
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-07') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-07
+          path: parts/Laufzeitgeist.utm.zip.part-07
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-08') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-08
+          path: parts/Laufzeitgeist.utm.zip.part-08
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-09') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-09
+          path: parts/Laufzeitgeist.utm.zip.part-09
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-10') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-10
+          path: parts/Laufzeitgeist.utm.zip.part-10
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-11') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-11
+          path: parts/Laufzeitgeist.utm.zip.part-11
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-12') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-12
+          path: parts/Laufzeitgeist.utm.zip.part-12
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-13') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-13
+          path: parts/Laufzeitgeist.utm.zip.part-13
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-14') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-14
+          path: parts/Laufzeitgeist.utm.zip.part-14
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-15') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-15
+          path: parts/Laufzeitgeist.utm.zip.part-15
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-16') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-16
+          path: parts/Laufzeitgeist.utm.zip.part-16
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-17') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-17
+          path: parts/Laufzeitgeist.utm.zip.part-17
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-18') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-18
+          path: parts/Laufzeitgeist.utm.zip.part-18
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('parts/Laufzeitgeist.utm.zip.part-19') != '' }}
+        with:
+          name: Laufzeitgeist-transfer-19
+          path: parts/Laufzeitgeist.utm.zip.part-19
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Laufzeitgeist-transfer-checksums
+          path: |
+            parts/SHA256SUMS
+            parts/Laufzeitgeist.utm.sha256
+          retention-days: 14
+          if-no-files-found: error
